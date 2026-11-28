@@ -412,6 +412,8 @@ enum Blocks {
     SOUL_SAND,
     STONE,
     TUFF,
+    CALCITE,
+    PACKED_ICE,
     BLOCK_NUM,
 };
 

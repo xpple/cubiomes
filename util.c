@@ -341,6 +341,7 @@ const char* block2str(int btype) {
     case ANDESITE:            return "andesite";
     case BASALT:              return "basalt";
     case BLACKSTONE:          return "blackstone";
+    case CALCITE:             return "calcite";
     case CLAY:                return "clay";
     case COAL_ORE:            return "coal_ore";
     case COPPER_ORE:          return "copper_ore";
@@ -359,6 +360,7 @@ const char* block2str(int btype) {
     case NETHERRACK:          return "netherrack";
     case NETHER_GOLD_ORE:     return "nether_gold_ore";
     case NETHER_QUARTZ_ORE:   return "nether_quartz_ore";
+    case PACKED_ICE:          return "packed_ice";
     case RAW_COPPER_BLOCK:    return "raw_copper_block";
     case RAW_IRON_BLOCK:      return "raw_iron_block";
     case REDSTONE_ORE:        return "redstone_ore";

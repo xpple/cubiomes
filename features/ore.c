@@ -22,6 +22,7 @@
 int getOreConfig(int oreType, int mc, int biomeID, OreConfig *oconf)
 {
     static const uint32_t BASE_STONE_OVERWORLD_REPLACEABLES[] = {STONE, GRANITE, DIORITE, ANDESITE, DEEPSLATE, TUFF};
+    static const uint32_t ICE_CAVE_ORE_REPLACEABLES[] = {STONE, GRANITE, DIORITE, ANDESITE, DEEPSLATE, TUFF, CALCITE, PACKED_ICE};
     static const uint32_t BASE_STONE_NETHER_REPLACEABLES[] = {NETHERRACK, BASALT, BLACKSTONE};
     static const uint32_t STONE_REPLACEABLES[] = {STONE};
     static const uint32_t NETHERRACK_REPLACEABLES[] = {NETHERRACK};
@@ -36,13 +37,15 @@ int getOreConfig(int oreType, int mc, int biomeID, OreConfig *oconf)
     o_andesite_1161 = {4, 6, 33, 10, providerRange,        0,  0, 80, AndesiteOre, ANDESITE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
     o_andesite_117 =  {4, 6, 33, 10, providerUniformRange, 0, 79, -1, AndesiteOre, ANDESITE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
 
-    o_buried_diamond_118 = {20, 6, 8, 4, providerTriangleRange, -64 + -80, -64 + 80, -1, BuriedDiamondOre, DIAMOND_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 1.0F},
-    o_buried_diamond_120 = {21, 6, 8, 4, providerTriangleRange, -64 + -80, -64 + 80, -1, BuriedDiamondOre, DIAMOND_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 1.0F},
-    o_buried_diamond_264 = {42, 6, 8, 4, providerTriangleRange, -64 + -80, -64 + 80, -1, BuriedDiamondOre, DIAMOND_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 1.0F},
+    o_buried_diamond_118 =           {20, 6, 8, 4, providerTriangleRange, -64 + -80, -64 + 80, -1, BuriedDiamondOre, DIAMOND_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 1.0F},
+    o_buried_diamond_120 =           {21, 6, 8, 4, providerTriangleRange, -64 + -80, -64 + 80, -1, BuriedDiamondOre, DIAMOND_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 1.0F},
+    o_buried_diamond_264 =           {42, 6, 8, 4, providerTriangleRange, -64 + -80, -64 + 80, -1, BuriedDiamondOre, DIAMOND_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 1.0F},
+    o_buried_diamond_264_ice_caves = {21, 6, 8, 4, providerTriangleRange, -64 + -80, -64 + 80, -1, BuriedDiamondOre, DIAMOND_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 1.0F},
 
-    o_buried_lapis_118 = {22, 6, 7, 4, providerUniformRange, -64, 64, -1, BuriedLapisOre, LAPIS_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 1.0F},
-    o_buried_lapis_120 = {23, 6, 7, 4, providerUniformRange, -64, 64, -1, BuriedLapisOre, LAPIS_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 1.0F},
-    o_buried_lapis_264 = {44, 6, 7, 4, providerUniformRange, -64, 64, -1, BuriedLapisOre, LAPIS_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 1.0F},
+    o_buried_lapis_118 =           {22, 6, 7, 4, providerUniformRange, -64, 64, -1, BuriedLapisOre, LAPIS_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 1.0F},
+    o_buried_lapis_120 =           {23, 6, 7, 4, providerUniformRange, -64, 64, -1, BuriedLapisOre, LAPIS_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 1.0F},
+    o_buried_lapis_264 =           {44, 6, 7, 4, providerUniformRange, -64, 64, -1, BuriedLapisOre, LAPIS_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 1.0F},
+    o_buried_lapis_264_ice_caves = {23, 6, 7, 4, providerUniformRange, -64, 64, -1, BuriedLapisOre, LAPIS_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 1.0F},
 
     o_clay_118 = {26, 6, 33, 46, providerUniformRange, 0, 256, -1, ClayOre, CLAY, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
     o_clay_120 = {27, 6, 33, 46, providerUniformRange, 0, 256, -1, ClayOre, CLAY, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
@@ -52,19 +55,21 @@ int getOreConfig(int oreType, int mc, int biomeID, OreConfig *oconf)
     o_coal_1161 = {5, 6, 17, 20, providerRange,        0,   0, 128, CoalOre, COAL_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
     o_coal_117 =  {7, 6, 17, 20, providerUniformRange, 0, 127,  -1, CoalOre, COAL_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
 
-    o_copper_117 = {13, 6, 10,  6, providerTriangleRange,   0,  96, -1, CopperOre, COPPER_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
-    o_copper_118 = {24, 6, 10, 16, providerTriangleRange, -16, 112, -1, CopperOre, COPPER_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
-    o_copper_120 = {25, 6, 10, 16, providerTriangleRange, -16, 112, -1, CopperOre, COPPER_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
-    o_copper_264 = {46, 6, 10, 16, providerTriangleRange, -16, 112, -1, CopperOre, COPPER_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_copper_117 =           {13, 6, 10,  6, providerTriangleRange,   0,  96, -1, CopperOre, COPPER_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_copper_118 =           {24, 6, 10, 16, providerTriangleRange, -16, 112, -1, CopperOre, COPPER_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_copper_120 =           {25, 6, 10, 16, providerTriangleRange, -16, 112, -1, CopperOre, COPPER_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_copper_264 =           {46, 6, 10, 16, providerTriangleRange, -16, 112, -1, CopperOre, COPPER_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_copper_264_ice_caves = {24, 6, 10, 16, providerTriangleRange, -16, 112, -1, CopperOre, COPPER_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
 
     o_deepslate_117 = {6, 6, 64, 2, providerUniformRange, 0, 16, -1, DeepslateOre, DEEPSLATE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
 
     o_diamond_113 =  { 9, 4, 8, 1, providerRange, 0, 0, 16, DiamondOre, DIAMOND_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
     o_diamond_1161 = { 9, 6, 8, 1, providerRange, 0, 0, 16, DiamondOre, DIAMOND_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
     // maxOffset was 16 in 1.17, changed to 15 in 1.17.1
-    o_diamond_117 =  {11, 6, 8, 1, providerUniformRange,          0,       15, -1, DiamondOre, DIAMOND_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
-    o_diamond_118 =  {18, 6, 4, 7, providerTriangleRange, -64 + -80, -64 + 80, -1, DiamondOre, DIAMOND_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.5F},
-    o_diamond_264 =  {39, 6, 4, 7, providerTriangleRange, -64 + -80, -64 + 80, -1, DiamondOre, DIAMOND_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.5F},
+    o_diamond_117 =           {11, 6, 8, 1, providerUniformRange,          0,       15, -1, DiamondOre, DIAMOND_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_diamond_118 =           {18, 6, 4, 7, providerTriangleRange, -64 + -80, -64 + 80, -1, DiamondOre, DIAMOND_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.5F},
+    o_diamond_264 =           {39, 6, 4, 7, providerTriangleRange, -64 + -80, -64 + 80, -1, DiamondOre, DIAMOND_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.5F},
+    o_diamond_264_ice_caves = {18, 6, 4, 7, providerTriangleRange, -64 + -80, -64 + 80, -1, DiamondOre, DIAMOND_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.5F},
 
     o_diorite_113 =  {3, 4, 33, 10, providerRange,        0, 0,  80, DioriteOre, DIORITE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
     o_diorite_1161 = {3, 6, 33, 10, providerRange,        0, 0,  80, DioriteOre, DIORITE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
@@ -90,20 +95,22 @@ int getOreConfig(int oreType, int mc, int biomeID, OreConfig *oconf)
     o_extra_gold_120 =  {28, 6, 9, 50, providerUniformRange, 32, 256, -1, ExtraGoldOre, GOLD_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.5F},
     o_extra_gold_264 =  {49, 6, 9, 50, providerUniformRange, 32, 256, -1, ExtraGoldOre, GOLD_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.5F},
 
-    o_gold_113 =  { 7, 4, 9, 2, providerRange,           0,  0, 32, GoldOre, GOLD_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
-    o_gold_1161 = { 7, 6, 9, 2, providerRange,           0,  0, 32, GoldOre, GOLD_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
-    o_gold_117 =  { 9, 6, 9, 2, providerUniformRange,    0, 31, -1, GoldOre, GOLD_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
-    o_gold_118 =  {14, 6, 9, 4, providerTriangleRange, -64, 32, -1, GoldOre, GOLD_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.5F},
-    o_gold_264 =  {35, 6, 9, 4, providerTriangleRange, -64, 32, -1, GoldOre, GOLD_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.5F},
+    o_gold_113 =           { 7, 4, 9, 2, providerRange,           0,  0, 32, GoldOre, GOLD_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_gold_1161 =          { 7, 6, 9, 2, providerRange,           0,  0, 32, GoldOre, GOLD_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_gold_117 =           { 9, 6, 9, 2, providerUniformRange,    0, 31, -1, GoldOre, GOLD_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_gold_118 =           {14, 6, 9, 4, providerTriangleRange, -64, 32, -1, GoldOre, GOLD_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.5F},
+    o_gold_264 =           {35, 6, 9, 4, providerTriangleRange, -64, 32, -1, GoldOre, GOLD_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.5F},
+    o_gold_264_ice_caves = {14, 6, 9, 4, providerTriangleRange, -64, 32, -1, GoldOre, GOLD_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.5F},
 
     o_granite_113 =  {2, 4, 33, 10, providerRange,        0,  0, 80, GraniteOre, GRANITE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
     o_granite_1161 = {2, 6, 33, 10, providerRange,        0,  0, 80, GraniteOre, GRANITE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
     o_granite_117 =  {2, 6, 33, 10, providerUniformRange, 0, 79, -1, GraniteOre, GRANITE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
 
-    o_gravel_113 =  {1, 4, 33, 8,  providerRange,          0,   0, 256, GravelOre, GRAVEL, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
-    o_gravel_1161 = {1, 6, 33, 8,  providerRange,          0,   0, 256, GravelOre, GRAVEL, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
-    o_gravel_117 =  {1, 6, 33, 8,  providerUniformRange,   0, 255,  -1, GravelOre, GRAVEL, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
-    o_gravel_118 =  {1, 6, 33, 14, providerUniformRange, -64, 319,  -1, GravelOre, GRAVEL, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_gravel_113 =           {1, 4, 33, 8,  providerRange,          0,   0, 256, GravelOre, GRAVEL, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_gravel_1161 =          {1, 6, 33, 8,  providerRange,          0,   0, 256, GravelOre, GRAVEL, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_gravel_117 =           {1, 6, 33, 8,  providerUniformRange,   0, 255,  -1, GravelOre, GRAVEL, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_gravel_118 =           {1, 6, 33, 14, providerUniformRange, -64, 319,  -1, GravelOre, GRAVEL, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_gravel_264_ice_caves = {25, 6, 33, 14, providerUniformRange, -64, 319,  -1, GravelOre, GRAVEL, DIM_OVERWORLD, 8, ICE_CAVE_ORE_REPLACEABLES, 0.0F},
 
     o_infested_113 =  { 0, 5, 9,  7, providerRange,          0,  0, 64, InfestedOre, INFESTED_STONE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
     o_infested_1161 = { 2, 7, 9,  7, providerRange,          0,  0, 64, InfestedOre, INFESTED_STONE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
@@ -117,70 +124,85 @@ int getOreConfig(int oreType, int mc, int biomeID, OreConfig *oconf)
     o_iron_1161 = {6, 6, 9, 20, providerRange,        0,  0, 64, IronOre, IRON_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
     o_iron_117 =  {8, 6, 9, 20, providerUniformRange, 0, 63, -1, IronOre, IRON_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
 
-    o_lapis_113 =  {10, 4, 7, 1, providerDepthAverage,   16, 16, -1, LapisOre, LAPIS_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
-    o_lapis_1161 = {10, 6, 7, 1, providerDepthAverage,   16, 16, -1, LapisOre, LAPIS_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
-    o_lapis_117 =  {12, 6, 7, 1, providerTriangleRange,   0, 30, -1, LapisOre, LAPIS_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
-    o_lapis_118 =  {21, 6, 7, 2, providerTriangleRange, -32, 32, -1, LapisOre, LAPIS_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
-    o_lapis_120 =  {22, 6, 7, 2, providerTriangleRange, -32, 32, -1, LapisOre, LAPIS_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
-    o_lapis_264 =  {43, 6, 7, 2, providerTriangleRange, -32, 32, -1, LapisOre, LAPIS_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_lapis_113 =           {10, 4, 7, 1, providerDepthAverage,   16, 16, -1, LapisOre, LAPIS_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_lapis_1161 =          {10, 6, 7, 1, providerDepthAverage,   16, 16, -1, LapisOre, LAPIS_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_lapis_117 =           {12, 6, 7, 1, providerTriangleRange,   0, 30, -1, LapisOre, LAPIS_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_lapis_118 =           {21, 6, 7, 2, providerTriangleRange, -32, 32, -1, LapisOre, LAPIS_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_lapis_120 =           {22, 6, 7, 2, providerTriangleRange, -32, 32, -1, LapisOre, LAPIS_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_lapis_264 =           {43, 6, 7, 2, providerTriangleRange, -32, 32, -1, LapisOre, LAPIS_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_lapis_264_ice_caves = {22, 6, 7, 2, providerTriangleRange, -32, 32, -1, LapisOre, LAPIS_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
 
     o_large_copper_118 = {23, 6, 20, 16, providerTriangleRange, -16, 112, -1, LargeCopperOre, COPPER_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
     o_large_copper_120 = {24, 6, 20, 16, providerTriangleRange, -16, 112, -1, LargeCopperOre, COPPER_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
     o_large_copper_264 = {45, 6, 20, 16, providerTriangleRange, -16, 112, -1, LargeCopperOre, COPPER_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
 
     // uses rareOrePlacement
-    o_large_diamond_118 = {19, 6, 12, 9, providerTriangleRange, -64 + -80, -64 + 80, -1, LargeDiamondOre, DIAMOND_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.7F},
-    o_large_diamond_120 = {20, 6, 12, 9, providerTriangleRange, -64 + -80, -64 + 80, -1, LargeDiamondOre, DIAMOND_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.7F},
-    o_large_diamond_264 = {41, 6, 12, 9, providerTriangleRange, -64 + -80, -64 + 80, -1, LargeDiamondOre, DIAMOND_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.7F},
+    o_large_diamond_118 =           {19, 6, 12, 9, providerTriangleRange, -64 + -80, -64 + 80, -1, LargeDiamondOre, DIAMOND_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.7F},
+    o_large_diamond_120 =           {20, 6, 12, 9, providerTriangleRange, -64 + -80, -64 + 80, -1, LargeDiamondOre, DIAMOND_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.7F},
+    o_large_diamond_264 =           {41, 6, 12, 9, providerTriangleRange, -64 + -80, -64 + 80, -1, LargeDiamondOre, DIAMOND_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.7F},
+    o_large_diamond_264_ice_caves = {20, 6, 12, 9, providerTriangleRange, -64 + -80, -64 + 80, -1, LargeDiamondOre, DIAMOND_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.7F},
 
-    o_lower_andesite_118 = {7, 6, 64, 2, providerUniformRange, 0, 60, -1, LowerAndesiteOre, ANDESITE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_lower_andesite_118 =           {7, 6, 64, 2, providerUniformRange, 0, 60, -1, LowerAndesiteOre, ANDESITE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_lower_andesite_264_ice_caves = {29, 6, 64, 2, providerUniformRange, 0, 60, -1, LowerAndesiteOre, ANDESITE, DIM_OVERWORLD, 8, ICE_CAVE_ORE_REPLACEABLES, 0.0F},
 
-    o_lower_coal_118 = {10, 6, 17, 20, providerTriangleRange, 0, 192, -1, LowerCoalOre, COAL_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.5F},
-    o_lower_coal_264 = {31, 6, 17, 20, providerTriangleRange, 0, 192, -1, LowerCoalOre, COAL_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.5F},
+    o_lower_coal_118 =           {10, 6, 17, 20, providerTriangleRange, 0, 192, -1, LowerCoalOre, COAL_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.5F},
+    o_lower_coal_264 =           {31, 6, 17, 20, providerTriangleRange, 0, 192, -1, LowerCoalOre, COAL_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.5F},
+    o_lower_coal_264_ice_caves = {10, 6, 17, 20, providerTriangleRange, 0, 192, -1, LowerCoalOre, COAL_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.5F},
 
-    o_lower_diorite_118 = {5, 6, 64, 2, providerUniformRange, 0, 60, -1, LowerDioriteOre, DIORITE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_lower_diorite_118 =           {5, 6, 64, 2, providerUniformRange, 0, 60, -1, LowerDioriteOre, DIORITE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_lower_diorite_264_ice_caves = {27, 6, 64, 2, providerUniformRange, 0, 60, -1, LowerDioriteOre, DIORITE, DIM_OVERWORLD, 8, ICE_CAVE_ORE_REPLACEABLES, 0.0F},
 
     // uses UniformInt.of(0, 1)
-    o_lower_gold_118 = {15, 6, 9, 1, providerUniformRange, -64, -48, -1, LowerGoldOre, GOLD_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.5F},
-    o_lower_gold_264 = {36, 6, 9, 1, providerUniformRange, -64, -48, -1, LowerGoldOre, GOLD_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.5F},
+    o_lower_gold_118 =           {15, 6, 9, 1, providerUniformRange, -64, -48, -1, LowerGoldOre, GOLD_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.5F},
+    o_lower_gold_264 =           {36, 6, 9, 1, providerUniformRange, -64, -48, -1, LowerGoldOre, GOLD_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.5F},
+    o_lower_gold_264_ice_caves = {15, 6, 9, 1, providerUniformRange, -64, -48, -1, LowerGoldOre, GOLD_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.5F},
 
     o_lower_granite_118 = {3, 6, 64, 2, providerUniformRange, 0, 60, -1, LowerGraniteOre, GRANITE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
 
-    o_lower_redstone_118 = {17, 6, 8, 8, providerTriangleRange, -64 + -32, -64 + 32, -1, LowerRedstoneOre, REDSTONE_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
-    o_lower_redstone_264 = {38, 6, 8, 8, providerTriangleRange, -64 + -32, -64 + 32, -1, LowerRedstoneOre, REDSTONE_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_lower_redstone_118 =           {17, 6, 8, 8, providerTriangleRange, -64 + -32, -64 + 32, -1, LowerRedstoneOre, REDSTONE_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_lower_redstone_264 =           {38, 6, 8, 8, providerTriangleRange, -64 + -32, -64 + 32, -1, LowerRedstoneOre, REDSTONE_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_lower_redstone_264_ice_caves = {17, 6, 8, 8, providerTriangleRange, -64 + -32, -64 + 32, -1, LowerRedstoneOre, REDSTONE_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
 
-    o_medium_diamond_120 = {19, 6, 8, 2, providerUniformRange, -64, -4, -1, MediumDiamondOre, DIAMOND_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.5F},
-    o_medium_diamond_264 = {40, 6, 8, 2, providerUniformRange, -64, -4, -1, MediumDiamondOre, DIAMOND_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.5F},
+    o_medium_diamond_120 =           {19, 6, 8, 2, providerUniformRange, -64, -4, -1, MediumDiamondOre, DIAMOND_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.5F},
+    o_medium_diamond_264 =           {40, 6, 8, 2, providerUniformRange, -64, -4, -1, MediumDiamondOre, DIAMOND_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.5F},
+    o_medium_diamond_264_ice_caves = {19, 6, 8, 2, providerUniformRange, -64, -4, -1, MediumDiamondOre, DIAMOND_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.5F},
 
-    o_middle_iron_118 = {12, 6, 9, 10, providerTriangleRange, -24, 56, -1, MiddleIronOre, IRON_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
-    o_middle_iron_264 = {33, 6, 9, 10, providerTriangleRange, -24, 56, -1, MiddleIronOre, IRON_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_middle_iron_118 =           {12, 6, 9, 10, providerTriangleRange, -24, 56, -1, MiddleIronOre, IRON_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_middle_iron_264 =           {33, 6, 9, 10, providerTriangleRange, -24, 56, -1, MiddleIronOre, IRON_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_middle_iron_264_ice_caves = {12, 6, 9, 10, providerTriangleRange, -24, 56, -1, MiddleIronOre, IRON_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
 
-    o_redstone_113 =  { 8, 4, 8, 8, providerRange,          0,  0, 16, RedstoneOre, REDSTONE_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
-    o_redstone_1161 = { 8, 6, 8, 8, providerRange,          0,  0, 16, RedstoneOre, REDSTONE_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
-    o_redstone_117 =  {10, 6, 8, 8, providerUniformRange,   0, 15, -1, RedstoneOre, REDSTONE_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
-    o_redstone_118 =  {16, 6, 8, 4, providerUniformRange, -64, 15, -1, RedstoneOre, REDSTONE_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
-    o_redstone_264 =  {37, 6, 8, 4, providerUniformRange, -64, 15, -1, RedstoneOre, REDSTONE_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_redstone_113 =           { 8, 4, 8, 8, providerRange,          0,  0, 16, RedstoneOre, REDSTONE_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_redstone_1161 =          { 8, 6, 8, 8, providerRange,          0,  0, 16, RedstoneOre, REDSTONE_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_redstone_117 =           {10, 6, 8, 8, providerUniformRange,   0, 15, -1, RedstoneOre, REDSTONE_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_redstone_118 =           {16, 6, 8, 4, providerUniformRange, -64, 15, -1, RedstoneOre, REDSTONE_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_redstone_264 =           {37, 6, 8, 4, providerUniformRange, -64, 15, -1, RedstoneOre, REDSTONE_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_redstone_264_ice_caves = {16, 6, 8, 4, providerUniformRange, -64, 15, -1, RedstoneOre, REDSTONE_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
 
-    o_small_iron_118 = {13, 6, 4, 10, providerUniformRange, -64, 72, -1, SmallIronOre, IRON_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
-    o_small_iron_264 = {34, 6, 4, 10, providerUniformRange, -64, 72, -1, SmallIronOre, IRON_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_small_iron_118 =           {13, 6, 4, 10, providerUniformRange, -64, 72, -1, SmallIronOre, IRON_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_small_iron_264 =           {34, 6, 4, 10, providerUniformRange, -64, 72, -1, SmallIronOre, IRON_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_small_iron_264_ice_caves = {13, 6, 4, 10, providerUniformRange, -64, 72, -1, SmallIronOre, IRON_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
 
     o_tuff_117 = {5, 6, 33, 1, providerUniformRange,   0, 16, -1, TuffOre, TUFF, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
     o_tuff_118 = {8, 6, 64, 2, providerUniformRange, -64,  0, -1, TuffOre, TUFF, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
 
     // uses rareOrePlacement
-    o_upper_andesite_118 = {6, 6, 64, 6, providerUniformRange, 64, 128, -1, UpperAndesiteOre, ANDESITE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_upper_andesite_118 =           {6, 6, 64, 6, providerUniformRange, 64, 128, -1, UpperAndesiteOre, ANDESITE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_upper_andesite_264_ice_caves = {28, 6, 64, 6, providerUniformRange, 64, 128, -1, UpperAndesiteOre, ANDESITE, DIM_OVERWORLD, 8, ICE_CAVE_ORE_REPLACEABLES, 0.0F},
 
-    o_upper_coal_118 = { 9, 6, 17, 30, providerUniformRange, 136, 319, -1, UpperCoalOre, COAL_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
-    o_upper_coal_264 = {30, 6, 17, 30, providerUniformRange, 136, 319, -1, UpperCoalOre, COAL_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_upper_coal_118 =           { 9, 6, 17, 30, providerUniformRange, 136, 319, -1, UpperCoalOre, COAL_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_upper_coal_264 =           {30, 6, 17, 30, providerUniformRange, 136, 319, -1, UpperCoalOre, COAL_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_upper_coal_264_ice_caves = {9, 6, 17, 30, providerUniformRange, 136, 319, -1, UpperCoalOre, COAL_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
 
     // uses rareOrePlacement
-    o_upper_diorite_118 = {4, 6, 64, 6, providerUniformRange, 64, 128, -1, UpperDioriteOre, DIORITE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_upper_diorite_118 =           {4, 6, 64, 6, providerUniformRange, 64, 128, -1, UpperDioriteOre, DIORITE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_upper_diorite_264_ice_caves = {26, 6, 64, 6, providerUniformRange, 64, 128, -1, UpperDioriteOre, DIORITE, DIM_OVERWORLD, 8, ICE_CAVE_ORE_REPLACEABLES, 0.0F},
 
     // uses rareOrePlacement
     o_upper_granite_118 = {2, 6, 64, 6, providerUniformRange, 64, 128, -1, UpperGraniteOre, GRANITE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
 
-    o_upper_iron_118 = {11, 6, 9, 90, providerTriangleRange, 80, 384, -1, UpperIronOre, IRON_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
-    o_upper_iron_264 = {32, 6, 9, 90, providerTriangleRange, 80, 384, -1, UpperIronOre, IRON_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_upper_iron_118 =           {11, 6, 9, 90, providerTriangleRange, 80, 384, -1, UpperIronOre, IRON_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_upper_iron_264 =           {32, 6, 9, 90, providerTriangleRange, 80, 384, -1, UpperIronOre, IRON_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_upper_iron_264_ice_caves = {11, 6, 9, 90, providerTriangleRange, 80, 384, -1, UpperIronOre, IRON_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
 
     // nether
     o_blackstone_1161 =                {12, 7, 33, 2, providerRange,        5, 10, 37, BlackstoneOre, BLACKSTONE, DIM_NETHER, 1, NETHERRACK_REPLACEABLES, 0.0F},
@@ -253,11 +275,13 @@ int getOreConfig(int oreType, int mc, int biomeID, OreConfig *oconf)
     case BuriedDiamondOre:
         if (mc < MC_1_20) *oconf = o_buried_diamond_118;
         else if (mc < MC_26_4) *oconf = o_buried_diamond_120;
+        else if (biomeID == ice_caves) *oconf = o_buried_diamond_264_ice_caves;
         else *oconf = o_buried_diamond_264;
         return mc > MC_1_17;
     case BuriedLapisOre:
         if (mc < MC_1_20) *oconf = o_buried_lapis_118;
         else if (mc < MC_26_4) *oconf = o_buried_lapis_120;
+        else if (biomeID == ice_caves) *oconf = o_buried_lapis_264_ice_caves;
         else *oconf = o_buried_lapis_264;
         return mc > MC_1_17;
     case ClayOre:
@@ -274,6 +298,7 @@ int getOreConfig(int oreType, int mc, int biomeID, OreConfig *oconf)
         if (mc < MC_1_18) *oconf = o_copper_117;
         else if (mc < MC_1_20) *oconf = o_copper_118;
         else if (mc < MC_26_4) *oconf = o_copper_120;
+        else if (biomeID == ice_caves) *oconf = o_copper_264_ice_caves;
         else *oconf = o_copper_264;
         return mc > MC_1_16;
     case DeepslateOre:
@@ -284,6 +309,7 @@ int getOreConfig(int oreType, int mc, int biomeID, OreConfig *oconf)
         else if (mc < MC_1_17) *oconf = o_diamond_1161;
         else if (mc < MC_1_18) *oconf = o_diamond_117;
         else if (mc < MC_26_4) *oconf = o_diamond_118;
+        else if (biomeID == ice_caves) *oconf = o_diamond_264_ice_caves;
         else *oconf = o_diamond_264;
         return mc > MC_1_12;
     case DioriteOre:
@@ -319,6 +345,7 @@ int getOreConfig(int oreType, int mc, int biomeID, OreConfig *oconf)
         else if (mc < MC_1_17) *oconf = o_gold_1161;
         else if (mc < MC_1_18) *oconf = o_gold_117;
         else if (mc < MC_26_4) *oconf = o_gold_118;
+        else if (biomeID == ice_caves) *oconf = o_gold_264_ice_caves;
         else *oconf = o_gold_264;
         return mc > MC_1_12;
     case GraniteOre:
@@ -330,6 +357,7 @@ int getOreConfig(int oreType, int mc, int biomeID, OreConfig *oconf)
         if (mc < MC_1_16_1) *oconf = o_gravel_113;
         else if (mc < MC_1_17) *oconf = o_gravel_1161;
         else if (mc < MC_1_18) *oconf = o_gravel_117;
+        else if (mc >= MC_26_4 && biomeID == ice_caves) *oconf = o_gravel_264_ice_caves;
         else *oconf = o_gravel_118;
         return mc > MC_1_12;
     case InfestedOre:
@@ -352,6 +380,7 @@ int getOreConfig(int oreType, int mc, int biomeID, OreConfig *oconf)
         else if (mc < MC_1_18) *oconf = o_lapis_117;
         else if (mc < MC_1_20) *oconf = o_lapis_118;
         else if (mc < MC_26_4) *oconf = o_lapis_120;
+        else if (biomeID == ice_caves) *oconf = o_lapis_264_ice_caves;
         else *oconf = o_lapis_264;
         return mc > MC_1_12;
     case LargeCopperOre:
@@ -362,20 +391,25 @@ int getOreConfig(int oreType, int mc, int biomeID, OreConfig *oconf)
     case LargeDiamondOre:
         if (mc < MC_1_20) *oconf = o_large_diamond_118;
         else if (mc < MC_26_4) *oconf = o_large_diamond_120;
+        else if (biomeID == ice_caves) *oconf = o_large_diamond_264_ice_caves;
         else *oconf = o_large_diamond_264;
         return mc > MC_1_17;
     case LowerAndesiteOre:
-        *oconf = o_lower_andesite_118;
+        if (mc >= MC_26_4 && biomeID == ice_caves) *oconf = o_lower_andesite_264_ice_caves;
+        else *oconf = o_lower_andesite_118;
         return mc > MC_1_17;
     case LowerCoalOre:
         if (mc < MC_26_4) *oconf = o_lower_coal_118;
+        else if (biomeID == ice_caves) *oconf = o_lower_coal_264_ice_caves;
         else *oconf = o_lower_coal_264;
         return mc > MC_1_17;
     case LowerDioriteOre:
-        *oconf = o_lower_diorite_118;
+        if (mc >= MC_26_4 && biomeID == ice_caves) *oconf = o_lower_diorite_264_ice_caves;
+        else *oconf = o_lower_diorite_118;
         return mc > MC_1_17;
     case LowerGoldOre:
         if (mc < MC_26_4) *oconf = o_lower_gold_118;
+        else if (biomeID == ice_caves) *oconf = o_lower_gold_264_ice_caves;
         else *oconf = o_lower_gold_264;
         return mc > MC_1_17;
     case LowerGraniteOre:
@@ -383,14 +417,17 @@ int getOreConfig(int oreType, int mc, int biomeID, OreConfig *oconf)
         return mc > MC_1_17;
     case LowerRedstoneOre:
         if (mc < MC_26_4) *oconf = o_lower_redstone_118;
+        else if (biomeID == ice_caves) *oconf = o_lower_redstone_264_ice_caves;
         else *oconf = o_lower_redstone_264;
         return mc > MC_1_17;
     case MediumDiamondOre:
         if (mc < MC_26_4) *oconf = o_medium_diamond_120;
+        else if (biomeID == ice_caves) *oconf = o_medium_diamond_264_ice_caves;
         else *oconf = o_medium_diamond_264;
         return mc > MC_1_19;
     case MiddleIronOre:
         if (mc < MC_26_4) *oconf = o_middle_iron_118;
+        else if (biomeID == ice_caves) *oconf = o_middle_iron_264_ice_caves;
         else *oconf = o_middle_iron_264;
         return mc > MC_1_17;
     case RedstoneOre:
@@ -398,10 +435,12 @@ int getOreConfig(int oreType, int mc, int biomeID, OreConfig *oconf)
         else if (mc < MC_1_17) *oconf = o_redstone_1161;
         else if (mc < MC_1_18) *oconf = o_redstone_117;
         else if (mc < MC_26_4) *oconf = o_redstone_118;
+        else if (biomeID == ice_caves) *oconf = o_redstone_264_ice_caves;
         else *oconf = o_redstone_264;
         return mc > MC_1_12;
     case SmallIronOre:
         if (mc < MC_26_4) *oconf = o_small_iron_118;
+        else if (biomeID == ice_caves) *oconf = o_small_iron_264_ice_caves;
         else *oconf = o_small_iron_264;
         return mc > MC_1_17;
     case TuffOre:
@@ -409,20 +448,24 @@ int getOreConfig(int oreType, int mc, int biomeID, OreConfig *oconf)
         else *oconf = o_tuff_118;
         return mc > MC_1_16;
     case UpperAndesiteOre:
-        *oconf = o_upper_andesite_118;
+        if (mc >= MC_26_4 && biomeID == ice_caves) *oconf = o_upper_andesite_264_ice_caves;
+        else *oconf = o_upper_andesite_118;
         return mc > MC_1_17;
     case UpperCoalOre:
         if (mc < MC_26_4) *oconf = o_upper_coal_118;
+        else if (biomeID == ice_caves) *oconf = o_upper_coal_264_ice_caves;
         else *oconf = o_upper_coal_264;
         return mc > MC_1_17;
     case UpperDioriteOre:
-        *oconf = o_upper_diorite_118;
+        if (mc >= MC_26_4 && biomeID == ice_caves) *oconf = o_upper_diorite_264_ice_caves;
+        else *oconf = o_upper_diorite_118;
         return mc > MC_1_17;
     case UpperGraniteOre:
         *oconf = o_upper_granite_118;
         return mc > MC_1_17;
     case UpperIronOre:
         if (mc < MC_26_4) *oconf = o_upper_iron_118;
+        else if (biomeID == ice_caves) *oconf = o_upper_iron_264_ice_caves;
         else *oconf = o_upper_iron_264;
         return mc > MC_1_17;
     // nether
