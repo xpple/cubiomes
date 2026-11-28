@@ -17,6 +17,51 @@ public class Cubiomes extends Cubiomes_1 {
     Cubiomes() {
         // Should not be called directly
     }
+    private static final int FORTUNE = (int)22L;
+    /**
+     * {@snippet lang=c :
+     * enum Enchantment.FORTUNE = 22
+     * }
+     */
+    public static int FORTUNE() {
+        return FORTUNE;
+    }
+    private static final int LUCK_OF_THE_SEA = (int)23L;
+    /**
+     * {@snippet lang=c :
+     * enum Enchantment.LUCK_OF_THE_SEA = 23
+     * }
+     */
+    public static int LUCK_OF_THE_SEA() {
+        return LUCK_OF_THE_SEA;
+    }
+    private static final int LURE = (int)24L;
+    /**
+     * {@snippet lang=c :
+     * enum Enchantment.LURE = 24
+     * }
+     */
+    public static int LURE() {
+        return LURE;
+    }
+    private static final int POWER = (int)25L;
+    /**
+     * {@snippet lang=c :
+     * enum Enchantment.POWER = 25
+     * }
+     */
+    public static int POWER() {
+        return POWER;
+    }
+    private static final int PUNCH = (int)26L;
+    /**
+     * {@snippet lang=c :
+     * enum Enchantment.PUNCH = 26
+     * }
+     */
+    public static int PUNCH() {
+        return PUNCH;
+    }
     private static final int FLAME = (int)27L;
     /**
      * {@snippet lang=c :
