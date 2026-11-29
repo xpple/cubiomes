@@ -372,10 +372,14 @@ static void init_rolls(const cJSON* pool_data, LootPool* pool)
 }
 
 static int init_conditions(const cJSON* conditions, LootItemCondition* output) {
-    cJSON* condition = NULL;
+    const cJSON* condition = cJSON_IsObject(conditions) ? conditions : conditions ? conditions->child : NULL;
     int idx = 0;
-    cJSON_ArrayForEach(condition, conditions) {
-        char *condition_string = cJSON_GetObjectItem(condition, "condition")->valuestring;
+    for (; condition != NULL; condition = cJSON_IsObject(conditions) ? NULL : condition->next) {
+        cJSON* type = cJSON_GetObjectItem(condition, "condition");
+        if (type == NULL) {
+            type = cJSON_GetObjectItem(condition, "type");
+        }
+        char *condition_string = type->valuestring;
         if (strcmp(condition_string, "minecraft:random_chance") == 0) {
             float chance = (float) cJSON_GetObjectItem(condition, "chance")->valuedouble;
             create_random_chance(&output[idx], chance);
@@ -582,7 +586,10 @@ static int init_loot_pool(const cJSON* pool_data, const int pool_id, LootTableCo
     init_rolls(pool_data, pool);
 
     cJSON* conditions = cJSON_GetObjectItem(pool_data, "conditions");
-    pool->pool_condition_count = cJSON_GetArraySize(conditions);
+    if (conditions == NULL) {
+        conditions = cJSON_GetObjectItem(pool_data, "condition");
+    }
+    pool->pool_condition_count = cJSON_IsObject(conditions) ? 1 : cJSON_GetArraySize(conditions);
 
     // count entries
     cJSON* entries = cJSON_GetObjectItem(pool_data, "entries");
