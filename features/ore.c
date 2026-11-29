@@ -106,10 +106,10 @@ int getOreConfig(int oreType, int mc, int biomeID, OreConfig *oconf)
     o_granite_1161 = {2, 6, 33, 10, providerRange,        0,  0, 80, GraniteOre, GRANITE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
     o_granite_117 =  {2, 6, 33, 10, providerUniformRange, 0, 79, -1, GraniteOre, GRANITE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
 
-    o_gravel_113 =           {1, 4, 33, 8,  providerRange,          0,   0, 256, GravelOre, GRAVEL, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
-    o_gravel_1161 =          {1, 6, 33, 8,  providerRange,          0,   0, 256, GravelOre, GRAVEL, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
-    o_gravel_117 =           {1, 6, 33, 8,  providerUniformRange,   0, 255,  -1, GravelOre, GRAVEL, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
-    o_gravel_118 =           {1, 6, 33, 14, providerUniformRange, -64, 319,  -1, GravelOre, GRAVEL, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_gravel_113 =           { 1, 4, 33, 8,  providerRange,          0,   0, 256, GravelOre, GRAVEL, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_gravel_1161 =          { 1, 6, 33, 8,  providerRange,          0,   0, 256, GravelOre, GRAVEL, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_gravel_117 =           { 1, 6, 33, 8,  providerUniformRange,   0, 255,  -1, GravelOre, GRAVEL, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_gravel_118 =           { 1, 6, 33, 14, providerUniformRange, -64, 319,  -1, GravelOre, GRAVEL, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
     o_gravel_264_ice_caves = {25, 6, 33, 14, providerUniformRange, -64, 319,  -1, GravelOre, GRAVEL, DIM_OVERWORLD, 8, ICE_CAVE_ORE_REPLACEABLES, 0.0F},
 
     o_infested_113 =  { 0, 5, 9,  7, providerRange,          0,  0, 64, InfestedOre, INFESTED_STONE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
@@ -142,14 +142,14 @@ int getOreConfig(int oreType, int mc, int biomeID, OreConfig *oconf)
     o_large_diamond_264 =           {41, 6, 12, 9, providerTriangleRange, -64 + -80, -64 + 80, -1, LargeDiamondOre, DIAMOND_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.7F},
     o_large_diamond_264_ice_caves = {20, 6, 12, 9, providerTriangleRange, -64 + -80, -64 + 80, -1, LargeDiamondOre, DIAMOND_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.7F},
 
-    o_lower_andesite_118 =           {7, 6, 64, 2, providerUniformRange, 0, 60, -1, LowerAndesiteOre, ANDESITE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_lower_andesite_118 =           { 7, 6, 64, 2, providerUniformRange, 0, 60, -1, LowerAndesiteOre, ANDESITE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
     o_lower_andesite_264_ice_caves = {29, 6, 64, 2, providerUniformRange, 0, 60, -1, LowerAndesiteOre, ANDESITE, DIM_OVERWORLD, 8, ICE_CAVE_ORE_REPLACEABLES, 0.0F},
 
     o_lower_coal_118 =           {10, 6, 17, 20, providerTriangleRange, 0, 192, -1, LowerCoalOre, COAL_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.5F},
     o_lower_coal_264 =           {31, 6, 17, 20, providerTriangleRange, 0, 192, -1, LowerCoalOre, COAL_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.5F},
     o_lower_coal_264_ice_caves = {10, 6, 17, 20, providerTriangleRange, 0, 192, -1, LowerCoalOre, COAL_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.5F},
 
-    o_lower_diorite_118 =           {5, 6, 64, 2, providerUniformRange, 0, 60, -1, LowerDioriteOre, DIORITE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_lower_diorite_118 =           { 5, 6, 64, 2, providerUniformRange, 0, 60, -1, LowerDioriteOre, DIORITE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
     o_lower_diorite_264_ice_caves = {27, 6, 64, 2, providerUniformRange, 0, 60, -1, LowerDioriteOre, DIORITE, DIM_OVERWORLD, 8, ICE_CAVE_ORE_REPLACEABLES, 0.0F},
 
     // uses UniformInt.of(0, 1)
@@ -186,15 +186,15 @@ int getOreConfig(int oreType, int mc, int biomeID, OreConfig *oconf)
     o_tuff_118 = {8, 6, 64, 2, providerUniformRange, -64,  0, -1, TuffOre, TUFF, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
 
     // uses rareOrePlacement
-    o_upper_andesite_118 =           {6, 6, 64, 6, providerUniformRange, 64, 128, -1, UpperAndesiteOre, ANDESITE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_upper_andesite_118 =           { 6, 6, 64, 6, providerUniformRange, 64, 128, -1, UpperAndesiteOre, ANDESITE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
     o_upper_andesite_264_ice_caves = {28, 6, 64, 6, providerUniformRange, 64, 128, -1, UpperAndesiteOre, ANDESITE, DIM_OVERWORLD, 8, ICE_CAVE_ORE_REPLACEABLES, 0.0F},
 
     o_upper_coal_118 =           { 9, 6, 17, 30, providerUniformRange, 136, 319, -1, UpperCoalOre, COAL_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
     o_upper_coal_264 =           {30, 6, 17, 30, providerUniformRange, 136, 319, -1, UpperCoalOre, COAL_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
-    o_upper_coal_264_ice_caves = {9, 6, 17, 30, providerUniformRange, 136, 319, -1, UpperCoalOre, COAL_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_upper_coal_264_ice_caves = { 9, 6, 17, 30, providerUniformRange, 136, 319, -1, UpperCoalOre, COAL_ORE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
 
     // uses rareOrePlacement
-    o_upper_diorite_118 =           {4, 6, 64, 6, providerUniformRange, 64, 128, -1, UpperDioriteOre, DIORITE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
+    o_upper_diorite_118 =           { 4, 6, 64, 6, providerUniformRange, 64, 128, -1, UpperDioriteOre, DIORITE, DIM_OVERWORLD, 6, BASE_STONE_OVERWORLD_REPLACEABLES, 0.0F},
     o_upper_diorite_264_ice_caves = {26, 6, 64, 6, providerUniformRange, 64, 128, -1, UpperDioriteOre, DIORITE, DIM_OVERWORLD, 8, ICE_CAVE_ORE_REPLACEABLES, 0.0F},
 
     // uses rareOrePlacement
@@ -770,8 +770,10 @@ void generateOrePositions(const Generator *g, const SurfaceNoise *sn, const OreC
     int oreSize = 2 * (ceil(size) + amortizedSize);
     int radius = 2 * (2 + amortizedSize);
 
-    for (int x = startX >> 2; x <= (startX + oreSize) >> 2; ++x) {
-        for (int z = startZ >> 2; z <= (startZ + oreSize) >> 2; ++z) {
+    int endX = startX + oreSize - (mc >= MC_26_4);
+    int endZ = startZ + oreSize - (mc >= MC_26_4);
+    for (int x = startX >> 2; x <= endX >> 2; ++x) {
+        for (int z = startZ >> 2; z <= endZ >> 2; ++z) {
             float y;
             mapApproxHeight(&y, 0, g, sn, x, z, 1, 1);
             if (startY <= (g->dim == DIM_OVERWORLD ? (int) floor(y) : 128)) {
@@ -782,8 +784,156 @@ void generateOrePositions(const Generator *g, const SurfaceNoise *sn, const OreC
     }
 }
 
+static void generateVeinPart264(const OreConfig *config, RandomSource *rnd, double x0, double x1, double z0, double z1, double y0, double y1, int xStart, int zStart, int sizeXZ, Pos3List *pos3s) {
+    int size = config->size;
+    if (size == 0) return;
+    double data[size * 4];
+    double maxRadius = 0.0;
+
+    for (int i = 0; i < size; i++) {
+        float step = (float)i / size;
+        double xx = lerp(step, x0, x1);
+        double yy = lerp(step, y0, y1);
+        double zz = lerp(step, z0, z1);
+        double ss = absNextDouble(rnd) * size / 16.0;
+        double r = ((sin((float)PI * step) + 1.0F) * ss + 1.0) / 2.0;
+        data[i * 4 + 0] = xx;
+        data[i * 4 + 1] = yy;
+        data[i * 4 + 2] = zz;
+        data[i * 4 + 3] = r;
+        maxRadius = MAX(maxRadius, r);
+    }
+
+    double dx = x1 - x0;
+    double dy = y1 - y0;
+    double dz = z1 - z0;
+    double stepDist = sqrt(dx * dx + dy * dy + dz * dz) / size;
+
+    for (int i = 0; i < size - 1; i++) {
+        if (data[i * 4 + 3] <= 0.0) continue;
+        double radius = data[i * 4 + 3];
+
+        for (int j = i + 1; j < size; j++) {
+            double otherRadius = data[j * 4 + 3];
+            if (otherRadius <= 0.0) continue;
+            double dist = (j - i) * stepDist;
+            double dr = radius - otherRadius;
+            if (dr * dr > dist * dist) {
+                if (dr <= 0.0) {
+                    data[i * 4 + 3] = -1.0;
+                    break;
+                }
+
+                data[j * 4 + 3] = -1.0;
+            }
+
+            if (dist > maxRadius) {
+                break;
+            }
+        }
+    }
+
+    int lowestAllowedY = config->dim == DIM_OVERWORLD ? -64 : 0;
+    int highestAllowedY = config->dim == DIM_OVERWORLD ? 319 : 255;
+    int gridMaxX = xStart + sizeXZ - 1;
+    int gridMaxZ = zStart + sizeXZ - 1;
+    int columnMinY[sizeXZ * sizeXZ];
+    int columnMaxY[sizeXZ * sizeXZ];
+    for (int i = 0; i < sizeXZ * sizeXZ; i++) {
+        columnMinY[i] = INT_MAX;
+        columnMaxY[i] = INT_MIN;
+    }
+    int touchedMinX = sizeXZ;
+    int touchedMaxX = -1;
+    int touchedMinZ = sizeXZ;
+    int touchedMaxZ = -1;
+
+    for (int i = 0; i < size; i++) {
+        double r = data[i * 4 + 3];
+        if (r < 0.0) continue;
+        double rSq = r * r;
+        double xx = data[i * 4 + 0];
+        double yy = data[i * 4 + 1];
+        double zz = data[i * 4 + 2];
+        int floorXMin = (int)floor(xx - r);
+        int xMin = MAX(floorXMin, xStart);
+        int floorZMin = (int)floor(zz - r);
+        int zMin = MAX(floorZMin, zStart);
+        int floorXMax = (int)floor(xx + r);
+        int xMax = MAX(floorXMax, xMin);
+        xMax = MIN(xMax, gridMaxX);
+        int floorZMax = (int)floor(zz + r);
+        int zMax = MAX(floorZMax, zMin);
+        zMax = MIN(zMax, gridMaxZ);
+        touchedMinX = MIN(touchedMinX, xMin - xStart);
+        touchedMaxX = MAX(touchedMaxX, xMax - xStart);
+        touchedMinZ = MIN(touchedMinZ, zMin - zStart);
+        touchedMaxZ = MAX(touchedMaxZ, zMax - zStart);
+
+        for (int x = xMin; x <= xMax; x++) {
+            double dx = x + 0.5 - xx;
+            double remainingAfterXSqr = rSq - dx * dx;
+            if (remainingAfterXSqr <= 0.0) continue;
+            int rowOffset = (x - xStart) * sizeXZ - zStart;
+
+            for (int z = zMin; z <= zMax; z++) {
+                double dz = z + 0.5 - zz;
+                double remainingSqr = remainingAfterXSqr - dz * dz;
+                if (remainingSqr <= 0.0) continue;
+                double halfSpan = sqrt(remainingSqr);
+                int floorYLow = (int)floor(yy - 0.5 - halfSpan) + 1;
+                int yLow = MAX(floorYLow, lowestAllowedY);
+                int floorYHigh = (int)ceil(yy - 0.5 + halfSpan) - 1;
+                int yHigh = MIN(floorYHigh, highestAllowedY);
+                if (yLow <= yHigh) {
+                    int index = rowOffset + z;
+                    columnMinY[index] = MIN(columnMinY[index], yLow);
+                    columnMaxY[index] = MAX(columnMaxY[index], yHigh);
+                }
+            }
+        }
+    }
+
+    for (int gridX = touchedMinX; gridX <= touchedMaxX; gridX++) {
+        int x = xStart + gridX;
+        int rowOffset = gridX * sizeXZ;
+
+        for (int gridZ = touchedMinZ; gridZ <= touchedMaxZ; gridZ++) {
+            int index = rowOffset + gridZ;
+            int yMin = columnMinY[index];
+            if (yMin == INT_MAX) continue;
+            int yMax = columnMaxY[index];
+            int z = zStart + gridZ;
+
+            for (int y = yMin; y <= yMax; y++) {
+                Pos3 pos = {x, y, z};
+                // TODO: check if the block at pos is contained in config->replaceBlocks
+                if (1) {
+                    float chance = config->discardChanceOnAirExposure;
+                    int skipAirCheck;
+                    if (chance <= 0.0F) {
+                        skipAirCheck = 1;
+                    } else {
+                        skipAirCheck = chance >= 1.0F ? 0 : absNextFloat(rnd) >= chance;
+                    }
+                    if (skipAirCheck) {
+                        appendPos3List(pos3s, pos);
+                    } else if (1) { // TODO: check if the block at pos is not air-exposed
+                        appendPos3List(pos3s, pos);
+                    }
+                }
+            }
+        }
+    }
+}
+
 void generateVeinPart(int mc, const OreConfig *config, RandomSource *rnd, double offsetXPos, double offsetXNeg, double offsetZPos, double offsetZNeg, double offsetYPos, double offsetYNeg, int startX, int startY, int startZ, int oreSize, int radius, Pos3List* pos3s)
 {
+    if (mc >= MC_26_4) {
+        generateVeinPart264(config, rnd, offsetXPos, offsetXNeg, offsetZPos, offsetZNeg, offsetYPos, offsetYNeg, startX, startZ, oreSize, pos3s);
+        return;
+    }
+
     const int minBuildHeight = mc <= MC_1_17 ? 0 : -64;
     const int maxBuildHeight = mc <= MC_1_17 ? 256 : 320;
     int slots = BITNSLOTS(oreSize * radius * oreSize);
