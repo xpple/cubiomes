@@ -16950,9 +16950,9 @@ class Cubiomes_1 extends Cubiomes$shared {
     private static class low20QuadIdeal$constants {
         public static final SequenceLayout LAYOUT = MemoryLayout.sequenceLayout(0, Cubiomes.C_LONG);
         public static final MemorySegment SEGMENT = SYMBOL_LOOKUP.findOrThrow("low20QuadIdeal").reinterpret(LAYOUT.byteSize());
-    public static final VarHandle HANDLE = LAYOUT.varHandle();
+        public static final VarHandle HANDLE = LAYOUT.varHandle(sequenceElement());
 
-        public static final long[] DIMS = {  };
+        public static final long[] DIMS = { 0 };
     }
 
     /**
@@ -16995,12 +16995,32 @@ class Cubiomes_1 extends Cubiomes$shared {
         MemorySegment.copy(varValue, 0L, low20QuadIdeal$constants.SEGMENT, 0L, low20QuadIdeal$constants.LAYOUT.byteSize());
     }
 
+    /**
+     * Indexed getter for variable:
+     * {@snippet lang=c :
+     * extern const uint64_t low20QuadIdeal[]
+     * }
+     */
+    public static long low20QuadIdeal(long index0) {
+        return (long)low20QuadIdeal$constants.HANDLE.get(low20QuadIdeal$constants.SEGMENT, 0L, index0);
+    }
+
+    /**
+     * Indexed setter for variable:
+     * {@snippet lang=c :
+     * extern const uint64_t low20QuadIdeal[]
+     * }
+     */
+    public static void low20QuadIdeal(long index0, long varValue) {
+        low20QuadIdeal$constants.HANDLE.set(low20QuadIdeal$constants.SEGMENT, 0L, index0, varValue);
+    }
+
     private static class low20QuadClassic$constants {
         public static final SequenceLayout LAYOUT = MemoryLayout.sequenceLayout(0, Cubiomes.C_LONG);
         public static final MemorySegment SEGMENT = SYMBOL_LOOKUP.findOrThrow("low20QuadClassic").reinterpret(LAYOUT.byteSize());
-    public static final VarHandle HANDLE = LAYOUT.varHandle();
+        public static final VarHandle HANDLE = LAYOUT.varHandle(sequenceElement());
 
-        public static final long[] DIMS = {  };
+        public static final long[] DIMS = { 0 };
     }
 
     /**
@@ -17043,12 +17063,32 @@ class Cubiomes_1 extends Cubiomes$shared {
         MemorySegment.copy(varValue, 0L, low20QuadClassic$constants.SEGMENT, 0L, low20QuadClassic$constants.LAYOUT.byteSize());
     }
 
+    /**
+     * Indexed getter for variable:
+     * {@snippet lang=c :
+     * extern const uint64_t low20QuadClassic[]
+     * }
+     */
+    public static long low20QuadClassic(long index0) {
+        return (long)low20QuadClassic$constants.HANDLE.get(low20QuadClassic$constants.SEGMENT, 0L, index0);
+    }
+
+    /**
+     * Indexed setter for variable:
+     * {@snippet lang=c :
+     * extern const uint64_t low20QuadClassic[]
+     * }
+     */
+    public static void low20QuadClassic(long index0, long varValue) {
+        low20QuadClassic$constants.HANDLE.set(low20QuadClassic$constants.SEGMENT, 0L, index0, varValue);
+    }
+
     private static class low20QuadFeature24Point128$constants {
         public static final SequenceLayout LAYOUT = MemoryLayout.sequenceLayout(0, Cubiomes.C_LONG);
         public static final MemorySegment SEGMENT = SYMBOL_LOOKUP.findOrThrow("low20QuadFeature24Point128").reinterpret(LAYOUT.byteSize());
-    public static final VarHandle HANDLE = LAYOUT.varHandle();
+        public static final VarHandle HANDLE = LAYOUT.varHandle(sequenceElement());
 
-        public static final long[] DIMS = {  };
+        public static final long[] DIMS = { 0 };
     }
 
     /**
@@ -17091,12 +17131,32 @@ class Cubiomes_1 extends Cubiomes$shared {
         MemorySegment.copy(varValue, 0L, low20QuadFeature24Point128$constants.SEGMENT, 0L, low20QuadFeature24Point128$constants.LAYOUT.byteSize());
     }
 
+    /**
+     * Indexed getter for variable:
+     * {@snippet lang=c :
+     * extern const uint64_t low20QuadFeature24Point128[]
+     * }
+     */
+    public static long low20QuadFeature24Point128(long index0) {
+        return (long)low20QuadFeature24Point128$constants.HANDLE.get(low20QuadFeature24Point128$constants.SEGMENT, 0L, index0);
+    }
+
+    /**
+     * Indexed setter for variable:
+     * {@snippet lang=c :
+     * extern const uint64_t low20QuadFeature24Point128[]
+     * }
+     */
+    public static void low20QuadFeature24Point128(long index0, long varValue) {
+        low20QuadFeature24Point128$constants.HANDLE.set(low20QuadFeature24Point128$constants.SEGMENT, 0L, index0, varValue);
+    }
+
     private static class low20QuadHutNormal$constants {
         public static final SequenceLayout LAYOUT = MemoryLayout.sequenceLayout(0, Cubiomes.C_LONG);
         public static final MemorySegment SEGMENT = SYMBOL_LOOKUP.findOrThrow("low20QuadHutNormal").reinterpret(LAYOUT.byteSize());
-    public static final VarHandle HANDLE = LAYOUT.varHandle();
+        public static final VarHandle HANDLE = LAYOUT.varHandle(sequenceElement());
 
-        public static final long[] DIMS = {  };
+        public static final long[] DIMS = { 0 };
     }
 
     /**
@@ -17139,12 +17199,32 @@ class Cubiomes_1 extends Cubiomes$shared {
         MemorySegment.copy(varValue, 0L, low20QuadHutNormal$constants.SEGMENT, 0L, low20QuadHutNormal$constants.LAYOUT.byteSize());
     }
 
+    /**
+     * Indexed getter for variable:
+     * {@snippet lang=c :
+     * extern const uint64_t low20QuadHutNormal[]
+     * }
+     */
+    public static long low20QuadHutNormal(long index0) {
+        return (long)low20QuadHutNormal$constants.HANDLE.get(low20QuadHutNormal$constants.SEGMENT, 0L, index0);
+    }
+
+    /**
+     * Indexed setter for variable:
+     * {@snippet lang=c :
+     * extern const uint64_t low20QuadHutNormal[]
+     * }
+     */
+    public static void low20QuadHutNormal(long index0, long varValue) {
+        low20QuadHutNormal$constants.HANDLE.set(low20QuadHutNormal$constants.SEGMENT, 0L, index0, varValue);
+    }
+
     private static class low20QuadHutBarely$constants {
         public static final SequenceLayout LAYOUT = MemoryLayout.sequenceLayout(0, Cubiomes.C_LONG);
         public static final MemorySegment SEGMENT = SYMBOL_LOOKUP.findOrThrow("low20QuadHutBarely").reinterpret(LAYOUT.byteSize());
-    public static final VarHandle HANDLE = LAYOUT.varHandle();
+        public static final VarHandle HANDLE = LAYOUT.varHandle(sequenceElement());
 
-        public static final long[] DIMS = {  };
+        public static final long[] DIMS = { 0 };
     }
 
     /**
@@ -17185,6 +17265,26 @@ class Cubiomes_1 extends Cubiomes$shared {
      */
     public static void low20QuadHutBarely(MemorySegment varValue) {
         MemorySegment.copy(varValue, 0L, low20QuadHutBarely$constants.SEGMENT, 0L, low20QuadHutBarely$constants.LAYOUT.byteSize());
+    }
+
+    /**
+     * Indexed getter for variable:
+     * {@snippet lang=c :
+     * extern const uint64_t low20QuadHutBarely[]
+     * }
+     */
+    public static long low20QuadHutBarely(long index0) {
+        return (long)low20QuadHutBarely$constants.HANDLE.get(low20QuadHutBarely$constants.SEGMENT, 0L, index0);
+    }
+
+    /**
+     * Indexed setter for variable:
+     * {@snippet lang=c :
+     * extern const uint64_t low20QuadHutBarely[]
+     * }
+     */
+    public static void low20QuadHutBarely(long index0, long varValue) {
+        low20QuadHutBarely$constants.HANDLE.set(low20QuadHutBarely$constants.SEGMENT, 0L, index0, varValue);
     }
     private static final int CST_NONE = (int)0L;
     /**

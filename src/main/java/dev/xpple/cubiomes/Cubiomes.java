@@ -1011,14 +1011,14 @@ public class Cubiomes extends Cubiomes_1 {
     private static class MOB_EFFECTS$constants {
         public static final SequenceLayout LAYOUT = MemoryLayout.sequenceLayout(40, MobEffect.layout());
         public static final MemorySegment SEGMENT = SYMBOL_LOOKUP.findOrThrow("MOB_EFFECTS").reinterpret(LAYOUT.byteSize());
-    public static final MethodHandle HANDLE = LAYOUT.sliceHandle(sequenceElement());
+        public static final MethodHandle HANDLE = LAYOUT.sliceHandle(sequenceElement());
         public static final long[] DIMS = { 40 };
     }
 
     /**
      * Layout for variable:
      * {@snippet lang=c :
-     * extern const struct MobEffect MOB_EFFECTS[40]
+     * extern const MobEffect MOB_EFFECTS[40]
      * }
      */
     public static SequenceLayout MOB_EFFECTS$layout() {
@@ -1028,7 +1028,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Dimensions for array variable:
      * {@snippet lang=c :
-     * extern const struct MobEffect MOB_EFFECTS[40]
+     * extern const MobEffect MOB_EFFECTS[40]
      * }
      */
     public static long[] MOB_EFFECTS$dimensions() {
@@ -1038,7 +1038,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Getter for variable:
      * {@snippet lang=c :
-     * extern const struct MobEffect MOB_EFFECTS[40]
+     * extern const MobEffect MOB_EFFECTS[40]
      * }
      */
     public static MemorySegment MOB_EFFECTS() {
@@ -1048,7 +1048,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Setter for variable:
      * {@snippet lang=c :
-     * extern const struct MobEffect MOB_EFFECTS[40]
+     * extern const MobEffect MOB_EFFECTS[40]
      * }
      */
     public static void MOB_EFFECTS(MemorySegment varValue) {
@@ -1058,7 +1058,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Indexed getter for variable:
      * {@snippet lang=c :
-     * extern const struct MobEffect MOB_EFFECTS[40]
+     * extern const MobEffect MOB_EFFECTS[40]
      * }
      */
     public static MemorySegment MOB_EFFECTS(long index0) {
@@ -1074,7 +1074,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Indexed setter for variable:
      * {@snippet lang=c :
-     * extern const struct MobEffect MOB_EFFECTS[40]
+     * extern const MobEffect MOB_EFFECTS[40]
      * }
      */
     public static void MOB_EFFECTS(long index0, MemorySegment varValue) {
@@ -1084,7 +1084,7 @@ public class Cubiomes extends Cubiomes_1 {
     private static class POTIONS$constants {
         public static final SequenceLayout LAYOUT = MemoryLayout.sequenceLayout(46, Potion.layout());
         public static final MemorySegment SEGMENT = SYMBOL_LOOKUP.findOrThrow("POTIONS").reinterpret(LAYOUT.byteSize());
-    public static final MethodHandle HANDLE = LAYOUT.sliceHandle(sequenceElement());
+        public static final MethodHandle HANDLE = LAYOUT.sliceHandle(sequenceElement());
         public static final long[] DIMS = { 46 };
     }
 
@@ -1349,7 +1349,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * void create_set_count(LootFunction *lf, const int min, const int max)
+     * void create_set_count(LootFunction *lf, int min, int max)
      * }
      */
     public static FunctionDescriptor create_set_count$descriptor() {
@@ -1359,7 +1359,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * void create_set_count(LootFunction *lf, const int min, const int max)
+     * void create_set_count(LootFunction *lf, int min, int max)
      * }
      */
     public static MethodHandle create_set_count$handle() {
@@ -1369,7 +1369,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * void create_set_count(LootFunction *lf, const int min, const int max)
+     * void create_set_count(LootFunction *lf, int min, int max)
      * }
      */
     public static MemorySegment create_set_count$address() {
@@ -1378,7 +1378,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * void create_set_count(LootFunction *lf, const int min, const int max)
+     * void create_set_count(LootFunction *lf, int min, int max)
      * }
      */
     public static void create_set_count(MemorySegment lf, int min, int max) {
@@ -1410,7 +1410,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * void create_set_effect(LootFunction *lf, const int count, const MobEffectEntry mobEffects[])
+     * void create_set_effect(LootFunction *lf, int count, const MobEffectEntry mobEffects[])
      * }
      */
     public static FunctionDescriptor create_set_effect$descriptor() {
@@ -1420,7 +1420,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * void create_set_effect(LootFunction *lf, const int count, const MobEffectEntry mobEffects[])
+     * void create_set_effect(LootFunction *lf, int count, const MobEffectEntry mobEffects[])
      * }
      */
     public static MethodHandle create_set_effect$handle() {
@@ -1430,7 +1430,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * void create_set_effect(LootFunction *lf, const int count, const MobEffectEntry mobEffects[])
+     * void create_set_effect(LootFunction *lf, int count, const MobEffectEntry mobEffects[])
      * }
      */
     public static MemorySegment create_set_effect$address() {
@@ -1439,7 +1439,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * void create_set_effect(LootFunction *lf, const int count, const MobEffectEntry mobEffects[])
+     * void create_set_effect(LootFunction *lf, int count, const MobEffectEntry mobEffects[])
      * }
      */
     public static void create_set_effect(MemorySegment lf, int count, MemorySegment mobEffects) {
@@ -1589,7 +1589,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * void create_skip_calls(LootFunction *lf, const int skip_count)
+     * void create_skip_calls(LootFunction *lf, int skip_count)
      * }
      */
     public static FunctionDescriptor create_skip_calls$descriptor() {
@@ -1599,7 +1599,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * void create_skip_calls(LootFunction *lf, const int skip_count)
+     * void create_skip_calls(LootFunction *lf, int skip_count)
      * }
      */
     public static MethodHandle create_skip_calls$handle() {
@@ -1609,7 +1609,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * void create_skip_calls(LootFunction *lf, const int skip_count)
+     * void create_skip_calls(LootFunction *lf, int skip_count)
      * }
      */
     public static MemorySegment create_skip_calls$address() {
@@ -1618,7 +1618,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * void create_skip_calls(LootFunction *lf, const int skip_count)
+     * void create_skip_calls(LootFunction *lf, int skip_count)
      * }
      */
     public static void create_skip_calls(MemorySegment lf, int skip_count) {
@@ -1708,7 +1708,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * void create_enchant_randomly_one_enchant(LootFunction *lf, const Enchantment enchantment)
+     * void create_enchant_randomly_one_enchant(LootFunction *lf, Enchantment enchantment)
      * }
      */
     public static FunctionDescriptor create_enchant_randomly_one_enchant$descriptor() {
@@ -1718,7 +1718,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * void create_enchant_randomly_one_enchant(LootFunction *lf, const Enchantment enchantment)
+     * void create_enchant_randomly_one_enchant(LootFunction *lf, Enchantment enchantment)
      * }
      */
     public static MethodHandle create_enchant_randomly_one_enchant$handle() {
@@ -1728,7 +1728,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * void create_enchant_randomly_one_enchant(LootFunction *lf, const Enchantment enchantment)
+     * void create_enchant_randomly_one_enchant(LootFunction *lf, Enchantment enchantment)
      * }
      */
     public static MemorySegment create_enchant_randomly_one_enchant$address() {
@@ -1737,7 +1737,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * void create_enchant_randomly_one_enchant(LootFunction *lf, const Enchantment enchantment)
+     * void create_enchant_randomly_one_enchant(LootFunction *lf, Enchantment enchantment)
      * }
      */
     public static void create_enchant_randomly_one_enchant(MemorySegment lf, int enchantment) {
@@ -1769,7 +1769,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * void create_enchant_randomly_list(LootFunction *lf, const Enchantment *list, const int list_length)
+     * void create_enchant_randomly_list(LootFunction *lf, const Enchantment *list, int list_length)
      * }
      */
     public static FunctionDescriptor create_enchant_randomly_list$descriptor() {
@@ -1779,7 +1779,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * void create_enchant_randomly_list(LootFunction *lf, const Enchantment *list, const int list_length)
+     * void create_enchant_randomly_list(LootFunction *lf, const Enchantment *list, int list_length)
      * }
      */
     public static MethodHandle create_enchant_randomly_list$handle() {
@@ -1789,7 +1789,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * void create_enchant_randomly_list(LootFunction *lf, const Enchantment *list, const int list_length)
+     * void create_enchant_randomly_list(LootFunction *lf, const Enchantment *list, int list_length)
      * }
      */
     public static MemorySegment create_enchant_randomly_list$address() {
@@ -1798,7 +1798,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * void create_enchant_randomly_list(LootFunction *lf, const Enchantment *list, const int list_length)
+     * void create_enchant_randomly_list(LootFunction *lf, const Enchantment *list, int list_length)
      * }
      */
     public static void create_enchant_randomly_list(MemorySegment lf, MemorySegment list, int list_length) {
@@ -1831,7 +1831,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * void create_enchant_randomly(LootFunction *lf, const int version, const ItemType item, const int isTreasure)
+     * void create_enchant_randomly(LootFunction *lf, int version, ItemType item, int isTreasure)
      * }
      */
     public static FunctionDescriptor create_enchant_randomly$descriptor() {
@@ -1841,7 +1841,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * void create_enchant_randomly(LootFunction *lf, const int version, const ItemType item, const int isTreasure)
+     * void create_enchant_randomly(LootFunction *lf, int version, ItemType item, int isTreasure)
      * }
      */
     public static MethodHandle create_enchant_randomly$handle() {
@@ -1851,7 +1851,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * void create_enchant_randomly(LootFunction *lf, const int version, const ItemType item, const int isTreasure)
+     * void create_enchant_randomly(LootFunction *lf, int version, ItemType item, int isTreasure)
      * }
      */
     public static MemorySegment create_enchant_randomly$address() {
@@ -1860,7 +1860,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * void create_enchant_randomly(LootFunction *lf, const int version, const ItemType item, const int isTreasure)
+     * void create_enchant_randomly(LootFunction *lf, int version, ItemType item, int isTreasure)
      * }
      */
     public static void create_enchant_randomly(MemorySegment lf, int version, int item, int isTreasure) {
@@ -1894,7 +1894,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * void create_enchant_randomly_tag(LootFunction *lf, const int version, const ItemType item, const char *tag, const int allowTreasure)
+     * void create_enchant_randomly_tag(LootFunction *lf, int version, ItemType item, const char *tag, int allowTreasure)
      * }
      */
     public static FunctionDescriptor create_enchant_randomly_tag$descriptor() {
@@ -1904,7 +1904,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * void create_enchant_randomly_tag(LootFunction *lf, const int version, const ItemType item, const char *tag, const int allowTreasure)
+     * void create_enchant_randomly_tag(LootFunction *lf, int version, ItemType item, const char *tag, int allowTreasure)
      * }
      */
     public static MethodHandle create_enchant_randomly_tag$handle() {
@@ -1914,7 +1914,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * void create_enchant_randomly_tag(LootFunction *lf, const int version, const ItemType item, const char *tag, const int allowTreasure)
+     * void create_enchant_randomly_tag(LootFunction *lf, int version, ItemType item, const char *tag, int allowTreasure)
      * }
      */
     public static MemorySegment create_enchant_randomly_tag$address() {
@@ -1923,7 +1923,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * void create_enchant_randomly_tag(LootFunction *lf, const int version, const ItemType item, const char *tag, const int allowTreasure)
+     * void create_enchant_randomly_tag(LootFunction *lf, int version, ItemType item, const char *tag, int allowTreasure)
      * }
      */
     public static void create_enchant_randomly_tag(MemorySegment lf, int version, int item, MemorySegment tag, int allowTreasure) {
@@ -1959,7 +1959,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * void create_enchant_with_levels(LootFunction *lf, const int version, const char *item_name, const ItemType item_type, const int min_level, const int max_level, const int isTreasure)
+     * void create_enchant_with_levels(LootFunction *lf, int version, const char *item_name, ItemType item_type, int min_level, int max_level, int isTreasure)
      * }
      */
     public static FunctionDescriptor create_enchant_with_levels$descriptor() {
@@ -1969,7 +1969,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * void create_enchant_with_levels(LootFunction *lf, const int version, const char *item_name, const ItemType item_type, const int min_level, const int max_level, const int isTreasure)
+     * void create_enchant_with_levels(LootFunction *lf, int version, const char *item_name, ItemType item_type, int min_level, int max_level, int isTreasure)
      * }
      */
     public static MethodHandle create_enchant_with_levels$handle() {
@@ -1979,7 +1979,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * void create_enchant_with_levels(LootFunction *lf, const int version, const char *item_name, const ItemType item_type, const int min_level, const int max_level, const int isTreasure)
+     * void create_enchant_with_levels(LootFunction *lf, int version, const char *item_name, ItemType item_type, int min_level, int max_level, int isTreasure)
      * }
      */
     public static MemorySegment create_enchant_with_levels$address() {
@@ -1988,7 +1988,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * void create_enchant_with_levels(LootFunction *lf, const int version, const char *item_name, const ItemType item_type, const int min_level, const int max_level, const int isTreasure)
+     * void create_enchant_with_levels(LootFunction *lf, int version, const char *item_name, ItemType item_type, int min_level, int max_level, int isTreasure)
      * }
      */
     public static void create_enchant_with_levels(MemorySegment lf, int version, MemorySegment item_name, int item_type, int min_level, int max_level, int isTreasure) {
@@ -2025,7 +2025,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * void create_enchant_with_levels_tag(LootFunction *lf, const int version, const char *item_name, const ItemType item_type, const int min_level, const int max_level, const char *tag, const int allowTreasure)
+     * void create_enchant_with_levels_tag(LootFunction *lf, int version, const char *item_name, ItemType item_type, int min_level, int max_level, const char *tag, int allowTreasure)
      * }
      */
     public static FunctionDescriptor create_enchant_with_levels_tag$descriptor() {
@@ -2035,7 +2035,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * void create_enchant_with_levels_tag(LootFunction *lf, const int version, const char *item_name, const ItemType item_type, const int min_level, const int max_level, const char *tag, const int allowTreasure)
+     * void create_enchant_with_levels_tag(LootFunction *lf, int version, const char *item_name, ItemType item_type, int min_level, int max_level, const char *tag, int allowTreasure)
      * }
      */
     public static MethodHandle create_enchant_with_levels_tag$handle() {
@@ -2045,7 +2045,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * void create_enchant_with_levels_tag(LootFunction *lf, const int version, const char *item_name, const ItemType item_type, const int min_level, const int max_level, const char *tag, const int allowTreasure)
+     * void create_enchant_with_levels_tag(LootFunction *lf, int version, const char *item_name, ItemType item_type, int min_level, int max_level, const char *tag, int allowTreasure)
      * }
      */
     public static MemorySegment create_enchant_with_levels_tag$address() {
@@ -2054,7 +2054,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * void create_enchant_with_levels_tag(LootFunction *lf, const int version, const char *item_name, const ItemType item_type, const int min_level, const int max_level, const char *tag, const int allowTreasure)
+     * void create_enchant_with_levels_tag(LootFunction *lf, int version, const char *item_name, ItemType item_type, int min_level, int max_level, const char *tag, int allowTreasure)
      * }
      */
     public static void create_enchant_with_levels_tag(MemorySegment lf, int version, MemorySegment item_name, int item_type, int min_level, int max_level, MemorySegment tag, int allowTreasure) {
@@ -2087,7 +2087,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * void create_set_enchantments(LootFunction *lf, const Enchantment *enchantments, const int *levels, const int list_length)
+     * void create_set_enchantments(LootFunction *lf, const Enchantment *enchantments, const int *levels, int list_length)
      * }
      */
     public static FunctionDescriptor create_set_enchantments$descriptor() {
@@ -2097,7 +2097,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * void create_set_enchantments(LootFunction *lf, const Enchantment *enchantments, const int *levels, const int list_length)
+     * void create_set_enchantments(LootFunction *lf, const Enchantment *enchantments, const int *levels, int list_length)
      * }
      */
     public static MethodHandle create_set_enchantments$handle() {
@@ -2107,7 +2107,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * void create_set_enchantments(LootFunction *lf, const Enchantment *enchantments, const int *levels, const int list_length)
+     * void create_set_enchantments(LootFunction *lf, const Enchantment *enchantments, const int *levels, int list_length)
      * }
      */
     public static MemorySegment create_set_enchantments$address() {
@@ -2116,7 +2116,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * void create_set_enchantments(LootFunction *lf, const Enchantment *enchantments, const int *levels, const int list_length)
+     * void create_set_enchantments(LootFunction *lf, const Enchantment *enchantments, const int *levels, int list_length)
      * }
      */
     public static void create_set_enchantments(MemorySegment lf, MemorySegment enchantments, MemorySegment levels, int list_length) {
@@ -2147,7 +2147,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * const char *get_enchantment_name(const Enchantment enchantment)
+     * const char *get_enchantment_name(Enchantment enchantment)
      * }
      */
     public static FunctionDescriptor get_enchantment_name$descriptor() {
@@ -2157,7 +2157,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * const char *get_enchantment_name(const Enchantment enchantment)
+     * const char *get_enchantment_name(Enchantment enchantment)
      * }
      */
     public static MethodHandle get_enchantment_name$handle() {
@@ -2167,7 +2167,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * const char *get_enchantment_name(const Enchantment enchantment)
+     * const char *get_enchantment_name(Enchantment enchantment)
      * }
      */
     public static MemorySegment get_enchantment_name$address() {
@@ -2176,7 +2176,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * const char *get_enchantment_name(const Enchantment enchantment)
+     * const char *get_enchantment_name(Enchantment enchantment)
      * }
      */
     public static MemorySegment get_enchantment_name(int enchantment) {
@@ -2321,7 +2321,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * void set_loot_prng_type(LootTableContext *context, int type)
+     * void set_loot_prng_type(LootTableState *state, int type)
      * }
      */
     public static FunctionDescriptor set_loot_prng_type$descriptor() {
@@ -2331,7 +2331,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * void set_loot_prng_type(LootTableContext *context, int type)
+     * void set_loot_prng_type(LootTableState *state, int type)
      * }
      */
     public static MethodHandle set_loot_prng_type$handle() {
@@ -2341,7 +2341,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * void set_loot_prng_type(LootTableContext *context, int type)
+     * void set_loot_prng_type(LootTableState *state, int type)
      * }
      */
     public static MemorySegment set_loot_prng_type$address() {
@@ -2350,16 +2350,16 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * void set_loot_prng_type(LootTableContext *context, int type)
+     * void set_loot_prng_type(LootTableState *state, int type)
      * }
      */
-    public static void set_loot_prng_type(MemorySegment context, int type) {
+    public static void set_loot_prng_type(MemorySegment state, int type) {
         var mh$ = set_loot_prng_type.HANDLE;
         try {
             if (TRACE_DOWNCALLS) {
-                traceDowncall("set_loot_prng_type", context, type);
+                traceDowncall("set_loot_prng_type", state, type);
             }
-            mh$.invokeExact(context, type);
+            mh$.invokeExact(state, type);
         } catch (Error | RuntimeException ex) {
            throw ex;
         } catch (Throwable ex$) {
@@ -2381,7 +2381,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * void set_loot_seed(LootTableContext *context, uint64_t seed)
+     * void set_loot_seed(LootTableState *state, uint64_t seed)
      * }
      */
     public static FunctionDescriptor set_loot_seed$descriptor() {
@@ -2391,7 +2391,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * void set_loot_seed(LootTableContext *context, uint64_t seed)
+     * void set_loot_seed(LootTableState *state, uint64_t seed)
      * }
      */
     public static MethodHandle set_loot_seed$handle() {
@@ -2401,7 +2401,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * void set_loot_seed(LootTableContext *context, uint64_t seed)
+     * void set_loot_seed(LootTableState *state, uint64_t seed)
      * }
      */
     public static MemorySegment set_loot_seed$address() {
@@ -2410,16 +2410,16 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * void set_loot_seed(LootTableContext *context, uint64_t seed)
+     * void set_loot_seed(LootTableState *state, uint64_t seed)
      * }
      */
-    public static void set_loot_seed(MemorySegment context, long seed) {
+    public static void set_loot_seed(MemorySegment state, long seed) {
         var mh$ = set_loot_seed.HANDLE;
         try {
             if (TRACE_DOWNCALLS) {
-                traceDowncall("set_loot_seed", context, seed);
+                traceDowncall("set_loot_seed", state, seed);
             }
-            mh$.invokeExact(context, seed);
+            mh$.invokeExact(state, seed);
         } catch (Error | RuntimeException ex) {
            throw ex;
         } catch (Throwable ex$) {
@@ -2441,7 +2441,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * void set_internal_loot_seed(LootTableContext *context, RandomState internal_seed)
+     * void set_internal_loot_seed(LootTableState *state, RandomState internal_seed)
      * }
      */
     public static FunctionDescriptor set_internal_loot_seed$descriptor() {
@@ -2451,7 +2451,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * void set_internal_loot_seed(LootTableContext *context, RandomState internal_seed)
+     * void set_internal_loot_seed(LootTableState *state, RandomState internal_seed)
      * }
      */
     public static MethodHandle set_internal_loot_seed$handle() {
@@ -2461,7 +2461,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * void set_internal_loot_seed(LootTableContext *context, RandomState internal_seed)
+     * void set_internal_loot_seed(LootTableState *state, RandomState internal_seed)
      * }
      */
     public static MemorySegment set_internal_loot_seed$address() {
@@ -2470,16 +2470,16 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * void set_internal_loot_seed(LootTableContext *context, RandomState internal_seed)
+     * void set_internal_loot_seed(LootTableState *state, RandomState internal_seed)
      * }
      */
-    public static void set_internal_loot_seed(MemorySegment context, MemorySegment internal_seed) {
+    public static void set_internal_loot_seed(MemorySegment state, MemorySegment internal_seed) {
         var mh$ = set_internal_loot_seed.HANDLE;
         try {
             if (TRACE_DOWNCALLS) {
-                traceDowncall("set_internal_loot_seed", context, internal_seed);
+                traceDowncall("set_internal_loot_seed", state, internal_seed);
             }
-            mh$.invokeExact(context, internal_seed);
+            mh$.invokeExact(state, internal_seed);
         } catch (Error | RuntimeException ex) {
            throw ex;
         } catch (Throwable ex$) {
@@ -2502,7 +2502,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * int get_item_id(LootTableContext *context, const char *item_name)
+     * int get_item_id(const LootTableContext *context, const char *item_name)
      * }
      */
     public static FunctionDescriptor get_item_id$descriptor() {
@@ -2512,7 +2512,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * int get_item_id(LootTableContext *context, const char *item_name)
+     * int get_item_id(const LootTableContext *context, const char *item_name)
      * }
      */
     public static MethodHandle get_item_id$handle() {
@@ -2522,7 +2522,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * int get_item_id(LootTableContext *context, const char *item_name)
+     * int get_item_id(const LootTableContext *context, const char *item_name)
      * }
      */
     public static MemorySegment get_item_id$address() {
@@ -2531,7 +2531,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * int get_item_id(LootTableContext *context, const char *item_name)
+     * int get_item_id(const LootTableContext *context, const char *item_name)
      * }
      */
     public static int get_item_id(MemorySegment context, MemorySegment item_name) {
@@ -2563,7 +2563,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * int get_global_item_id(LootTableContext *context, int item_id)
+     * int get_global_item_id(const LootTableContext *context, int item_id)
      * }
      */
     public static FunctionDescriptor get_global_item_id$descriptor() {
@@ -2573,7 +2573,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * int get_global_item_id(LootTableContext *context, int item_id)
+     * int get_global_item_id(const LootTableContext *context, int item_id)
      * }
      */
     public static MethodHandle get_global_item_id$handle() {
@@ -2583,7 +2583,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * int get_global_item_id(LootTableContext *context, int item_id)
+     * int get_global_item_id(const LootTableContext *context, int item_id)
      * }
      */
     public static MemorySegment get_global_item_id$address() {
@@ -2592,7 +2592,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * int get_global_item_id(LootTableContext *context, int item_id)
+     * int get_global_item_id(const LootTableContext *context, int item_id)
      * }
      */
     public static int get_global_item_id(MemorySegment context, int item_id) {
@@ -2624,7 +2624,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * const char *get_item_name(LootTableContext *context, int item_id)
+     * const char *get_item_name(const LootTableContext *context, int item_id)
      * }
      */
     public static FunctionDescriptor get_item_name$descriptor() {
@@ -2634,7 +2634,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * const char *get_item_name(LootTableContext *context, int item_id)
+     * const char *get_item_name(const LootTableContext *context, int item_id)
      * }
      */
     public static MethodHandle get_item_name$handle() {
@@ -2644,7 +2644,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * const char *get_item_name(LootTableContext *context, int item_id)
+     * const char *get_item_name(const LootTableContext *context, int item_id)
      * }
      */
     public static MemorySegment get_item_name$address() {
@@ -2653,7 +2653,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * const char *get_item_name(LootTableContext *context, int item_id)
+     * const char *get_item_name(const LootTableContext *context, int item_id)
      * }
      */
     public static MemorySegment get_item_name(MemorySegment context, int item_id) {
@@ -2685,7 +2685,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * int has_item(LootTableContext *context, int global_item_id)
+     * int has_item(const LootTableContext *context, int global_item_id)
      * }
      */
     public static FunctionDescriptor has_item$descriptor() {
@@ -2695,7 +2695,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * int has_item(LootTableContext *context, int global_item_id)
+     * int has_item(const LootTableContext *context, int global_item_id)
      * }
      */
     public static MethodHandle has_item$handle() {
@@ -2705,7 +2705,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * int has_item(LootTableContext *context, int global_item_id)
+     * int has_item(const LootTableContext *context, int global_item_id)
      * }
      */
     public static MemorySegment has_item$address() {
@@ -2714,7 +2714,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * int has_item(LootTableContext *context, int global_item_id)
+     * int has_item(const LootTableContext *context, int global_item_id)
      * }
      */
     public static int has_item(MemorySegment context, int global_item_id) {
@@ -2733,6 +2733,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     private static class generate_loot {
         public static final FunctionDescriptor DESC = FunctionDescriptor.ofVoid(
+            Cubiomes.C_POINTER,
             Cubiomes.C_POINTER
         );
 
@@ -2744,7 +2745,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * void generate_loot(LootTableContext *context)
+     * void generate_loot(const LootTableContext *context, LootTableState *state)
      * }
      */
     public static FunctionDescriptor generate_loot$descriptor() {
@@ -2754,7 +2755,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * void generate_loot(LootTableContext *context)
+     * void generate_loot(const LootTableContext *context, LootTableState *state)
      * }
      */
     public static MethodHandle generate_loot$handle() {
@@ -2764,7 +2765,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * void generate_loot(LootTableContext *context)
+     * void generate_loot(const LootTableContext *context, LootTableState *state)
      * }
      */
     public static MemorySegment generate_loot$address() {
@@ -2773,16 +2774,16 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * void generate_loot(LootTableContext *context)
+     * void generate_loot(const LootTableContext *context, LootTableState *state)
      * }
      */
-    public static void generate_loot(MemorySegment context) {
+    public static void generate_loot(MemorySegment context, MemorySegment state) {
         var mh$ = generate_loot.HANDLE;
         try {
             if (TRACE_DOWNCALLS) {
-                traceDowncall("generate_loot", context);
+                traceDowncall("generate_loot", context, state);
             }
-            mh$.invokeExact(context);
+            mh$.invokeExact(context, state);
         } catch (Error | RuntimeException ex) {
            throw ex;
         } catch (Throwable ex$) {
@@ -2806,7 +2807,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * int init_loot_table_name(LootTableContext **context, const char *loot_table, int version)
+     * int init_loot_table_name(const LootTableContext **context, const char *loot_table, int version)
      * }
      */
     public static FunctionDescriptor init_loot_table_name$descriptor() {
@@ -2816,7 +2817,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * int init_loot_table_name(LootTableContext **context, const char *loot_table, int version)
+     * int init_loot_table_name(const LootTableContext **context, const char *loot_table, int version)
      * }
      */
     public static MethodHandle init_loot_table_name$handle() {
@@ -2826,7 +2827,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * int init_loot_table_name(LootTableContext **context, const char *loot_table, int version)
+     * int init_loot_table_name(const LootTableContext **context, const char *loot_table, int version)
      * }
      */
     public static MemorySegment init_loot_table_name$address() {
@@ -2835,7 +2836,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * int init_loot_table_name(LootTableContext **context, const char *loot_table, int version)
+     * int init_loot_table_name(const LootTableContext **context, const char *loot_table, int version)
      * }
      */
     public static int init_loot_table_name(MemorySegment context, MemorySegment loot_table, int version) {
@@ -2867,7 +2868,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * int init_abandoned_camp_barrel(LootTableContext **context, int version)
+     * int init_abandoned_camp_barrel(const LootTableContext **context, int version)
      * }
      */
     public static FunctionDescriptor init_abandoned_camp_barrel$descriptor() {
@@ -2877,7 +2878,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * int init_abandoned_camp_barrel(LootTableContext **context, int version)
+     * int init_abandoned_camp_barrel(const LootTableContext **context, int version)
      * }
      */
     public static MethodHandle init_abandoned_camp_barrel$handle() {
@@ -2887,7 +2888,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * int init_abandoned_camp_barrel(LootTableContext **context, int version)
+     * int init_abandoned_camp_barrel(const LootTableContext **context, int version)
      * }
      */
     public static MemorySegment init_abandoned_camp_barrel$address() {
@@ -2896,7 +2897,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * int init_abandoned_camp_barrel(LootTableContext **context, int version)
+     * int init_abandoned_camp_barrel(const LootTableContext **context, int version)
      * }
      */
     public static int init_abandoned_camp_barrel(MemorySegment context, int version) {
@@ -2928,7 +2929,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * int init_abandoned_camp_common_chest(LootTableContext **context, int version)
+     * int init_abandoned_camp_common_chest(const LootTableContext **context, int version)
      * }
      */
     public static FunctionDescriptor init_abandoned_camp_common_chest$descriptor() {
@@ -2938,7 +2939,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * int init_abandoned_camp_common_chest(LootTableContext **context, int version)
+     * int init_abandoned_camp_common_chest(const LootTableContext **context, int version)
      * }
      */
     public static MethodHandle init_abandoned_camp_common_chest$handle() {
@@ -2948,7 +2949,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * int init_abandoned_camp_common_chest(LootTableContext **context, int version)
+     * int init_abandoned_camp_common_chest(const LootTableContext **context, int version)
      * }
      */
     public static MemorySegment init_abandoned_camp_common_chest$address() {
@@ -2957,7 +2958,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * int init_abandoned_camp_common_chest(LootTableContext **context, int version)
+     * int init_abandoned_camp_common_chest(const LootTableContext **context, int version)
      * }
      */
     public static int init_abandoned_camp_common_chest(MemorySegment context, int version) {
@@ -2989,7 +2990,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * int init_abandoned_camp_secret_chest(LootTableContext **context, int version)
+     * int init_abandoned_camp_secret_chest(const LootTableContext **context, int version)
      * }
      */
     public static FunctionDescriptor init_abandoned_camp_secret_chest$descriptor() {
@@ -2999,7 +3000,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * int init_abandoned_camp_secret_chest(LootTableContext **context, int version)
+     * int init_abandoned_camp_secret_chest(const LootTableContext **context, int version)
      * }
      */
     public static MethodHandle init_abandoned_camp_secret_chest$handle() {
@@ -3009,7 +3010,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * int init_abandoned_camp_secret_chest(LootTableContext **context, int version)
+     * int init_abandoned_camp_secret_chest(const LootTableContext **context, int version)
      * }
      */
     public static MemorySegment init_abandoned_camp_secret_chest$address() {
@@ -3018,7 +3019,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * int init_abandoned_camp_secret_chest(LootTableContext **context, int version)
+     * int init_abandoned_camp_secret_chest(const LootTableContext **context, int version)
      * }
      */
     public static int init_abandoned_camp_secret_chest(MemorySegment context, int version) {
@@ -3050,7 +3051,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * int init_abandoned_mineshaft(LootTableContext **context, int version)
+     * int init_abandoned_mineshaft(const LootTableContext **context, int version)
      * }
      */
     public static FunctionDescriptor init_abandoned_mineshaft$descriptor() {
@@ -3060,7 +3061,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * int init_abandoned_mineshaft(LootTableContext **context, int version)
+     * int init_abandoned_mineshaft(const LootTableContext **context, int version)
      * }
      */
     public static MethodHandle init_abandoned_mineshaft$handle() {
@@ -3070,7 +3071,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * int init_abandoned_mineshaft(LootTableContext **context, int version)
+     * int init_abandoned_mineshaft(const LootTableContext **context, int version)
      * }
      */
     public static MemorySegment init_abandoned_mineshaft$address() {
@@ -3079,7 +3080,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * int init_abandoned_mineshaft(LootTableContext **context, int version)
+     * int init_abandoned_mineshaft(const LootTableContext **context, int version)
      * }
      */
     public static int init_abandoned_mineshaft(MemorySegment context, int version) {
@@ -3111,7 +3112,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * int init_bastion_bridge(LootTableContext **context, int version)
+     * int init_bastion_bridge(const LootTableContext **context, int version)
      * }
      */
     public static FunctionDescriptor init_bastion_bridge$descriptor() {
@@ -3121,7 +3122,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * int init_bastion_bridge(LootTableContext **context, int version)
+     * int init_bastion_bridge(const LootTableContext **context, int version)
      * }
      */
     public static MethodHandle init_bastion_bridge$handle() {
@@ -3131,7 +3132,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * int init_bastion_bridge(LootTableContext **context, int version)
+     * int init_bastion_bridge(const LootTableContext **context, int version)
      * }
      */
     public static MemorySegment init_bastion_bridge$address() {
@@ -3140,7 +3141,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * int init_bastion_bridge(LootTableContext **context, int version)
+     * int init_bastion_bridge(const LootTableContext **context, int version)
      * }
      */
     public static int init_bastion_bridge(MemorySegment context, int version) {
@@ -3172,7 +3173,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * int init_bastion_other(LootTableContext **context, int version)
+     * int init_bastion_other(const LootTableContext **context, int version)
      * }
      */
     public static FunctionDescriptor init_bastion_other$descriptor() {
@@ -3182,7 +3183,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * int init_bastion_other(LootTableContext **context, int version)
+     * int init_bastion_other(const LootTableContext **context, int version)
      * }
      */
     public static MethodHandle init_bastion_other$handle() {
@@ -3192,7 +3193,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * int init_bastion_other(LootTableContext **context, int version)
+     * int init_bastion_other(const LootTableContext **context, int version)
      * }
      */
     public static MemorySegment init_bastion_other$address() {
@@ -3201,7 +3202,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * int init_bastion_other(LootTableContext **context, int version)
+     * int init_bastion_other(const LootTableContext **context, int version)
      * }
      */
     public static int init_bastion_other(MemorySegment context, int version) {
@@ -3233,7 +3234,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * int init_buried_treasure(LootTableContext **context, int version)
+     * int init_buried_treasure(const LootTableContext **context, int version)
      * }
      */
     public static FunctionDescriptor init_buried_treasure$descriptor() {
@@ -3243,7 +3244,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * int init_buried_treasure(LootTableContext **context, int version)
+     * int init_buried_treasure(const LootTableContext **context, int version)
      * }
      */
     public static MethodHandle init_buried_treasure$handle() {
@@ -3253,7 +3254,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * int init_buried_treasure(LootTableContext **context, int version)
+     * int init_buried_treasure(const LootTableContext **context, int version)
      * }
      */
     public static MemorySegment init_buried_treasure$address() {
@@ -3262,7 +3263,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * int init_buried_treasure(LootTableContext **context, int version)
+     * int init_buried_treasure(const LootTableContext **context, int version)
      * }
      */
     public static int init_buried_treasure(MemorySegment context, int version) {
@@ -3294,7 +3295,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * int init_desert_pyramid(LootTableContext **context, int version)
+     * int init_desert_pyramid(const LootTableContext **context, int version)
      * }
      */
     public static FunctionDescriptor init_desert_pyramid$descriptor() {
@@ -3304,7 +3305,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * int init_desert_pyramid(LootTableContext **context, int version)
+     * int init_desert_pyramid(const LootTableContext **context, int version)
      * }
      */
     public static MethodHandle init_desert_pyramid$handle() {
@@ -3314,7 +3315,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * int init_desert_pyramid(LootTableContext **context, int version)
+     * int init_desert_pyramid(const LootTableContext **context, int version)
      * }
      */
     public static MemorySegment init_desert_pyramid$address() {
@@ -3323,7 +3324,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * int init_desert_pyramid(LootTableContext **context, int version)
+     * int init_desert_pyramid(const LootTableContext **context, int version)
      * }
      */
     public static int init_desert_pyramid(MemorySegment context, int version) {
@@ -3355,7 +3356,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * int init_end_city_treasure(LootTableContext **context, int version)
+     * int init_end_city_treasure(const LootTableContext **context, int version)
      * }
      */
     public static FunctionDescriptor init_end_city_treasure$descriptor() {
@@ -3365,7 +3366,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * int init_end_city_treasure(LootTableContext **context, int version)
+     * int init_end_city_treasure(const LootTableContext **context, int version)
      * }
      */
     public static MethodHandle init_end_city_treasure$handle() {
@@ -3375,7 +3376,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * int init_end_city_treasure(LootTableContext **context, int version)
+     * int init_end_city_treasure(const LootTableContext **context, int version)
      * }
      */
     public static MemorySegment init_end_city_treasure$address() {
@@ -3384,7 +3385,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * int init_end_city_treasure(LootTableContext **context, int version)
+     * int init_end_city_treasure(const LootTableContext **context, int version)
      * }
      */
     public static int init_end_city_treasure(MemorySegment context, int version) {
@@ -3416,7 +3417,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * int init_igloo_chest(LootTableContext **context, int version)
+     * int init_igloo_chest(const LootTableContext **context, int version)
      * }
      */
     public static FunctionDescriptor init_igloo_chest$descriptor() {
@@ -3426,7 +3427,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * int init_igloo_chest(LootTableContext **context, int version)
+     * int init_igloo_chest(const LootTableContext **context, int version)
      * }
      */
     public static MethodHandle init_igloo_chest$handle() {
@@ -3436,7 +3437,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * int init_igloo_chest(LootTableContext **context, int version)
+     * int init_igloo_chest(const LootTableContext **context, int version)
      * }
      */
     public static MemorySegment init_igloo_chest$address() {
@@ -3445,7 +3446,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * int init_igloo_chest(LootTableContext **context, int version)
+     * int init_igloo_chest(const LootTableContext **context, int version)
      * }
      */
     public static int init_igloo_chest(MemorySegment context, int version) {
@@ -3477,7 +3478,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * int init_jungle_temple(LootTableContext **context, int version)
+     * int init_jungle_temple(const LootTableContext **context, int version)
      * }
      */
     public static FunctionDescriptor init_jungle_temple$descriptor() {
@@ -3487,7 +3488,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * int init_jungle_temple(LootTableContext **context, int version)
+     * int init_jungle_temple(const LootTableContext **context, int version)
      * }
      */
     public static MethodHandle init_jungle_temple$handle() {
@@ -3497,7 +3498,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * int init_jungle_temple(LootTableContext **context, int version)
+     * int init_jungle_temple(const LootTableContext **context, int version)
      * }
      */
     public static MemorySegment init_jungle_temple$address() {
@@ -3506,7 +3507,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * int init_jungle_temple(LootTableContext **context, int version)
+     * int init_jungle_temple(const LootTableContext **context, int version)
      * }
      */
     public static int init_jungle_temple(MemorySegment context, int version) {
@@ -3538,7 +3539,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * int init_jungle_temple_dispenser(LootTableContext **context, int version)
+     * int init_jungle_temple_dispenser(const LootTableContext **context, int version)
      * }
      */
     public static FunctionDescriptor init_jungle_temple_dispenser$descriptor() {
@@ -3548,7 +3549,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * int init_jungle_temple_dispenser(LootTableContext **context, int version)
+     * int init_jungle_temple_dispenser(const LootTableContext **context, int version)
      * }
      */
     public static MethodHandle init_jungle_temple_dispenser$handle() {
@@ -3558,7 +3559,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * int init_jungle_temple_dispenser(LootTableContext **context, int version)
+     * int init_jungle_temple_dispenser(const LootTableContext **context, int version)
      * }
      */
     public static MemorySegment init_jungle_temple_dispenser$address() {
@@ -3567,7 +3568,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * int init_jungle_temple_dispenser(LootTableContext **context, int version)
+     * int init_jungle_temple_dispenser(const LootTableContext **context, int version)
      * }
      */
     public static int init_jungle_temple_dispenser(MemorySegment context, int version) {
@@ -3599,7 +3600,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * int init_nether_bridge(LootTableContext **context, int version)
+     * int init_nether_bridge(const LootTableContext **context, int version)
      * }
      */
     public static FunctionDescriptor init_nether_bridge$descriptor() {
@@ -3609,7 +3610,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * int init_nether_bridge(LootTableContext **context, int version)
+     * int init_nether_bridge(const LootTableContext **context, int version)
      * }
      */
     public static MethodHandle init_nether_bridge$handle() {
@@ -3619,7 +3620,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * int init_nether_bridge(LootTableContext **context, int version)
+     * int init_nether_bridge(const LootTableContext **context, int version)
      * }
      */
     public static MemorySegment init_nether_bridge$address() {
@@ -3628,7 +3629,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * int init_nether_bridge(LootTableContext **context, int version)
+     * int init_nether_bridge(const LootTableContext **context, int version)
      * }
      */
     public static int init_nether_bridge(MemorySegment context, int version) {
@@ -3660,7 +3661,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * int init_pillager_outpost(LootTableContext **context, int version)
+     * int init_pillager_outpost(const LootTableContext **context, int version)
      * }
      */
     public static FunctionDescriptor init_pillager_outpost$descriptor() {
@@ -3670,7 +3671,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * int init_pillager_outpost(LootTableContext **context, int version)
+     * int init_pillager_outpost(const LootTableContext **context, int version)
      * }
      */
     public static MethodHandle init_pillager_outpost$handle() {
@@ -3680,7 +3681,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * int init_pillager_outpost(LootTableContext **context, int version)
+     * int init_pillager_outpost(const LootTableContext **context, int version)
      * }
      */
     public static MemorySegment init_pillager_outpost$address() {
@@ -3689,7 +3690,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * int init_pillager_outpost(LootTableContext **context, int version)
+     * int init_pillager_outpost(const LootTableContext **context, int version)
      * }
      */
     public static int init_pillager_outpost(MemorySegment context, int version) {
@@ -3721,7 +3722,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * int init_ruined_portal(LootTableContext **context, int version)
+     * int init_ruined_portal(const LootTableContext **context, int version)
      * }
      */
     public static FunctionDescriptor init_ruined_portal$descriptor() {
@@ -3731,7 +3732,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * int init_ruined_portal(LootTableContext **context, int version)
+     * int init_ruined_portal(const LootTableContext **context, int version)
      * }
      */
     public static MethodHandle init_ruined_portal$handle() {
@@ -3741,7 +3742,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * int init_ruined_portal(LootTableContext **context, int version)
+     * int init_ruined_portal(const LootTableContext **context, int version)
      * }
      */
     public static MemorySegment init_ruined_portal$address() {
@@ -3750,7 +3751,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * int init_ruined_portal(LootTableContext **context, int version)
+     * int init_ruined_portal(const LootTableContext **context, int version)
      * }
      */
     public static int init_ruined_portal(MemorySegment context, int version) {
@@ -3782,7 +3783,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * int init_shipwreck_map(LootTableContext **context, int version)
+     * int init_shipwreck_map(const LootTableContext **context, int version)
      * }
      */
     public static FunctionDescriptor init_shipwreck_map$descriptor() {
@@ -3792,7 +3793,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * int init_shipwreck_map(LootTableContext **context, int version)
+     * int init_shipwreck_map(const LootTableContext **context, int version)
      * }
      */
     public static MethodHandle init_shipwreck_map$handle() {
@@ -3802,7 +3803,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * int init_shipwreck_map(LootTableContext **context, int version)
+     * int init_shipwreck_map(const LootTableContext **context, int version)
      * }
      */
     public static MemorySegment init_shipwreck_map$address() {
@@ -3811,7 +3812,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * int init_shipwreck_map(LootTableContext **context, int version)
+     * int init_shipwreck_map(const LootTableContext **context, int version)
      * }
      */
     public static int init_shipwreck_map(MemorySegment context, int version) {
@@ -3843,7 +3844,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * int init_shipwreck_supply(LootTableContext **context, int version)
+     * int init_shipwreck_supply(const LootTableContext **context, int version)
      * }
      */
     public static FunctionDescriptor init_shipwreck_supply$descriptor() {
@@ -3853,7 +3854,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * int init_shipwreck_supply(LootTableContext **context, int version)
+     * int init_shipwreck_supply(const LootTableContext **context, int version)
      * }
      */
     public static MethodHandle init_shipwreck_supply$handle() {
@@ -3863,7 +3864,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * int init_shipwreck_supply(LootTableContext **context, int version)
+     * int init_shipwreck_supply(const LootTableContext **context, int version)
      * }
      */
     public static MemorySegment init_shipwreck_supply$address() {
@@ -3872,7 +3873,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * int init_shipwreck_supply(LootTableContext **context, int version)
+     * int init_shipwreck_supply(const LootTableContext **context, int version)
      * }
      */
     public static int init_shipwreck_supply(MemorySegment context, int version) {
@@ -3904,7 +3905,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * int init_shipwreck_treasure(LootTableContext **context, int version)
+     * int init_shipwreck_treasure(const LootTableContext **context, int version)
      * }
      */
     public static FunctionDescriptor init_shipwreck_treasure$descriptor() {
@@ -3914,7 +3915,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * int init_shipwreck_treasure(LootTableContext **context, int version)
+     * int init_shipwreck_treasure(const LootTableContext **context, int version)
      * }
      */
     public static MethodHandle init_shipwreck_treasure$handle() {
@@ -3924,7 +3925,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * int init_shipwreck_treasure(LootTableContext **context, int version)
+     * int init_shipwreck_treasure(const LootTableContext **context, int version)
      * }
      */
     public static MemorySegment init_shipwreck_treasure$address() {
@@ -3933,7 +3934,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * int init_shipwreck_treasure(LootTableContext **context, int version)
+     * int init_shipwreck_treasure(const LootTableContext **context, int version)
      * }
      */
     public static int init_shipwreck_treasure(MemorySegment context, int version) {
@@ -3965,7 +3966,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * int init_stronghold_corridor(LootTableContext **context, int version)
+     * int init_stronghold_corridor(const LootTableContext **context, int version)
      * }
      */
     public static FunctionDescriptor init_stronghold_corridor$descriptor() {
@@ -3975,7 +3976,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * int init_stronghold_corridor(LootTableContext **context, int version)
+     * int init_stronghold_corridor(const LootTableContext **context, int version)
      * }
      */
     public static MethodHandle init_stronghold_corridor$handle() {
@@ -3985,7 +3986,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * int init_stronghold_corridor(LootTableContext **context, int version)
+     * int init_stronghold_corridor(const LootTableContext **context, int version)
      * }
      */
     public static MemorySegment init_stronghold_corridor$address() {
@@ -3994,7 +3995,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * int init_stronghold_corridor(LootTableContext **context, int version)
+     * int init_stronghold_corridor(const LootTableContext **context, int version)
      * }
      */
     public static int init_stronghold_corridor(MemorySegment context, int version) {
@@ -4026,7 +4027,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * int init_stronghold_crossing(LootTableContext **context, int version)
+     * int init_stronghold_crossing(const LootTableContext **context, int version)
      * }
      */
     public static FunctionDescriptor init_stronghold_crossing$descriptor() {
@@ -4036,7 +4037,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * int init_stronghold_crossing(LootTableContext **context, int version)
+     * int init_stronghold_crossing(const LootTableContext **context, int version)
      * }
      */
     public static MethodHandle init_stronghold_crossing$handle() {
@@ -4046,7 +4047,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * int init_stronghold_crossing(LootTableContext **context, int version)
+     * int init_stronghold_crossing(const LootTableContext **context, int version)
      * }
      */
     public static MemorySegment init_stronghold_crossing$address() {
@@ -4055,7 +4056,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * int init_stronghold_crossing(LootTableContext **context, int version)
+     * int init_stronghold_crossing(const LootTableContext **context, int version)
      * }
      */
     public static int init_stronghold_crossing(MemorySegment context, int version) {
@@ -4087,7 +4088,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * int init_stronghold_library(LootTableContext **context, int version)
+     * int init_stronghold_library(const LootTableContext **context, int version)
      * }
      */
     public static FunctionDescriptor init_stronghold_library$descriptor() {
@@ -4097,7 +4098,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * int init_stronghold_library(LootTableContext **context, int version)
+     * int init_stronghold_library(const LootTableContext **context, int version)
      * }
      */
     public static MethodHandle init_stronghold_library$handle() {
@@ -4107,7 +4108,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * int init_stronghold_library(LootTableContext **context, int version)
+     * int init_stronghold_library(const LootTableContext **context, int version)
      * }
      */
     public static MemorySegment init_stronghold_library$address() {
@@ -4116,7 +4117,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * int init_stronghold_library(LootTableContext **context, int version)
+     * int init_stronghold_library(const LootTableContext **context, int version)
      * }
      */
     public static int init_stronghold_library(MemorySegment context, int version) {
@@ -4148,7 +4149,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * int init_reward(LootTableContext **context, int version)
+     * int init_reward(const LootTableContext **context, int version)
      * }
      */
     public static FunctionDescriptor init_reward$descriptor() {
@@ -4158,7 +4159,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * int init_reward(LootTableContext **context, int version)
+     * int init_reward(const LootTableContext **context, int version)
      * }
      */
     public static MethodHandle init_reward$handle() {
@@ -4168,7 +4169,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * int init_reward(LootTableContext **context, int version)
+     * int init_reward(const LootTableContext **context, int version)
      * }
      */
     public static MemorySegment init_reward$address() {
@@ -4177,7 +4178,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * int init_reward(LootTableContext **context, int version)
+     * int init_reward(const LootTableContext **context, int version)
      * }
      */
     public static int init_reward(MemorySegment context, int version) {
@@ -4209,7 +4210,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * int init_reward_common(LootTableContext **context, int version)
+     * int init_reward_common(const LootTableContext **context, int version)
      * }
      */
     public static FunctionDescriptor init_reward_common$descriptor() {
@@ -4219,7 +4220,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * int init_reward_common(LootTableContext **context, int version)
+     * int init_reward_common(const LootTableContext **context, int version)
      * }
      */
     public static MethodHandle init_reward_common$handle() {
@@ -4229,7 +4230,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * int init_reward_common(LootTableContext **context, int version)
+     * int init_reward_common(const LootTableContext **context, int version)
      * }
      */
     public static MemorySegment init_reward_common$address() {
@@ -4238,7 +4239,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * int init_reward_common(LootTableContext **context, int version)
+     * int init_reward_common(const LootTableContext **context, int version)
      * }
      */
     public static int init_reward_common(MemorySegment context, int version) {
@@ -4270,7 +4271,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * int init_reward_ominous(LootTableContext **context, int version)
+     * int init_reward_ominous(const LootTableContext **context, int version)
      * }
      */
     public static FunctionDescriptor init_reward_ominous$descriptor() {
@@ -4280,7 +4281,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * int init_reward_ominous(LootTableContext **context, int version)
+     * int init_reward_ominous(const LootTableContext **context, int version)
      * }
      */
     public static MethodHandle init_reward_ominous$handle() {
@@ -4290,7 +4291,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * int init_reward_ominous(LootTableContext **context, int version)
+     * int init_reward_ominous(const LootTableContext **context, int version)
      * }
      */
     public static MemorySegment init_reward_ominous$address() {
@@ -4299,7 +4300,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * int init_reward_ominous(LootTableContext **context, int version)
+     * int init_reward_ominous(const LootTableContext **context, int version)
      * }
      */
     public static int init_reward_ominous(MemorySegment context, int version) {
@@ -4331,7 +4332,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * int init_reward_ominous_common(LootTableContext **context, int version)
+     * int init_reward_ominous_common(const LootTableContext **context, int version)
      * }
      */
     public static FunctionDescriptor init_reward_ominous_common$descriptor() {
@@ -4341,7 +4342,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * int init_reward_ominous_common(LootTableContext **context, int version)
+     * int init_reward_ominous_common(const LootTableContext **context, int version)
      * }
      */
     public static MethodHandle init_reward_ominous_common$handle() {
@@ -4351,7 +4352,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * int init_reward_ominous_common(LootTableContext **context, int version)
+     * int init_reward_ominous_common(const LootTableContext **context, int version)
      * }
      */
     public static MemorySegment init_reward_ominous_common$address() {
@@ -4360,7 +4361,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * int init_reward_ominous_common(LootTableContext **context, int version)
+     * int init_reward_ominous_common(const LootTableContext **context, int version)
      * }
      */
     public static int init_reward_ominous_common(MemorySegment context, int version) {
@@ -4392,7 +4393,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * int init_reward_ominous_rare(LootTableContext **context, int version)
+     * int init_reward_ominous_rare(const LootTableContext **context, int version)
      * }
      */
     public static FunctionDescriptor init_reward_ominous_rare$descriptor() {
@@ -4402,7 +4403,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * int init_reward_ominous_rare(LootTableContext **context, int version)
+     * int init_reward_ominous_rare(const LootTableContext **context, int version)
      * }
      */
     public static MethodHandle init_reward_ominous_rare$handle() {
@@ -4412,7 +4413,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * int init_reward_ominous_rare(LootTableContext **context, int version)
+     * int init_reward_ominous_rare(const LootTableContext **context, int version)
      * }
      */
     public static MemorySegment init_reward_ominous_rare$address() {
@@ -4421,7 +4422,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * int init_reward_ominous_rare(LootTableContext **context, int version)
+     * int init_reward_ominous_rare(const LootTableContext **context, int version)
      * }
      */
     public static int init_reward_ominous_rare(MemorySegment context, int version) {
@@ -4453,7 +4454,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * int init_reward_ominous_unique(LootTableContext **context, int version)
+     * int init_reward_ominous_unique(const LootTableContext **context, int version)
      * }
      */
     public static FunctionDescriptor init_reward_ominous_unique$descriptor() {
@@ -4463,7 +4464,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * int init_reward_ominous_unique(LootTableContext **context, int version)
+     * int init_reward_ominous_unique(const LootTableContext **context, int version)
      * }
      */
     public static MethodHandle init_reward_ominous_unique$handle() {
@@ -4473,7 +4474,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * int init_reward_ominous_unique(LootTableContext **context, int version)
+     * int init_reward_ominous_unique(const LootTableContext **context, int version)
      * }
      */
     public static MemorySegment init_reward_ominous_unique$address() {
@@ -4482,7 +4483,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * int init_reward_ominous_unique(LootTableContext **context, int version)
+     * int init_reward_ominous_unique(const LootTableContext **context, int version)
      * }
      */
     public static int init_reward_ominous_unique(MemorySegment context, int version) {
@@ -4514,7 +4515,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * int init_reward_rare(LootTableContext **context, int version)
+     * int init_reward_rare(const LootTableContext **context, int version)
      * }
      */
     public static FunctionDescriptor init_reward_rare$descriptor() {
@@ -4524,7 +4525,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * int init_reward_rare(LootTableContext **context, int version)
+     * int init_reward_rare(const LootTableContext **context, int version)
      * }
      */
     public static MethodHandle init_reward_rare$handle() {
@@ -4534,7 +4535,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * int init_reward_rare(LootTableContext **context, int version)
+     * int init_reward_rare(const LootTableContext **context, int version)
      * }
      */
     public static MemorySegment init_reward_rare$address() {
@@ -4543,7 +4544,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * int init_reward_rare(LootTableContext **context, int version)
+     * int init_reward_rare(const LootTableContext **context, int version)
      * }
      */
     public static int init_reward_rare(MemorySegment context, int version) {
@@ -4575,7 +4576,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * int init_reward_unique(LootTableContext **context, int version)
+     * int init_reward_unique(const LootTableContext **context, int version)
      * }
      */
     public static FunctionDescriptor init_reward_unique$descriptor() {
@@ -4585,7 +4586,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * int init_reward_unique(LootTableContext **context, int version)
+     * int init_reward_unique(const LootTableContext **context, int version)
      * }
      */
     public static MethodHandle init_reward_unique$handle() {
@@ -4595,7 +4596,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * int init_reward_unique(LootTableContext **context, int version)
+     * int init_reward_unique(const LootTableContext **context, int version)
      * }
      */
     public static MemorySegment init_reward_unique$address() {
@@ -4604,7 +4605,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * int init_reward_unique(LootTableContext **context, int version)
+     * int init_reward_unique(const LootTableContext **context, int version)
      * }
      */
     public static int init_reward_unique(MemorySegment context, int version) {
@@ -5306,7 +5307,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * void free_loot_table(LootTableContext *context)
+     * void free_loot_table(const LootTableContext *context)
      * }
      */
     public static FunctionDescriptor free_loot_table$descriptor() {
@@ -5316,7 +5317,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * void free_loot_table(LootTableContext *context)
+     * void free_loot_table(const LootTableContext *context)
      * }
      */
     public static MethodHandle free_loot_table$handle() {
@@ -5326,7 +5327,7 @@ public class Cubiomes extends Cubiomes_1 {
     /**
      * Address for:
      * {@snippet lang=c :
-     * void free_loot_table(LootTableContext *context)
+     * void free_loot_table(const LootTableContext *context)
      * }
      */
     public static MemorySegment free_loot_table$address() {
@@ -5335,7 +5336,7 @@ public class Cubiomes extends Cubiomes_1 {
 
     /**
      * {@snippet lang=c :
-     * void free_loot_table(LootTableContext *context)
+     * void free_loot_table(const LootTableContext *context)
      * }
      */
     public static void free_loot_table(MemorySegment context) {

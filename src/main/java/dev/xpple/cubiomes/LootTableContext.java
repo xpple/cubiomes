@@ -26,9 +26,6 @@ import static java.lang.foreign.MemoryLayout.PathElement.*;
  *     int subtable_count;
  *     int *subtable_pool_offset;
  *     int *subtable_pool_count;
- *     RandomSource prng_state;
- *     int generated_item_count;
- *     ItemStack generated_items[27];
  * }
  * }
  */
@@ -52,10 +49,7 @@ public class LootTableContext {
         Cubiomes.C_INT.withName("subtable_count"),
         MemoryLayout.paddingLayout(4),
         Cubiomes.C_POINTER.withName("subtable_pool_offset"),
-        Cubiomes.C_POINTER.withName("subtable_pool_count"),
-        RandomSource.layout().withName("prng_state"),
-        Cubiomes.C_INT.withName("generated_item_count"),
-        MemoryLayout.sequenceLayout(27, ItemStack.layout()).withName("generated_items")
+        Cubiomes.C_POINTER.withName("subtable_pool_count")
     ).withName("LootTableContext");
 
     /**
@@ -580,177 +574,6 @@ public class LootTableContext {
      */
     public static void subtable_pool_count(MemorySegment struct, MemorySegment fieldValue) {
         struct.set(subtable_pool_count$LAYOUT, subtable_pool_count$OFFSET, fieldValue);
-    }
-
-    private static final GroupLayout prng_state$LAYOUT = (GroupLayout)$LAYOUT.select(groupElement("prng_state"));
-
-    /**
-     * Layout for field:
-     * {@snippet lang=c :
-     * RandomSource prng_state
-     * }
-     */
-    public static final GroupLayout prng_state$layout() {
-        return prng_state$LAYOUT;
-    }
-
-    private static final long prng_state$OFFSET = $LAYOUT.byteOffset(groupElement("prng_state"));
-
-    /**
-     * Offset for field:
-     * {@snippet lang=c :
-     * RandomSource prng_state
-     * }
-     */
-    public static final long prng_state$offset() {
-        return prng_state$OFFSET;
-    }
-
-    /**
-     * Getter for field:
-     * {@snippet lang=c :
-     * RandomSource prng_state
-     * }
-     */
-    public static MemorySegment prng_state(MemorySegment struct) {
-        return struct.asSlice(prng_state$OFFSET, prng_state$LAYOUT.byteSize());
-    }
-
-    /**
-     * Setter for field:
-     * {@snippet lang=c :
-     * RandomSource prng_state
-     * }
-     */
-    public static void prng_state(MemorySegment struct, MemorySegment fieldValue) {
-        MemorySegment.copy(fieldValue, 0L, struct, prng_state$OFFSET, prng_state$LAYOUT.byteSize());
-    }
-
-    private static final OfInt generated_item_count$LAYOUT = (OfInt)$LAYOUT.select(groupElement("generated_item_count"));
-
-    /**
-     * Layout for field:
-     * {@snippet lang=c :
-     * int generated_item_count
-     * }
-     */
-    public static final OfInt generated_item_count$layout() {
-        return generated_item_count$LAYOUT;
-    }
-
-    private static final long generated_item_count$OFFSET = $LAYOUT.byteOffset(groupElement("generated_item_count"));
-
-    /**
-     * Offset for field:
-     * {@snippet lang=c :
-     * int generated_item_count
-     * }
-     */
-    public static final long generated_item_count$offset() {
-        return generated_item_count$OFFSET;
-    }
-
-    /**
-     * Getter for field:
-     * {@snippet lang=c :
-     * int generated_item_count
-     * }
-     */
-    public static int generated_item_count(MemorySegment struct) {
-        return struct.get(generated_item_count$LAYOUT, generated_item_count$OFFSET);
-    }
-
-    /**
-     * Setter for field:
-     * {@snippet lang=c :
-     * int generated_item_count
-     * }
-     */
-    public static void generated_item_count(MemorySegment struct, int fieldValue) {
-        struct.set(generated_item_count$LAYOUT, generated_item_count$OFFSET, fieldValue);
-    }
-
-    private static final SequenceLayout generated_items$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("generated_items"));
-
-    /**
-     * Layout for field:
-     * {@snippet lang=c :
-     * ItemStack generated_items[27]
-     * }
-     */
-    public static final SequenceLayout generated_items$layout() {
-        return generated_items$LAYOUT;
-    }
-
-    private static final long generated_items$OFFSET = $LAYOUT.byteOffset(groupElement("generated_items"));
-
-    /**
-     * Offset for field:
-     * {@snippet lang=c :
-     * ItemStack generated_items[27]
-     * }
-     */
-    public static final long generated_items$offset() {
-        return generated_items$OFFSET;
-    }
-
-    /**
-     * Getter for field:
-     * {@snippet lang=c :
-     * ItemStack generated_items[27]
-     * }
-     */
-    public static MemorySegment generated_items(MemorySegment struct) {
-        return struct.asSlice(generated_items$OFFSET, generated_items$LAYOUT.byteSize());
-    }
-
-    /**
-     * Setter for field:
-     * {@snippet lang=c :
-     * ItemStack generated_items[27]
-     * }
-     */
-    public static void generated_items(MemorySegment struct, MemorySegment fieldValue) {
-        MemorySegment.copy(fieldValue, 0L, struct, generated_items$OFFSET, generated_items$LAYOUT.byteSize());
-    }
-
-    private static long[] generated_items$DIMS = { 27 };
-
-    /**
-     * Dimensions for array field:
-     * {@snippet lang=c :
-     * ItemStack generated_items[27]
-     * }
-     */
-    public static long[] generated_items$dimensions() {
-        return generated_items$DIMS;
-    }
-    private static final MethodHandle generated_items$ELEM_HANDLE = generated_items$LAYOUT.sliceHandle(sequenceElement());
-
-    /**
-     * Indexed getter for field:
-     * {@snippet lang=c :
-     * ItemStack generated_items[27]
-     * }
-     */
-    public static MemorySegment generated_items(MemorySegment struct, long index0) {
-        try {
-            return (MemorySegment)generated_items$ELEM_HANDLE.invokeExact(struct, generated_items$OFFSET, index0);
-        } catch (Error | RuntimeException ex) {
-            throw ex;
-        } catch (Throwable ex$) {
-            throw new AssertionError("should not reach here", ex$);
-        }
-    }
-
-    /**
-     * Indexed setter for field:
-     * {@snippet lang=c :
-     * ItemStack generated_items[27]
-     * }
-     */
-    public static void generated_items(MemorySegment struct, long index0, MemorySegment fieldValue) {
-        MemorySegment.copy(fieldValue, 0L, generated_items(struct, index0), 0L, ItemStack.layout().byteSize());
     }
 
     /**
