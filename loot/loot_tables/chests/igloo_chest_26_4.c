@@ -60,16 +60,16 @@ static const LootPool igloo_chest_26_4__1 = {
     .entry_functions_index = entry_functions_index__1,
     .loot_functions = loot_functions__1,
 };
-static LootItemCondition conditions__2[0];
+static LootItemCondition conditions__2[1];
 static int precomputed_loot__2[1] = {0};
 static int entry_to_item__2[1] = {8};
 static int entry_conditions_count__2[1] = {0};
-static int entry_conditions_index__2[1] = {0};
+static int entry_conditions_index__2[1] = {1};
 static int entry_functions_count__2[1] = {0};
 static int entry_functions_index__2[1] = {0};
 static LootFunction loot_functions__2[0];
 static const LootPool igloo_chest_26_4__2 = {
-    .pool_condition_count = 0,
+    .pool_condition_count = 1,
     .conditions = conditions__2,
     .min_rolls = 1,
     .max_rolls = 1,
@@ -105,6 +105,8 @@ static void create_loot_functions() {
     create_set_count(&(loot_pool__0->loot_functions[1]), 1, 4);
     create_set_count(&(loot_pool__0->loot_functions[2]), 1, 3);
     create_set_count(&(loot_pool__0->loot_functions[3]), 2, 3);
+    LootPool* loot_pool__2 = &(context.loot_pools[2]);
+    create_random_chance(&(loot_pool__2->conditions[0]), 0.3f);
 }
 
 LootTableContext* init_igloo_chest_26_4() {
