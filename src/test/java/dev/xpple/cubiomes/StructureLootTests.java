@@ -53,14 +53,17 @@ public class StructureLootTests {
         assertNotEquals(0, Cubiomes.init_loot_table_name(ltcPtr, lootTable, version));
         // this does `*ltcPtr`
         MemorySegment ltc = ltcPtr.get(ValueLayout.ADDRESS, 0).reinterpret(LootTableContext.sizeof());
-        Cubiomes.set_loot_seed(ltc, lootSeed);
-        Cubiomes.generate_loot(ltc);
+        // this holds the PRNG state and the generated items
+        MemorySegment lts = LootTableState.allocate(this.arena);
+        Cubiomes.set_loot_prng_type(lts, Cubiomes.JAVA_RANDOM());
+        Cubiomes.set_loot_seed(lts, lootSeed);
+        Cubiomes.generate_loot(ltc, lts);
 
         boolean hasFortune1Book = false;
 
-        int lootCount = LootTableContext.generated_item_count(ltc);
+        int lootCount = LootTableState.generated_item_count(lts);
         for (int lootIdx = 0; lootIdx < lootCount; lootIdx++) {
-            MemorySegment itemStack = ItemStack.asSlice(LootTableContext.generated_items(ltc), lootIdx);
+            MemorySegment itemStack = ItemStack.asSlice(LootTableState.generated_items(lts), lootIdx);
             int itemId = Cubiomes.get_global_item_id(ltc, ItemStack.item(itemStack));
             if (itemId != Cubiomes.ITEM_BOOK()) {
                 continue;
