@@ -547,6 +547,13 @@ int isViableOreBiome(int mc, int oreType, int biomeID)
     switch (oreType)
     {
     // overworld
+    case DirtOre:
+    case LowerGraniteOre:
+    case UpperGraniteOre:
+        if (biomeID == ice_caves) {
+            return 0;
+        }
+        // fall through
     case AndesiteOre:
     case BuriedDiamondOre:
     case BuriedLapisOre:
@@ -555,7 +562,6 @@ int isViableOreBiome(int mc, int oreType, int biomeID)
     case DeepslateOre:
     case DiamondOre:
     case DioriteOre:
-    case DirtOre:
     case GoldOre:
     case GraniteOre:
     case GravelOre:
@@ -566,7 +572,6 @@ int isViableOreBiome(int mc, int oreType, int biomeID)
     case LowerCoalOre:
     case LowerDioriteOre:
     case LowerGoldOre:
-    case LowerGraniteOre:
     case LowerRedstoneOre:
     case MediumDiamondOre:
     case MiddleIronOre:
@@ -576,7 +581,6 @@ int isViableOreBiome(int mc, int oreType, int biomeID)
     case UpperAndesiteOre:
     case UpperCoalOre:
     case UpperDioriteOre:
-    case UpperGraniteOre:
     case UpperIronOre:
         return isOverworld(mc, biomeID);
     case EmeraldOre:
@@ -659,6 +663,8 @@ Pos3List generateOres(const Generator *g, const SurfaceNoise *sn, const OreConfi
     if (oreType == LargeDiamondOre || oreType == UpperAndesiteOre ||
         oreType == UpperDioriteOre || oreType == UpperGraniteOre) {
         repeatCount = absNextFloat(&rnd) < 1.0F / config->repeatCount;
+    } else if (oreType == LowerGoldOre) {
+        repeatCount = absNextIntBetween(&rnd, 0, 1);
     } else {
         repeatCount = config->repeatCount;
     }
@@ -672,6 +678,12 @@ Pos3List generateOres(const Generator *g, const SurfaceNoise *sn, const OreConfi
         Pos3 basePos = generateBaseOrePosition(g->mc, config, chunkX, chunkZ, &rnd);
         int biome = getBiomeAt(g, 1, basePos.x, basePos.y, basePos.z);
         if (isViableOreBiome(g->mc, oreType, biome)) {
+            if (g->mc >= MC_26_4) {
+                OreConfig local;
+                if (!getOreConfig(oreType, g->mc, biome, &local) || local.index != config->index || local.step != config->step) {
+                    continue;
+                }
+            }
             generateOrePositions(g, sn, config, basePos, &rnd, &pos3s);
         }
     }
@@ -680,7 +692,7 @@ Pos3List generateOres(const Generator *g, const SurfaceNoise *sn, const OreConfi
 
 Pos3 generateBaseOrePosition(int mc, const OreConfig *config, int chunkX, int chunkZ, RandomSource *rnd)
 {
-    if ((mc <= MC_1_17 && config->oreType == EmeraldOre) || (mc <= MC_NEWEST && config->oreType == LowerGoldOre)) {
+    if (mc <= MC_1_17 && config->oreType == EmeraldOre) {
         return (Pos3) {chunkX << 4, 0, chunkZ << 4};
     }
     if (mc <= MC_1_14) {
@@ -699,7 +711,17 @@ Pos3 generateBaseOrePosition(int mc, const OreConfig *config, int chunkX, int ch
 void generateOrePositions(const Generator *g, const SurfaceNoise *sn, const OreConfig *config, Pos3 pos, RandomSource *rnd, Pos3List* pos3s)
 {
     int mc = g->mc;
-    if ((mc <= MC_1_17 && config->oreType == EmeraldOre) || (mc <= MC_NEWEST && config->oreType == LowerGoldOre)) {
+    OreConfig normal;
+    if (mc >= MC_26_4 && config->dim == DIM_OVERWORLD && config->oreBlock != GRAVEL && config->oreBlock != ANDESITE && config->oreBlock != DIORITE
+        && getOreConfig(config->oreType, mc, plains, &normal) && config->index != normal.index) {
+        // assume the hosted ore succeeds, skip its calls
+        absNextFloat(rnd);
+        absNextInt(rnd, 3);
+        absNextInt(rnd, 3);
+        absSkipN(rnd, 40);
+    }
+
+    if (mc <= MC_1_17 && config->oreType == EmeraldOre) {
         int count;
         if (config->oreType == EmeraldOre) {
             if (mc <= MC_1_16) {
@@ -796,7 +818,7 @@ static void generateVeinPart264(const OreConfig *config, RandomSource *rnd, doub
         double yy = lerp(step, y0, y1);
         double zz = lerp(step, z0, z1);
         double ss = absNextDouble(rnd) * size / 16.0;
-        double r = ((sin((float)PI * step) + 1.0F) * ss + 1.0) / 2.0;
+        double r = ((mthSin((float)PI * step) + 1.0F) * ss + 1.0) / 2.0;
         data[i * 4 + 0] = xx;
         data[i * 4 + 1] = yy;
         data[i * 4 + 2] = zz;
@@ -948,7 +970,7 @@ void generateVeinPart(int mc, const OreConfig *config, RandomSource *rnd, double
         double y = lerp(percent, offsetYPos, offsetYNeg);
         double z = lerp(percent, offsetZPos, offsetZNeg);
         double length = absNextDouble(rnd) * (double)size / 16.0;
-        double offset = ((sin((float)PI * percent) + 1.0F) * length + 1.0) / 2.0;
+        double offset = ((mthSin((float)PI * percent) + 1.0F) * length + 1.0) / 2.0;
         store[i * 4] = x;
         store[i * 4 + 1] = y;
         store[i * 4 + 2] = z;

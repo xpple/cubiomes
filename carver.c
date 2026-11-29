@@ -265,15 +265,15 @@ static void carveCanyonInner(const CanyonCarverConfig *ccc, int mc, uint64_t *rn
     float g = 0.0F;
 
     for (int branchIndex = 0; branchIndex < branchCount; branchIndex++) {
-        double horizontalRadius = 1.5 + sin(branchIndex * (float) PI / branchCount) * thickness;
+        double horizontalRadius = 1.5 + mthSin(branchIndex * (float) PI / branchCount) * thickness;
         double verticalRadius = horizontalRadius * horizontalVerticalRatio;
         horizontalRadius *= ccc->horizontalRadiusFactor(rnd, ccc->minHorRadius, ccc->maxHorRadius);
         verticalRadius = updateVerticalRadius(ccc, rnd, verticalRadius, branchCount, branchIndex);
-        float h = cos(pitch);
-        float j = sin(pitch);
-        x += cos(yaw) * h;
+        float h = mthCos(pitch);
+        float j = mthSin(pitch);
+        x += mthCos(yaw) * h;
         y += j;
-        z += sin(yaw) * h;
+        z += mthSin(yaw) * h;
         pitch *= 0.7F;
         pitch += g * 0.05F;
         yaw += f * 0.05F;
@@ -374,7 +374,7 @@ static void carveCaveInner(const CaveCarverConfig *ccc, uint64_t* rnd, int sourc
 }
 
 static void createRoom(int sourceChunkX, int sourceChunkZ, double x, double y, double z, float radius, double horizontalVerticalRatio, int worldMinY, int worldHeight, char carvingMask[], double floorLevel, Pos3List* poses) {
-    double horizontalRadius = 1.5 + sin(PI / 2) * radius;
+    double horizontalRadius = 1.5 + mthSin(PI / 2) * radius;
     double verticalRadius = horizontalRadius * horizontalVerticalRatio;
     carveEllipsoid(sourceChunkX, sourceChunkZ, x + 1.0, y, z, horizontalRadius, verticalRadius, worldMinY, worldHeight, carvingMask, shouldSkipCaveCarve, &floorLevel, poses);
 }
@@ -388,12 +388,12 @@ static void createTunnel(const CaveCarverConfig *ccc, int sourceChunkX, int sour
     float g = 0.0F;
 
     for (int j = branchIndex; j < branchCount; j++) {
-        double d = 1.5 + sin((float) PI * j / branchCount) * thickness;
+        double d = 1.5 + mthSin((float) PI * j / branchCount) * thickness;
         double e = d * horizontalVerticalRatio;
-        float h = cos(pitch);
-        x += cos(yaw) * h;
-        y += sin(pitch);
-        z += sin(yaw) * h;
+        float h = mthCos(pitch);
+        x += mthCos(yaw) * h;
+        y += mthSin(pitch);
+        z += mthSin(yaw) * h;
         pitch *= bl ? 0.92F : 0.7F;
         pitch += g * 0.1F;
         yaw += f * 0.1F;

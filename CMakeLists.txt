@@ -44,7 +44,6 @@ set(HEADERS
 	rng.h
 	util.h
 	quadbase.h
-	xrms.h
     features/abandoned_camp.h
 	features/end_city.h
 	features/fortress.h
@@ -146,6 +145,8 @@ set(SOURCES
 	noise.c
 	terrainnoise.c
 	util.c
+	sin.c
+	xrms.c
 	quadbase.c
 	features/abandoned_camp.c
 	features/end_city.c
