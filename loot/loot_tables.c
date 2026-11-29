@@ -33,6 +33,7 @@
 #include "loot_tables/chests/end_city_treasure_1_21_9.h"
 #include "loot_tables/chests/end_city_treasure_1_21_11.h"
 #include "loot_tables/chests/igloo_chest_1_13.h"
+#include "loot_tables/chests/igloo_chest_26_4.h"
 #include "loot_tables/chests/jungle_temple_1_13.h"
 #include "loot_tables/chests/jungle_temple_1_14.h"
 #include "loot_tables/chests/jungle_temple_1_20.h"
@@ -238,7 +239,8 @@ int init_end_city_treasure(LootTableContext** context, int version) {
 }
 
 int init_igloo_chest(LootTableContext** context, int version) {
-    *context = init_igloo_chest_1_13();
+    if (version < MC_26_4) *context = init_igloo_chest_1_13();
+    else *context = init_igloo_chest_26_4();
     return version > MC_1_12;
 }
 

@@ -86,6 +86,7 @@ set(HEADERS
 	loot/loot_tables/chests/end_city_treasure_1_21_9.h
 	loot/loot_tables/chests/end_city_treasure_1_21_11.h
 	loot/loot_tables/chests/igloo_chest_1_13.h
+	loot/loot_tables/chests/igloo_chest_26_4.h
 	loot/loot_tables/chests/jungle_temple_1_13.h
 	loot/loot_tables/chests/jungle_temple_1_14.h
 	loot/loot_tables/chests/jungle_temple_1_20.h
@@ -187,6 +188,7 @@ set(SOURCES
 	loot/loot_tables/chests/end_city_treasure_1_21_9.c
 	loot/loot_tables/chests/end_city_treasure_1_21_11.c
 	loot/loot_tables/chests/igloo_chest_1_13.c
+	loot/loot_tables/chests/igloo_chest_26_4.c
 	loot/loot_tables/chests/jungle_temple_1_13.c
 	loot/loot_tables/chests/jungle_temple_1_14.c
 	loot/loot_tables/chests/jungle_temple_1_20.c
