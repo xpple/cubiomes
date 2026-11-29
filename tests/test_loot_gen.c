@@ -89,19 +89,20 @@ static int test_loot_gen_26_3() {
     };
 
     for (size_t i = 0; i < sizeof(data) / sizeof(*data); i++) {
-        LootTableContext *ltc;
+        const LootTableContext *ltc;
+        LootTableState state = {0};
         if (!init_loot_table_name(&ltc, data[i].table, MC_26_3)) {
             ASSERTION_FAILED;
             ret++;
             continue;
         }
-        set_loot_prng_type(ltc, JAVA_RANDOM);
-        set_loot_seed(ltc, data[i].seed);
-        generate_loot(ltc);
+        set_loot_prng_type(&state, JAVA_RANDOM);
+        set_loot_seed(&state, data[i].seed);
+        generate_loot(ltc, &state);
 
         int counts[5] = {0};
-        for (int j = 0; j < ltc->generated_item_count; j++) {
-            ItemStack item = ltc->generated_items[j];
+        for (int j = 0; j < state.generated_item_count; j++) {
+            ItemStack item = state.generated_items[j];
             item.item = get_global_item_id(ltc, item.item);
 
             int k;

@@ -5,9 +5,9 @@
 #include <stdio.h>
 
 /// Parses a JSON loot table into a caller-owned context for the given Minecraft version.
-/// Resolve any subtables before generating loot, set the PRNG with `set_loot_prng_type`
-/// and set the loot seed with `set_loot_seed`. Release the allocated contents with
-/// `free_loot_table` when finished.
+/// Resolve any subtables before generating loot, set LootTableState's PRNG with
+/// `set_loot_prng_type` and seed it with `set_loot_seed`. Release the allocated contents
+/// with `free_loot_table` when finished.
 /// \param[in] loot_table_string the JSON loot table string
 /// \param[out] context the context
 /// \param version the Minecraft version
@@ -34,6 +34,6 @@ int resolve_subtable_file(LootTableContext* context, const char* subtable_name, 
 /// Frees the contents of a context parsed with `init_loot_table` or
 /// `init_loot_table_file`. The context itself is not freed. Do not use this
 /// for the static contexts returned by the built-in loot table initializers.
-void free_loot_table(LootTableContext* context);
+void free_loot_table(const LootTableContext* context);
 
 #endif

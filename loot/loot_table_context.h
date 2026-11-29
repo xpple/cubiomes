@@ -48,7 +48,7 @@ struct LootPool {
 
 typedef struct LootTableContext LootTableContext;
 struct LootTableContext {
-    // "constants" defining the loot table
+    // data defining the loot table, immutable after initialization
     int version;
     int item_count;    ///< how many different items can this loot table generate
     char** item_names; ///< names of the different items
@@ -63,42 +63,32 @@ struct LootTableContext {
     int subtable_count;        ///< how many subtables the loot table has
     int* subtable_pool_offset; ///< subtable index to index of first loot pool
     int* subtable_pool_count;  ///< subtable index to how many pools it has
+};
 
-    // holding data related with generating the loot table within the context is a debatable idea
+typedef struct LootTableState LootTableState;
+struct LootTableState {
     RandomSource prng_state;
     int generated_item_count;
     ItemStack generated_items[27];
-
-    // TODO:
-    // GenerationMode generation_mode;
-    // use LootTableOutput* loot_output;
-    // instead of generated_items
 };
-
-typedef struct LootTableOutput LootTableOutput;
-struct LootTableOutput {
-    ItemStack natural_loot[27];
-    ItemStack indexed_loot[27];
-    int aggregated_loot[64];
-};
-
 
 // ---------------------------------------------------------
 // loot generation functions
 
-void set_loot_prng_type(LootTableContext* context, int type);
-void set_loot_seed(LootTableContext* context, uint64_t seed);
-void set_internal_loot_seed(LootTableContext* context, RandomState internal_seed);
+void set_loot_prng_type(LootTableState* state, int type);
+void set_loot_seed(LootTableState* state, uint64_t seed);
+void set_internal_loot_seed(LootTableState* state, RandomState internal_seed);
 
-int get_item_id(LootTableContext* context, const char* item_name);
-int get_global_item_id(LootTableContext* context, int item_id);
-const char* get_item_name(LootTableContext* context, int item_id);
-int has_item(LootTableContext* context, int global_item_id);
+int get_item_id(const LootTableContext* context, const char* item_name);
+int get_global_item_id(const LootTableContext* context, int item_id);
+const char* get_item_name(const LootTableContext* context, int item_id);
+int has_item(const LootTableContext* context, int global_item_id);
 
-/// Generates loot using the context's current random state, replacing the
-/// previous output in generated_items and generated_item_count. Initialize
-/// the random type and seed before generation. Item ids are local to the context.
-/// \param[in,out] context initialized and seeded loot table context
-void generate_loot(LootTableContext* context);
+/// Generates loot using state's current random state, replacing its previous
+/// output in generated_items and generated_item_count. Initialize the random
+/// type and seed before generation. Item ids are local to the context.
+/// \param[in] context initialized loot table context, shareable between threads
+/// \param[in,out] state random state and output, private to each thread
+void generate_loot(const LootTableContext* context, LootTableState* state);
 
 #endif // _LOOT_TABLE_CONTEXT_H
