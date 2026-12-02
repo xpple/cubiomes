@@ -50,6 +50,7 @@ set(HEADERS
 	features/fortress.h
     features/mineshaft.h
 	features/ore.h
+	features/overworld_fossil.h
 	features/piece.h
 	features/stronghold.h
 	loot/items.h
@@ -152,6 +153,7 @@ set(SOURCES
 	features/fortress.c
     features/mineshaft.c
 	features/ore.c
+	features/overworld_fossil.c
 	features/stronghold.c
 	loot/items.c
 	loot/loot_functions.c
