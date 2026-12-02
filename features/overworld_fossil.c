@@ -6,12 +6,12 @@ static inline int imax(int a, int b) {
 }
 
 // largest template is 13 blocks wide, so at most 5 noise columns per axis
-typedef struct {
+STRUCT(FossilTerrain) {
     const TerrainNoise *tn;
     int cellX, cellZ, minY;
     uint64_t sampled[5][5];
     double noise[5][5][49];
-} FossilTerrain;
+};
 
 static const double* fossilNoiseColumn(FossilTerrain *t, int x, int z, int y0, int y1) {
     uint64_t mask = ((1ULL << (y1 - y0 + 1)) - 1) << y0;

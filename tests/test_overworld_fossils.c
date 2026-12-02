@@ -4,7 +4,7 @@
 int main() {
     int ret = 0;
     const uint64_t seed = 12345ULL;
-    const struct {int mc, type; Pos chunk; Pos3 pos; int rot, fossilIndex, numOreBlocks; } test_data[] = {
+    const struct { int mc, type; Pos chunk; Pos3 pos; int rot, fossilIndex, numOreBlocks; } test_data[] = {
         // 1.13 only determines the generating chunk
         {MC_1_13,   Coal_Fossil,    {-193, 114}, {-3088,   0,  1824}, -1, -1, -1},
         {MC_1_16_1, Coal_Fossil,    {-192, 108}, {-3071,  43,  1739},  3,  2,  9},
