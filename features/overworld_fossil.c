@@ -96,6 +96,7 @@ int isViableOverworldFossil(int cx, int cz, int type, const TerrainNoise *tn, St
         return 0;
     }
     variant->type = type;
+    variant->numOreBlocks = -1;
     Pos3 *pos = &variant->pos;
     *pos = (Pos3) {cx << 4, 0, cz << 4};
     uint64_t populationSeed = getPopulationSeed(tn->g.mc, tn->g.seed, pos->x, pos->z);
@@ -195,5 +196,15 @@ int isViableOverworldFossil(int cx, int cz, int type, const TerrainNoise *tn, St
     // StructureTemplate.getZeroPositionWithTransform
     if (rot == 1 || rot == 2) pos->x += sx - 1;
     if (rot == 2 || rot == 3) pos->z += sz - 1;
+
+    static const uint8_t boneCounts[8] = {37, 61, 97, 121, 86, 75, 58, 32};
+    // skip bone decay and the two palette selections
+    absSkipN(&rnd, boneCounts[fossilIndex] + 2);
+    // spine_3's ore overlay contains seven more blocks than its bone template
+    int overlayCount = boneCounts[fossilIndex] + (fossilIndex == 2 ? 7 : 0);
+    variant->numOreBlocks = 0;
+    for (int i = 0; i < overlayCount; ++i) {
+        variant->numOreBlocks += absNextFloat(&rnd) <= 0.1F;
+    }
     return 1;
 }
