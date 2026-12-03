@@ -17,6 +17,60 @@ public class Cubiomes extends Cubiomes_1 {
     Cubiomes() {
         // Should not be called directly
     }
+    private static final int SOUL_SPEED = (int)12L;
+    /**
+     * {@snippet lang=c :
+     * enum Enchantment.SOUL_SPEED = 12
+     * }
+     */
+    public static int SOUL_SPEED() {
+        return SOUL_SPEED;
+    }
+    private static final int SHARPNESS = (int)13L;
+    /**
+     * {@snippet lang=c :
+     * enum Enchantment.SHARPNESS = 13
+     * }
+     */
+    public static int SHARPNESS() {
+        return SHARPNESS;
+    }
+    private static final int SMITE = (int)14L;
+    /**
+     * {@snippet lang=c :
+     * enum Enchantment.SMITE = 14
+     * }
+     */
+    public static int SMITE() {
+        return SMITE;
+    }
+    private static final int BANE_OF_ARTHROPODS = (int)15L;
+    /**
+     * {@snippet lang=c :
+     * enum Enchantment.BANE_OF_ARTHROPODS = 15
+     * }
+     */
+    public static int BANE_OF_ARTHROPODS() {
+        return BANE_OF_ARTHROPODS;
+    }
+    private static final int KNOCKBACK = (int)16L;
+    /**
+     * {@snippet lang=c :
+     * enum Enchantment.KNOCKBACK = 16
+     * }
+     */
+    public static int KNOCKBACK() {
+        return KNOCKBACK;
+    }
+    private static final int FIRE_ASPECT = (int)17L;
+    /**
+     * {@snippet lang=c :
+     * enum Enchantment.FIRE_ASPECT = 17
+     * }
+     */
+    public static int FIRE_ASPECT() {
+        return FIRE_ASPECT;
+    }
     private static final int LOOTING = (int)18L;
     /**
      * {@snippet lang=c :
@@ -7339,6 +7393,76 @@ public class Cubiomes extends Cubiomes_1 {
             try {
                 if (TRACE_DOWNCALLS) {
                     traceDowncall("init_igloo_chest_1_13", x0);
+                }
+                return (MemorySegment) spreader.invokeExact(x0);
+            } catch(IllegalArgumentException | ClassCastException ex$)  {
+                throw ex$; // rethrow IAE from passing wrong number/type of args
+            } catch (Throwable ex$) {
+               throw new AssertionError("should not reach here", ex$);
+            }
+        }
+    }
+
+    /**
+     * Variadic invoker class for:
+     * {@snippet lang=c :
+     * LootTableContext *init_igloo_chest_26_4()
+     * }
+     */
+    public static class init_igloo_chest_26_4 {
+        private static final FunctionDescriptor BASE_DESC = FunctionDescriptor.of(
+                Cubiomes.C_POINTER        );
+        private static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("init_igloo_chest_26_4");
+
+        private final MethodHandle handle;
+        private final FunctionDescriptor descriptor;
+        private final MethodHandle spreader;
+
+        private init_igloo_chest_26_4(MethodHandle handle, FunctionDescriptor descriptor, MethodHandle spreader) {
+            this.handle = handle;
+            this.descriptor = descriptor;
+            this.spreader = spreader;
+        }
+
+        /**
+         * Variadic invoker factory for:
+         * {@snippet lang=c :
+         * LootTableContext *init_igloo_chest_26_4()
+         * }
+         */
+        public static init_igloo_chest_26_4 makeInvoker(MemoryLayout... layouts) {
+            FunctionDescriptor desc$ = BASE_DESC.appendArgumentLayouts(layouts);
+            Linker.Option fva$ = Linker.Option.firstVariadicArg(BASE_DESC.argumentLayouts().size());
+            var mh$ = Linker.nativeLinker().downcallHandle(ADDR, desc$, fva$);
+            var spreader$ = mh$.asSpreader(Object[].class, layouts.length);
+            return new init_igloo_chest_26_4(mh$, desc$, spreader$);
+        }
+
+        /**
+         * {@return the address}
+         */
+        public static MemorySegment address() {
+            return ADDR;
+        }
+
+        /**
+         * {@return the specialized method handle}
+         */
+        public MethodHandle handle() {
+            return handle;
+        }
+
+        /**
+         * {@return the specialized descriptor}
+         */
+        public FunctionDescriptor descriptor() {
+            return descriptor;
+        }
+
+        public MemorySegment apply(Object... x0) {
+            try {
+                if (TRACE_DOWNCALLS) {
+                    traceDowncall("init_igloo_chest_26_4", x0);
                 }
                 return (MemorySegment) spreader.invokeExact(x0);
             } catch(IllegalArgumentException | ClassCastException ex$)  {

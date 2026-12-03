@@ -20,6 +20,7 @@ import static java.lang.foreign.MemoryLayout.PathElement.*;
  *     const uint64_t *nodes;
  *     uint32_t order;
  *     uint32_t len;
+ *     int mc;
  * }
  * }
  */
@@ -34,7 +35,9 @@ public class BiomeTree {
         Cubiomes.C_POINTER.withName("param"),
         Cubiomes.C_POINTER.withName("nodes"),
         Cubiomes.C_INT.withName("order"),
-        Cubiomes.C_INT.withName("len")
+        Cubiomes.C_INT.withName("len"),
+        Cubiomes.C_INT.withName("mc"),
+        MemoryLayout.paddingLayout(4)
     ).withName("BiomeTree");
 
     /**
@@ -262,6 +265,50 @@ public class BiomeTree {
      */
     public static void len(MemorySegment struct, int fieldValue) {
         struct.set(len$LAYOUT, len$OFFSET, fieldValue);
+    }
+
+    private static final OfInt mc$LAYOUT = (OfInt)$LAYOUT.select(groupElement("mc"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * int mc
+     * }
+     */
+    public static final OfInt mc$layout() {
+        return mc$LAYOUT;
+    }
+
+    private static final long mc$OFFSET = $LAYOUT.byteOffset(groupElement("mc"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * int mc
+     * }
+     */
+    public static final long mc$offset() {
+        return mc$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * int mc
+     * }
+     */
+    public static int mc(MemorySegment struct) {
+        return struct.get(mc$LAYOUT, mc$OFFSET);
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * int mc
+     * }
+     */
+    public static void mc(MemorySegment struct, int fieldValue) {
+        struct.set(mc$LAYOUT, mc$OFFSET, fieldValue);
     }
 
     /**
