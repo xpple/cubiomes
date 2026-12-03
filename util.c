@@ -86,12 +86,14 @@ const char* mc2str(int mc)
     case MC_26_1:    return "26.1"; break;
     case MC_26_2:    return "26.2"; break;
     case MC_26_3:    return "26.3"; break;
+    case MC_26_4:    return "26.4"; break;
     default:         return "?";
     }
 }
 
 int str2mc(const char *s)
 {
+    if (!strcmp(s, "26.4"))     return MC_26_4;
     if (!strcmp(s, "26.3"))     return MC_26_3;
     if (!strcmp(s, "26.2"))     return MC_26_2;
     if (!strcmp(s, "26.1"))     return MC_26_1;
@@ -293,6 +295,8 @@ const char *biome2str(int mc, int id)
     case sulfur_caves: return "sulfur_caves";
     // 26.3
     case dappled_forest: return "dappled_forest";
+    // 26.4
+    case ice_caves: return "ice_caves";
     }
     return NULL;
 }
@@ -337,6 +341,7 @@ const char* block2str(int btype) {
     case ANDESITE:            return "andesite";
     case BASALT:              return "basalt";
     case BLACKSTONE:          return "blackstone";
+    case CALCITE:             return "calcite";
     case CLAY:                return "clay";
     case COAL_ORE:            return "coal_ore";
     case COPPER_ORE:          return "copper_ore";
@@ -355,6 +360,7 @@ const char* block2str(int btype) {
     case NETHERRACK:          return "netherrack";
     case NETHER_GOLD_ORE:     return "nether_gold_ore";
     case NETHER_QUARTZ_ORE:   return "nether_quartz_ore";
+    case PACKED_ICE:          return "packed_ice";
     case RAW_COPPER_BLOCK:    return "raw_copper_block";
     case RAW_IRON_BLOCK:      return "raw_iron_block";
     case REDSTONE_ORE:        return "redstone_ore";
@@ -555,6 +561,7 @@ void initBiomeColors(unsigned char colors[256][3])
     setColor(colors, pale_garden,                      0x696d95); // -
     setColor(colors, sulfur_caves,                     0xc8d232); // -
     setColor(colors, dappled_forest,                   0xeb9234); // -
+    setColor(colors, ice_caves,                        0x37c5c8); // -
 }
 
 void initBiomeTypeColors(unsigned char colors[256][3])

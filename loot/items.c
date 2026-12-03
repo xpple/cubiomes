@@ -135,6 +135,7 @@ int item_name2global_id(const char* name) {
         {"minecraft:moss_block", ITEM_MOSS_BLOCK},
         {"minecraft:music_disc_bounce", ITEM_MUSIC_DISC_BOUNCE},
         {"minecraft:music_disc_creator", ITEM_MUSIC_DISC_CREATOR},
+        {"minecraft:music_disc_flurry", ITEM_MUSIC_DISC_FLURRY},
         {"minecraft:music_disc_otherside", ITEM_MUSIC_DISC_OTHERSIDE},
         {"minecraft:music_disc_pigstep", ITEM_MUSIC_DISC_PIGSTEP},
         {"minecraft:music_disc_precipice", ITEM_MUSIC_DISC_PRECIPICE},
@@ -336,6 +337,7 @@ const char* global_id2item_name(int global_id, int mc) {
     case ITEM_MOSS_BLOCK: return "minecraft:moss_block";
     case ITEM_MUSIC_DISC_BOUNCE: return "minecraft:music_disc_bounce";
     case ITEM_MUSIC_DISC_CREATOR: return "minecraft:music_disc_creator";
+    case ITEM_MUSIC_DISC_FLURRY: return "minecraft:music_disc_flurry";
     case ITEM_MUSIC_DISC_OTHERSIDE: return "minecraft:music_disc_otherside";
     case ITEM_MUSIC_DISC_PIGSTEP: return "minecraft:music_disc_pigstep";
     case ITEM_MUSIC_DISC_PRECIPICE: return "minecraft:music_disc_precipice";

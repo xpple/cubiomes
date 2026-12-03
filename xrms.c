@@ -1,14 +1,6 @@
-#ifndef XRMS_H_
-#define XRMS_H_
-
 #include <stdint.h>
 
-#ifdef POWS_OF_2
-#undef POWS_OF_2
-#endif
-#define POWS_OF_2 64
-
-static const uint64_t xrms[POWS_OF_2][128][2] = {
+const uint64_t xrms[64][128][2] = {
     {
         {34359738368ULL, 34359738368ULL},
         {17179869184ULL, 17179869184ULL},
@@ -8330,5 +8322,3 @@ static const uint64_t xrms[POWS_OF_2][128][2] = {
         {2520836437157904400ULL, 5643704363560552814ULL},
     },
 };
-
-#endif //XRMS_H_

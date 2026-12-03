@@ -44,7 +44,6 @@ set(HEADERS
 	rng.h
 	util.h
 	quadbase.h
-	xrms.h
     features/abandoned_camp.h
 	features/end_city.h
 	features/fortress.h
@@ -88,6 +87,7 @@ set(HEADERS
 	loot/loot_tables/chests/end_city_treasure_1_21_9.h
 	loot/loot_tables/chests/end_city_treasure_1_21_11.h
 	loot/loot_tables/chests/igloo_chest_1_13.h
+	loot/loot_tables/chests/igloo_chest_26_4.h
 	loot/loot_tables/chests/jungle_temple_1_13.h
 	loot/loot_tables/chests/jungle_temple_1_14.h
 	loot/loot_tables/chests/jungle_temple_1_20.h
@@ -147,6 +147,8 @@ set(SOURCES
 	noise.c
 	terrainnoise.c
 	util.c
+	sin.c
+	xrms.c
 	quadbase.c
 	features/abandoned_camp.c
 	features/end_city.c
@@ -188,6 +190,7 @@ set(SOURCES
 	loot/loot_tables/chests/end_city_treasure_1_21_9.c
 	loot/loot_tables/chests/end_city_treasure_1_21_11.c
 	loot/loot_tables/chests/igloo_chest_1_13.c
+	loot/loot_tables/chests/igloo_chest_26_4.c
 	loot/loot_tables/chests/jungle_temple_1_13.c
 	loot/loot_tables/chests/jungle_temple_1_14.c
 	loot/loot_tables/chests/jungle_temple_1_20.c

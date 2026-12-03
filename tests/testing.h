@@ -61,6 +61,19 @@
         }                                           \
     } while (0)
 
+#define ASSERT_NEQ(ret, ACTUAL, UNEXPECTED)               \
+    do {                                                  \
+        __typeof__(ACTUAL) actual = (ACTUAL);             \
+        __typeof__(UNEXPECTED) unexpected = (UNEXPECTED); \
+        if (actual == unexpected) {                       \
+            ASSERTION_FAILED;                             \
+            printf("Expected something unequal to \"");   \
+            printf(PRINTF_FMT(unexpected), unexpected);   \
+            printf("\"\n");                               \
+            (ret)++;                                      \
+        }                                                 \
+    } while (0)
+
 #define ASSERT_LT(ret, LHS, RHS)             \
     do {                                     \
         __typeof__(LHS) lhs = (LHS);         \

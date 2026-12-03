@@ -10,8 +10,6 @@
 #include <stddef.h>
 #include <inttypes.h>
 
-#include "xrms.h"
-
 
 ///=============================================================================
 ///                      Compiler and Platform Features
@@ -244,6 +242,8 @@ static inline uint64_t jAtPos(uint64_t seed, int x, int y, int z)
 ///=============================================================================
 ///                               Xoroshiro 128
 ///=============================================================================
+
+extern const uint64_t xrms[][128][2];
 
 STRUCT(Xoroshiro)
 {
@@ -652,8 +652,24 @@ uint64_t mulInv(uint64_t x, uint64_t m)
     return b;
 }
 
+extern const float MTH_SIN[65536];
+
+static inline uint16_t mthSinIndex(double value) {
+    // Java's double to long conversion followed by masking to 16 bits
+    if (value < 0.0) return 0;
+    if (value >= 0x1p63) return 65535;
+    return (uint16_t)(int64_t)value;
+}
+
+static inline float mthSin(double angle) {
+    return angle >= 0.0
+        ? MTH_SIN[mthSinIndex(angle * 10430.378350470453 + 0.5)]
+        : -MTH_SIN[mthSinIndex(-angle * 10430.378350470453 + 0.5)];
+}
+
+static inline float mthCos(double angle) {
+    const double magnitude = angle >= 0.0 ? angle : -angle;
+    return MTH_SIN[mthSinIndex(magnitude * 10430.378350470453 + 16384.0 + 0.5)];
+}
 
 #endif /* RNG_H_ */
-
-
-

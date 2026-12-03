@@ -51,6 +51,22 @@ static int test_biomes_26_3() {
     int biome = getBiomeAt(&g, 1, 68148, 77, 80990);
     ASSERT_EQ(ret, biome, dappled_forest);
 
+    // MC-262252, before 26.4
+    applySeed(&g, DIM_OVERWORLD, 0);
+    ASSERT_EQ(ret, getBiomeAt(&g, 4, -448, 16, -308), dark_forest);
+
+    return ret;
+}
+
+static int test_biomes_26_4() {
+    int ret = 0;
+
+    Generator g;
+    setupGenerator(&g, MC_26_4, 0);
+    applySeed(&g, DIM_OVERWORLD, 0);
+    // MC-262252, after 26.4
+    ASSERT_EQ(ret, getBiomeAt(&g, 4, -448, 16, -308), lush_caves);
+
     return ret;
 }
 
@@ -97,6 +113,7 @@ int main() {
     ret += test_biomes_1_16_5();
     ret += test_biomes_1_18_2();
     ret += test_biomes_26_3();
+    ret += test_biomes_26_4();
     ret += test_end_rings();
     ret += test_dimension_switching();
 

@@ -3,9 +3,9 @@
 #include <string.h>
 
 #include "rng.h"
-#include "xrms.h"
 
 #define MAT_SIZE sizeof(uint64_t) * 128 * 2
+#define POWS_OF_2 64
 
 static void transpose(const uint64_t m[128][2], uint64_t t[128][2]) {
     memset(t, 0, MAT_SIZE);
@@ -26,9 +26,9 @@ static void calcMatMul(const uint64_t m1[128][2], const uint64_t m2[128][2], uin
 }
 
 static void printMatsToFile(const uint64_t m[POWS_OF_2][128][2]) {
-    FILE* fp = fopen("xrms.h", "w");
-    fprintf(fp, "#ifndef XRMS_H_\n#define XRMS_H_\n\n#include <stdint.h>\n\n#ifdef POWS_OF_2\n#undef POWS_OF_2\n#endif\n#define POWS_OF_2 64\n\n");
-    fprintf(fp, "static const uint64_t xrms[POWS_OF_2][128][2] = {\n");
+    FILE* fp = fopen("xrms.c", "w");
+    fprintf(fp, "#include <stdint.h>\n\n");
+    fprintf(fp, "const uint64_t xrms[%d][128][2] = {\n", POWS_OF_2);
     for (size_t i = 0; i < POWS_OF_2; ++i) {
         fprintf(fp, "    {\n");
         for (size_t j = 0; j < 128; ++j) {
@@ -36,7 +36,7 @@ static void printMatsToFile(const uint64_t m[POWS_OF_2][128][2]) {
         }
         fprintf(fp, "    },\n");
     }
-    fprintf(fp, "};\n\n#endif //XRMS_H_\n");
+    fprintf(fp, "};\n");
 }
 
 static void calcMatPows(const uint64_t m[128][2]) {
