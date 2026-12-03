@@ -19182,6 +19182,152 @@ class Cubiomes_1 extends Cubiomes$shared {
            throw new AssertionError("should not reach here", ex$);
         }
     }
+    private static final int Diamond_Fossil = (int)0L;
+    /**
+     * {@snippet lang=c :
+     * enum <anonymous>.Diamond_Fossil = 0
+     * }
+     */
+    public static int Diamond_Fossil() {
+        return Diamond_Fossil;
+    }
+    private static final int Coal_Fossil = (int)1L;
+    /**
+     * {@snippet lang=c :
+     * enum <anonymous>.Coal_Fossil = 1
+     * }
+     */
+    public static int Coal_Fossil() {
+        return Coal_Fossil;
+    }
+
+    private static class getOverworldFossilSalt {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
+            Cubiomes.C_INT,
+            Cubiomes.C_INT,
+            Cubiomes.C_INT,
+            Cubiomes.C_INT,
+            Cubiomes.C_POINTER
+        );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("getOverworldFossilSalt");
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
+    /**
+     * Function descriptor for:
+     * {@snippet lang=c :
+     * int getOverworldFossilSalt(int type, int mc, int biome, StructureSaltConfig *ssconf)
+     * }
+     */
+    public static FunctionDescriptor getOverworldFossilSalt$descriptor() {
+        return getOverworldFossilSalt.DESC;
+    }
+
+    /**
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * int getOverworldFossilSalt(int type, int mc, int biome, StructureSaltConfig *ssconf)
+     * }
+     */
+    public static MethodHandle getOverworldFossilSalt$handle() {
+        return getOverworldFossilSalt.HANDLE;
+    }
+
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * int getOverworldFossilSalt(int type, int mc, int biome, StructureSaltConfig *ssconf)
+     * }
+     */
+    public static MemorySegment getOverworldFossilSalt$address() {
+        return getOverworldFossilSalt.ADDR;
+    }
+
+    /**
+     * {@snippet lang=c :
+     * int getOverworldFossilSalt(int type, int mc, int biome, StructureSaltConfig *ssconf)
+     * }
+     */
+    public static int getOverworldFossilSalt(int type, int mc, int biome, MemorySegment ssconf) {
+        var mh$ = getOverworldFossilSalt.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("getOverworldFossilSalt", type, mc, biome, ssconf);
+            }
+            return (int)mh$.invokeExact(type, mc, biome, ssconf);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
+        }
+    }
+
+    private static class isViableOverworldFossil {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
+            Cubiomes.C_INT,
+            Cubiomes.C_INT,
+            Cubiomes.C_INT,
+            Cubiomes.C_INT,
+            Cubiomes.C_POINTER,
+            StructureSaltConfig.layout(),
+            Cubiomes.C_POINTER
+        );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("isViableOverworldFossil");
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
+    /**
+     * Function descriptor for:
+     * {@snippet lang=c :
+     * int isViableOverworldFossil(int cx, int cz, int type, const TerrainNoise *tn, StructureSaltConfig ssconf, FossilVariant *variant)
+     * }
+     */
+    public static FunctionDescriptor isViableOverworldFossil$descriptor() {
+        return isViableOverworldFossil.DESC;
+    }
+
+    /**
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * int isViableOverworldFossil(int cx, int cz, int type, const TerrainNoise *tn, StructureSaltConfig ssconf, FossilVariant *variant)
+     * }
+     */
+    public static MethodHandle isViableOverworldFossil$handle() {
+        return isViableOverworldFossil.HANDLE;
+    }
+
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * int isViableOverworldFossil(int cx, int cz, int type, const TerrainNoise *tn, StructureSaltConfig ssconf, FossilVariant *variant)
+     * }
+     */
+    public static MemorySegment isViableOverworldFossil$address() {
+        return isViableOverworldFossil.ADDR;
+    }
+
+    /**
+     * {@snippet lang=c :
+     * int isViableOverworldFossil(int cx, int cz, int type, const TerrainNoise *tn, StructureSaltConfig ssconf, FossilVariant *variant)
+     * }
+     */
+    public static int isViableOverworldFossil(int cx, int cz, int type, MemorySegment tn, MemorySegment ssconf, MemorySegment variant) {
+        var mh$ = isViableOverworldFossil.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("isViableOverworldFossil", cx, cz, type, tn, ssconf, variant);
+            }
+            return (int)mh$.invokeExact(cx, cz, type, tn, ssconf, variant);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
+        }
+    }
 
     private static class getStrongholdPieces {
         public static final FunctionDescriptor DESC = FunctionDescriptor.of(
@@ -21494,42 +21640,6 @@ class Cubiomes_1 extends Cubiomes$shared {
      */
     public static int FIRE_ASPECT() {
         return FIRE_ASPECT;
-    }
-    private static final int LOOTING = (int)18L;
-    /**
-     * {@snippet lang=c :
-     * enum Enchantment.LOOTING = 18
-     * }
-     */
-    public static int LOOTING() {
-        return LOOTING;
-    }
-    private static final int SWEEPING_EDGE = (int)19L;
-    /**
-     * {@snippet lang=c :
-     * enum Enchantment.SWEEPING_EDGE = 19
-     * }
-     */
-    public static int SWEEPING_EDGE() {
-        return SWEEPING_EDGE;
-    }
-    private static final int EFFICIENCY = (int)20L;
-    /**
-     * {@snippet lang=c :
-     * enum Enchantment.EFFICIENCY = 20
-     * }
-     */
-    public static int EFFICIENCY() {
-        return EFFICIENCY;
-    }
-    private static final int SILK_TOUCH = (int)21L;
-    /**
-     * {@snippet lang=c :
-     * enum Enchantment.SILK_TOUCH = 21
-     * }
-     */
-    public static int SILK_TOUCH() {
-        return SILK_TOUCH;
     }
 }
 

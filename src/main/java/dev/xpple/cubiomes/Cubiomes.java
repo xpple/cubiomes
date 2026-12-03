@@ -17,6 +17,42 @@ public class Cubiomes extends Cubiomes_1 {
     Cubiomes() {
         // Should not be called directly
     }
+    private static final int LOOTING = (int)18L;
+    /**
+     * {@snippet lang=c :
+     * enum Enchantment.LOOTING = 18
+     * }
+     */
+    public static int LOOTING() {
+        return LOOTING;
+    }
+    private static final int SWEEPING_EDGE = (int)19L;
+    /**
+     * {@snippet lang=c :
+     * enum Enchantment.SWEEPING_EDGE = 19
+     * }
+     */
+    public static int SWEEPING_EDGE() {
+        return SWEEPING_EDGE;
+    }
+    private static final int EFFICIENCY = (int)20L;
+    /**
+     * {@snippet lang=c :
+     * enum Enchantment.EFFICIENCY = 20
+     * }
+     */
+    public static int EFFICIENCY() {
+        return EFFICIENCY;
+    }
+    private static final int SILK_TOUCH = (int)21L;
+    /**
+     * {@snippet lang=c :
+     * enum Enchantment.SILK_TOUCH = 21
+     * }
+     */
+    public static int SILK_TOUCH() {
+        return SILK_TOUCH;
+    }
     private static final int FORTUNE = (int)22L;
     /**
      * {@snippet lang=c :
