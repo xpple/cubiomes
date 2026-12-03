@@ -28,6 +28,7 @@ import static java.lang.foreign.MemoryLayout.PathElement.*;
  *     OctaveNoise octmax;
  *     OctaveNoise octmain;
  *     PerlinNoise oct[40];
+ *     int perlinMode;
  * }
  * }
  */
@@ -50,7 +51,9 @@ public class BlendedNoise {
         OctaveNoise.layout().withName("octmin"),
         OctaveNoise.layout().withName("octmax"),
         OctaveNoise.layout().withName("octmain"),
-        MemoryLayout.sequenceLayout(40, PerlinNoise.layout()).withName("oct")
+        MemoryLayout.sequenceLayout(40, PerlinNoise.layout()).withName("oct"),
+        Cubiomes.C_INT.withName("perlinMode"),
+        MemoryLayout.paddingLayout(4)
     ).withName("BlendedNoise");
 
     /**
@@ -669,6 +672,50 @@ public class BlendedNoise {
      */
     public static void oct(MemorySegment struct, long index0, MemorySegment fieldValue) {
         MemorySegment.copy(fieldValue, 0L, oct(struct, index0), 0L, PerlinNoise.layout().byteSize());
+    }
+
+    private static final OfInt perlinMode$LAYOUT = (OfInt)$LAYOUT.select(groupElement("perlinMode"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * int perlinMode
+     * }
+     */
+    public static final OfInt perlinMode$layout() {
+        return perlinMode$LAYOUT;
+    }
+
+    private static final long perlinMode$OFFSET = $LAYOUT.byteOffset(groupElement("perlinMode"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * int perlinMode
+     * }
+     */
+    public static final long perlinMode$offset() {
+        return perlinMode$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * int perlinMode
+     * }
+     */
+    public static int perlinMode(MemorySegment struct) {
+        return struct.get(perlinMode$LAYOUT, perlinMode$OFFSET);
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * int perlinMode
+     * }
+     */
+    public static void perlinMode(MemorySegment struct, int fieldValue) {
+        struct.set(perlinMode$LAYOUT, perlinMode$OFFSET, fieldValue);
     }
 
     /**

@@ -17,6 +17,33 @@ public class Cubiomes extends Cubiomes_1 {
     Cubiomes() {
         // Should not be called directly
     }
+    private static final int FEATHER_FALLING = (int)9L;
+    /**
+     * {@snippet lang=c :
+     * enum Enchantment.FEATHER_FALLING = 9
+     * }
+     */
+    public static int FEATHER_FALLING() {
+        return FEATHER_FALLING;
+    }
+    private static final int DEPTH_STRIDER = (int)10L;
+    /**
+     * {@snippet lang=c :
+     * enum Enchantment.DEPTH_STRIDER = 10
+     * }
+     */
+    public static int DEPTH_STRIDER() {
+        return DEPTH_STRIDER;
+    }
+    private static final int FROST_WALKER = (int)11L;
+    /**
+     * {@snippet lang=c :
+     * enum Enchantment.FROST_WALKER = 11
+     * }
+     */
+    public static int FROST_WALKER() {
+        return FROST_WALKER;
+    }
     private static final int SOUL_SPEED = (int)12L;
     /**
      * {@snippet lang=c :

@@ -445,6 +445,71 @@ class Cubiomes_1 extends Cubiomes$shared {
         }
     }
 
+    private static class samplePerlin117 {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
+            Cubiomes.C_DOUBLE,
+            Cubiomes.C_POINTER,
+            Cubiomes.C_DOUBLE,
+            Cubiomes.C_DOUBLE,
+            Cubiomes.C_DOUBLE,
+            Cubiomes.C_DOUBLE,
+            Cubiomes.C_DOUBLE
+        );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("samplePerlin117");
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
+    /**
+     * Function descriptor for:
+     * {@snippet lang=c :
+     * double samplePerlin117(const PerlinNoise *noise, double x, double y, double z, double yamp, double ymax)
+     * }
+     */
+    public static FunctionDescriptor samplePerlin117$descriptor() {
+        return samplePerlin117.DESC;
+    }
+
+    /**
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * double samplePerlin117(const PerlinNoise *noise, double x, double y, double z, double yamp, double ymax)
+     * }
+     */
+    public static MethodHandle samplePerlin117$handle() {
+        return samplePerlin117.HANDLE;
+    }
+
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * double samplePerlin117(const PerlinNoise *noise, double x, double y, double z, double yamp, double ymax)
+     * }
+     */
+    public static MemorySegment samplePerlin117$address() {
+        return samplePerlin117.ADDR;
+    }
+
+    /**
+     * {@snippet lang=c :
+     * double samplePerlin117(const PerlinNoise *noise, double x, double y, double z, double yamp, double ymax)
+     * }
+     */
+    public static double samplePerlin117(MemorySegment noise, double x, double y, double z, double yamp, double ymax) {
+        var mh$ = samplePerlin117.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("samplePerlin117", noise, x, y, z, yamp, ymax);
+            }
+            return (double)mh$.invokeExact(noise, x, y, z, yamp, ymax);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
+        }
+    }
+
     private static class sampleSimplex2D {
         public static final FunctionDescriptor DESC = FunctionDescriptor.of(
             Cubiomes.C_DOUBLE,
@@ -6825,6 +6890,24 @@ class Cubiomes_1 extends Cubiomes$shared {
            throw new AssertionError("should not reach here", ex$);
         }
     }
+    private static final int PERLIN_PRE_1_17 = (int)0L;
+    /**
+     * {@snippet lang=c :
+     * enum PerlinMode.PERLIN_PRE_1_17 = 0
+     * }
+     */
+    public static int PERLIN_PRE_1_17() {
+        return PERLIN_PRE_1_17;
+    }
+    private static final int PERLIN_1_17 = (int)1L;
+    /**
+     * {@snippet lang=c :
+     * enum PerlinMode.PERLIN_1_17 = 1
+     * }
+     */
+    public static int PERLIN_1_17() {
+        return PERLIN_1_17;
+    }
     private static final int NP_TEMPERATURE = (int)0L;
     /**
      * {@snippet lang=c :
@@ -6902,7 +6985,8 @@ class Cubiomes_1 extends Cubiomes$shared {
         public static final FunctionDescriptor DESC = FunctionDescriptor.ofVoid(
             Cubiomes.C_POINTER,
             Cubiomes.C_INT,
-            Cubiomes.C_LONG
+            Cubiomes.C_LONG,
+            Cubiomes.C_INT
         );
 
         public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("initSurfaceNoise");
@@ -6913,7 +6997,7 @@ class Cubiomes_1 extends Cubiomes$shared {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * void initSurfaceNoise(SurfaceNoise *sn, int dim, uint64_t seed)
+     * void initSurfaceNoise(SurfaceNoise *sn, int dim, uint64_t seed, int mc)
      * }
      */
     public static FunctionDescriptor initSurfaceNoise$descriptor() {
@@ -6923,7 +7007,7 @@ class Cubiomes_1 extends Cubiomes$shared {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * void initSurfaceNoise(SurfaceNoise *sn, int dim, uint64_t seed)
+     * void initSurfaceNoise(SurfaceNoise *sn, int dim, uint64_t seed, int mc)
      * }
      */
     public static MethodHandle initSurfaceNoise$handle() {
@@ -6933,7 +7017,7 @@ class Cubiomes_1 extends Cubiomes$shared {
     /**
      * Address for:
      * {@snippet lang=c :
-     * void initSurfaceNoise(SurfaceNoise *sn, int dim, uint64_t seed)
+     * void initSurfaceNoise(SurfaceNoise *sn, int dim, uint64_t seed, int mc)
      * }
      */
     public static MemorySegment initSurfaceNoise$address() {
@@ -6942,16 +7026,16 @@ class Cubiomes_1 extends Cubiomes$shared {
 
     /**
      * {@snippet lang=c :
-     * void initSurfaceNoise(SurfaceNoise *sn, int dim, uint64_t seed)
+     * void initSurfaceNoise(SurfaceNoise *sn, int dim, uint64_t seed, int mc)
      * }
      */
-    public static void initSurfaceNoise(MemorySegment sn, int dim, long seed) {
+    public static void initSurfaceNoise(MemorySegment sn, int dim, long seed, int mc) {
         var mh$ = initSurfaceNoise.HANDLE;
         try {
             if (TRACE_DOWNCALLS) {
-                traceDowncall("initSurfaceNoise", sn, dim, seed);
+                traceDowncall("initSurfaceNoise", sn, dim, seed, mc);
             }
-            mh$.invokeExact(sn, dim, seed);
+            mh$.invokeExact(sn, dim, seed, mc);
         } catch (Error | RuntimeException ex) {
            throw ex;
         } catch (Throwable ex$) {
@@ -9231,6 +9315,7 @@ class Cubiomes_1 extends Cubiomes$shared {
         public static final FunctionDescriptor DESC = FunctionDescriptor.ofVoid(
             Cubiomes.C_POINTER,
             Cubiomes.C_LONG,
+            Cubiomes.C_INT,
             Cubiomes.C_INT
         );
 
@@ -9242,7 +9327,7 @@ class Cubiomes_1 extends Cubiomes$shared {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * void initBlendedNoise(BlendedNoise *bn, uint64_t ws, int dim)
+     * void initBlendedNoise(BlendedNoise *bn, uint64_t ws, int dim, int mc)
      * }
      */
     public static FunctionDescriptor initBlendedNoise$descriptor() {
@@ -9252,7 +9337,7 @@ class Cubiomes_1 extends Cubiomes$shared {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * void initBlendedNoise(BlendedNoise *bn, uint64_t ws, int dim)
+     * void initBlendedNoise(BlendedNoise *bn, uint64_t ws, int dim, int mc)
      * }
      */
     public static MethodHandle initBlendedNoise$handle() {
@@ -9262,7 +9347,7 @@ class Cubiomes_1 extends Cubiomes$shared {
     /**
      * Address for:
      * {@snippet lang=c :
-     * void initBlendedNoise(BlendedNoise *bn, uint64_t ws, int dim)
+     * void initBlendedNoise(BlendedNoise *bn, uint64_t ws, int dim, int mc)
      * }
      */
     public static MemorySegment initBlendedNoise$address() {
@@ -9271,16 +9356,16 @@ class Cubiomes_1 extends Cubiomes$shared {
 
     /**
      * {@snippet lang=c :
-     * void initBlendedNoise(BlendedNoise *bn, uint64_t ws, int dim)
+     * void initBlendedNoise(BlendedNoise *bn, uint64_t ws, int dim, int mc)
      * }
      */
-    public static void initBlendedNoise(MemorySegment bn, long ws, int dim) {
+    public static void initBlendedNoise(MemorySegment bn, long ws, int dim, int mc) {
         var mh$ = initBlendedNoise.HANDLE;
         try {
             if (TRACE_DOWNCALLS) {
-                traceDowncall("initBlendedNoise", bn, ws, dim);
+                traceDowncall("initBlendedNoise", bn, ws, dim, mc);
             }
-            mh$.invokeExact(bn, ws, dim);
+            mh$.invokeExact(bn, ws, dim, mc);
         } catch (Error | RuntimeException ex) {
            throw ex;
         } catch (Throwable ex$) {
@@ -21731,33 +21816,6 @@ class Cubiomes_1 extends Cubiomes$shared {
      */
     public static int SWIFT_SNEAK() {
         return SWIFT_SNEAK;
-    }
-    private static final int FEATHER_FALLING = (int)9L;
-    /**
-     * {@snippet lang=c :
-     * enum Enchantment.FEATHER_FALLING = 9
-     * }
-     */
-    public static int FEATHER_FALLING() {
-        return FEATHER_FALLING;
-    }
-    private static final int DEPTH_STRIDER = (int)10L;
-    /**
-     * {@snippet lang=c :
-     * enum Enchantment.DEPTH_STRIDER = 10
-     * }
-     */
-    public static int DEPTH_STRIDER() {
-        return DEPTH_STRIDER;
-    }
-    private static final int FROST_WALKER = (int)11L;
-    /**
-     * {@snippet lang=c :
-     * enum Enchantment.FROST_WALKER = 11
-     * }
-     */
-    public static int FROST_WALKER() {
-        return FROST_WALKER;
     }
 }
 
