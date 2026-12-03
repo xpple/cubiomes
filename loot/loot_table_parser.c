@@ -1005,7 +1005,7 @@ int resolve_subtable_file(LootTableContext* context, const char* subtable_name, 
     return ret;
 }
 
-void free_loot_table(LootTableContext* context)
+void free_loot_table(const LootTableContext* context)
 {
     // free item name arrays
     for (int i = 0; i < context->item_count; i++)

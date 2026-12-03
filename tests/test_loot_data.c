@@ -32,17 +32,18 @@ static int test_outpost_loot_1_21_11() {
 
     ASSERT_STR_EQ(ret, lootTable, "chests/pillager_outpost");
     uint64_t lootSeed = piece.lootSeeds[0];
-    LootTableContext *ltc;
+    const LootTableContext *ltc;
+    LootTableState state = {0};
 
     ASSERT_NONZERO(ret, init_loot_table_name(&ltc, lootTable, mc));
-    set_loot_seed(ltc, lootSeed);
-    generate_loot(ltc);
+    set_loot_seed(&state, lootSeed);
+    generate_loot(ltc, &state);
 
     int hasFortune1Book = 0;
 
-    int lootCount = ltc->generated_item_count;
+    int lootCount = state.generated_item_count;
     for (int lootIdx = 0; lootIdx < lootCount; lootIdx++) {
-        ItemStack itemStack = ltc->generated_items[lootIdx];
+        ItemStack itemStack = state.generated_items[lootIdx];
         int itemId = get_global_item_id(ltc, itemStack.item);
         if (itemId != ITEM_BOOK) {
             continue;
