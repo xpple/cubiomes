@@ -17,6 +17,7 @@ function(add_cubiomes_test name source)
 endfunction()
 
 add_cubiomes_test(test_biomes test_biomes.c)
+add_cubiomes_test(test_terrain_generation test_terrain_generation.c)
 add_cubiomes_test(test_structures test_structures.c)
 add_cubiomes_test(test_loot_data test_loot_data.c)
 add_cubiomes_test(test_loot_gen test_loot_gen.c)
