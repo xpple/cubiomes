@@ -6,6 +6,9 @@
 #include "tables/btree20.h"
 #include "tables/btree21wd.h"
 #include "tables/btree215.h"
+#include "tables/btree262.h"
+#include "tables/btree263.h"
+#include "tables/btree264.h"
 
 #include <stdlib.h>
 #include <string.h>
@@ -19,8 +22,9 @@
 //==============================================================================
 
 
-void initSurfaceNoise(SurfaceNoise *sn, int dim, uint64_t seed)
+void initSurfaceNoise(SurfaceNoise *sn, int dim, uint64_t seed, int mc)
 {
+    sn->perlinMode = mc >= MC_1_17 ? PERLIN_1_17 : PERLIN_PRE_1_17;
     uint64_t s;
     setSeed(&s, seed);
     octaveInit(&sn->octmin, &s, sn->oct+0, -15, 16);
@@ -69,6 +73,8 @@ double sampleSurfaceNoiseBetween(const SurfaceNoise *sn, int x, int y, int z,
     double yScale = 684.412 * sn->yScale;
     double vmin = 0;
     double vmax = 0;
+    double (*sample)(const PerlinNoise *, double, double, double, double, double) =
+        sn->perlinMode == PERLIN_1_17 ? samplePerlin117 : samplePerlin;
 
     persist = 1.0 / 32768.0;
     amp = 64.0;
@@ -80,8 +86,8 @@ double sampleSurfaceNoiseBetween(const SurfaceNoise *sn, int x, int y, int z,
         sy = yScale * persist;
         dy = y * sy;
 
-        vmin += samplePerlin(&sn->octmin.octaves[i], dx, dy, dz, sy, dy) * amp;
-        vmax += samplePerlin(&sn->octmax.octaves[i], dx, dy, dz, sy, dy) * amp;
+        vmin += sample(&sn->octmin.octaves[i], dx, dy, dz, sy, dy) * amp;
+        vmax += sample(&sn->octmax.octaves[i], dx, dy, dz, sy, dy) * amp;
         if (vmin - amp > noiseMax && vmax - amp > noiseMax)
             return noiseMax;
         if (vmin + amp < noiseMin && vmax + amp < noiseMin)
@@ -105,7 +111,7 @@ double sampleSurfaceNoiseBetween(const SurfaceNoise *sn, int x, int y, int z,
         sy = yStep * persist;
         dy = y * sy;
 
-        vmain += samplePerlin(&sn->octmain.octaves[i], dx, dy, dz, sy, dy) * amp;
+        vmain += sample(&sn->octmain.octaves[i], dx, dy, dz, sy, dy) * amp;
         if (vmain - amp > 1) return vmax;
         if (vmain + amp < 0) return vmin;
 
@@ -126,6 +132,8 @@ double sampleSurfaceNoise(const SurfaceNoise *sn, int x, int y, int z)
     double minNoise = 0;
     double maxNoise = 0;
     double mainNoise = 0;
+    double (*sample)(const PerlinNoise *, double, double, double, double, double) =
+        sn->perlinMode == PERLIN_1_17 ? samplePerlin117 : samplePerlin;
     double persist = 1.0;
     double contrib = 1.0;
     double dx, dy, dz, sy, ty;
@@ -139,8 +147,8 @@ double sampleSurfaceNoise(const SurfaceNoise *sn, int x, int y, int z)
         sy = yScale * persist;
         ty = y * sy;
 
-        minNoise += samplePerlin(&sn->octmin.octaves[i], dx, dy, dz, sy, ty) * contrib;
-        maxNoise += samplePerlin(&sn->octmax.octaves[i], dx, dy, dz, sy, ty) * contrib;
+        minNoise += sample(&sn->octmin.octaves[i], dx, dy, dz, sy, ty) * contrib;
+        maxNoise += sample(&sn->octmax.octaves[i], dx, dy, dz, sy, ty) * contrib;
 
         if (i < 8)
         {
@@ -149,7 +157,7 @@ double sampleSurfaceNoise(const SurfaceNoise *sn, int x, int y, int z)
             dz = maintainPrecision(z * xzStep * persist);
             sy = yStep * persist;
             ty = y * sy;
-            mainNoise += samplePerlin(&sn->octmain.octaves[i], dx, dy, dz, sy, ty) * contrib;
+            mainNoise += sample(&sn->octmain.octaves[i], dx, dy, dz, sy, ty) * contrib;
         }
         persist *= 0.5;
         contrib *= 2.0;
@@ -469,7 +477,7 @@ int mapEndBiome(const EndNoise *en, int *out, int x, int z, int w, int h)
             {
                 hx = 2*hx + 1;
                 hz = 2*hz + 1;
-                if (en->mc > MC_1_13)
+                if (en->mc > MC_1_13 && en->mc < MC_26_3)
                 {   // add outer end rings
                     rsq = hx * hx + hz * hz;
                     if ((int)rsq < 0)
@@ -583,7 +591,7 @@ void sampleNoiseColumnEnd(double column[],
     };
 
     int y;
-    if (en->mc > MC_1_13)
+    if (en->mc > MC_1_13 && en->mc < MC_26_3)
     {   // add outer end rings
         uint64_t rsq = (uint64_t) x * x + (uint64_t) z * z;
         if ((int)rsq < 0)
@@ -659,7 +667,7 @@ int getEndSurfaceHeight(int mc, uint64_t seed, int x, int z)
     setEndSeed(&en, mc, seed);
 
     SurfaceNoise sn;
-    initSurfaceNoise(&sn, DIM_END, seed);
+    initSurfaceNoise(&sn, DIM_END, seed, mc);
 
     // end noise columns vary on a grid of cell size = eight
     int cellx = (x >> 3);
@@ -776,7 +784,7 @@ int genEndScaled(const EndNoise *en, int *out, Range r, int mc, uint64_t sha)
             {
                 mapVoronoiPlane(
                     sha, out+r.sx*r.sz*iy, src,
-                    r.x,r.z,r.sx,r.sz, r.y+iy,
+                    r.x-2,r.z-2,r.sx,r.sz, r.y+iy-2,
                     s.x,s.z,s.sx,s.sz);
             }
             return 0; // 3D expansion is done => return
@@ -808,7 +816,7 @@ int genEndScaled(const EndNoise *en, int *out, Range r, int mc, uint64_t sha)
                     out[j*r.sx+i] = the_end;
                     continue;
                 }
-                else if (mc > MC_1_13 && (int)(rsq) < 0)
+                else if (mc > MC_1_13 && mc < MC_26_3 && (int)(rsq) < 0)
                 {
                     out[j*r.sx+i] = end_barrens;
                     continue;
@@ -1192,7 +1200,7 @@ int sampleBiomeNoise(const BiomeNoise *bn, int64_t *np, int x, int y, int z,
     return id;
 }
 
-void sampleNoiseParameters(BiomeNoise *bn, int x, int z, float np_param[4]) {
+void sampleNoiseParameters(const BiomeNoise *bn, int x, int z, float np_param[4]) {
     double px = x + sampleDoublePerlin(&bn->climate[NP_SHIFT], x, 0, z) * 4.0;
     double pz = z + sampleDoublePerlin(&bn->climate[NP_SHIFT], z, x, 0) * 4.0;
 
@@ -1241,7 +1249,7 @@ int sampleBiomeNoiseBeta(const BiomeNoiseBeta *bnb, int64_t *np, double *nv,
 
 int getOldBetaBiome(float t, float h)
 {
-    static const uint8_t biome_table_beta_1_7[64*64] = 
+    static const uint8_t biome_table_beta_1_7[64*64] =
     {
         5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
         6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,1,1,1,1,
@@ -1391,7 +1399,8 @@ uint64_t get_np_dist(const uint64_t np[6], const BiomeTree *bt, int idx)
     for (i = 0; i < 6; i++)
     {
         idx = (node >> 8*i) & 0xFF;
-        a = np[i] - bt->param[2*idx + 1];
+        // MC-262252, see Climate.Parameter#distance
+        a = np[i] - bt->param[2*idx + 1] + (bt->mc >= MC_26_4);
         b = bt->param[2*idx + 0] - np[i];
         d = (int64_t)a > 0 ? a : (int64_t)b > 0 ? b : 0;
         d = d * d;
@@ -1451,33 +1460,50 @@ int climateToBiome(int mc, const uint64_t np[6], uint64_t *dat)
 {
     static const BiomeTree btree18 = {
         btree18_steps, &btree18_param[0][0], btree18_nodes, btree18_order,
-        sizeof(btree18_nodes) / sizeof(uint64_t)
+        sizeof(btree18_nodes) / sizeof(uint64_t), MC_1_18
     };
     static const BiomeTree btree192 = {
         btree192_steps, &btree192_param[0][0], btree192_nodes, btree192_order,
-        sizeof(btree192_nodes) / sizeof(uint64_t)
+        sizeof(btree192_nodes) / sizeof(uint64_t), MC_1_19_2
     };
     static const BiomeTree btree19 = {
         btree19_steps, &btree19_param[0][0], btree19_nodes, btree19_order,
-        sizeof(btree19_nodes) / sizeof(uint64_t)
+        sizeof(btree19_nodes) / sizeof(uint64_t), MC_1_19_4
     };
     static const BiomeTree btree20 = {
         btree20_steps, &btree20_param[0][0], btree20_nodes, btree20_order,
-        sizeof(btree20_nodes) / sizeof(uint64_t)
+        sizeof(btree20_nodes) / sizeof(uint64_t), MC_1_20_6
     };
     static const BiomeTree btree21wd = {
         btree21wd_steps, &btree21wd_param[0][0], btree21wd_nodes, btree21wd_order,
-        sizeof(btree21wd_nodes) / sizeof(uint64_t)
+        sizeof(btree21wd_nodes) / sizeof(uint64_t), MC_1_21_4
     };
     static const BiomeTree btree215 = {
         btree215_steps, &btree215_param[0][0], btree215_nodes, btree215_order,
-        sizeof(btree215_nodes) / sizeof(uint64_t)
+        sizeof(btree215_nodes) / sizeof(uint64_t), MC_1_21_5
+    };
+    static const BiomeTree btree262 = {
+        btree262_steps, &btree262_param[0][0], btree262_nodes, btree262_order,
+        sizeof(btree262_nodes) / sizeof(uint64_t), MC_26_2
+    };
+    static const BiomeTree btree263 = {
+        btree263_steps, &btree263_param[0][0], btree263_nodes, btree263_order,
+        sizeof(btree263_nodes) / sizeof(uint64_t), MC_26_3
+    };
+    static const BiomeTree btree264 = {
+        btree264_steps, &btree264_param[0][0], btree264_nodes, btree264_order,
+        sizeof(btree264_nodes) / sizeof(uint64_t), MC_26_4
     };
 
     const BiomeTree *bt;
     int idx;
-
-    if (mc >= MC_1_21_5)
+    if (mc >= MC_26_4)
+        bt = &btree264;
+    else if (mc >= MC_26_3)
+        bt = &btree263;
+    else if (mc >= MC_26_2)
+        bt = &btree262;
+    else if (mc >= MC_1_21_5)
         bt = &btree215;
     else if (mc >= MC_1_21_4)
         bt = &btree21wd;
@@ -1994,8 +2020,9 @@ Range getVoronoiSrcRange(Range r)
     return s;
 }
 
-int initBlendedNoise(BlendedNoise *bn, uint64_t ws, int dim)
+void initBlendedNoise(BlendedNoise *bn, uint64_t ws, int dim, int mc)
 {
+    bn->perlinMode = mc >= MC_1_17 ? PERLIN_1_17 : PERLIN_PRE_1_17;
     static const int jhash_terrain = 0x62d03a68; // minecraft:terrain
     static const uint64_t md5_terrain[2] = {0x1ee555222ef96f14, 0xe2bedfdbebe43d33}; // minecraft:terrain
 
@@ -2021,10 +2048,7 @@ int initBlendedNoise(BlendedNoise *bn, uint64_t ws, int dim)
         bn->yFactor = 160.0;
         bn->smearScaleMultiplier = 4.0;
         break;
-    default:
-        fprintf(stderr, "ERR initBlendedNoise: invalid dimension %d\n", dim);
-        memset(bn, 0, sizeof(BlendedNoise));
-        return 0;
+    default: UNREACHABLE();
     }
     bn->xzMultiplier = 684.412 * bn->xzScale;
     bn->yMultiplier = 684.412 * bn->yScale;
@@ -2032,7 +2056,7 @@ int initBlendedNoise(BlendedNoise *bn, uint64_t ws, int dim)
     bn->factoredSmearedYScale = bn->smearedYScale / bn->yFactor;
 
     switch (dim) {
-    case DIM_OVERWORLD:
+    case DIM_OVERWORLD: {
         Xoroshiro wsx;
         xSetSeed(&wsx, ws);
         const uint64_t lo = xNextLong(&wsx);
@@ -2043,8 +2067,16 @@ int initBlendedNoise(BlendedNoise *bn, uint64_t ws, int dim)
         xOctaveLegacyInit(&bn->octmax, &xr, bn->oct+16, -15, 16);
         xOctaveLegacyInit(&bn->octmain, &xr, bn->oct+32, -7, 8);
         break;
-    case DIM_NETHER:
-    case DIM_END:
+    }
+    case DIM_NETHER: {
+        uint64_t wsj;
+        setSeed(&wsj, ws);
+        octaveInit(&bn->octmin, &wsj, bn->oct+0, -15, 16);
+        octaveInit(&bn->octmax, &wsj, bn->oct+16, -15, 16);
+        octaveInit(&bn->octmain, &wsj, bn->oct+32, -7, 8);
+        break;
+    }
+    case DIM_END: {
         uint64_t wsr;
         setSeed(&wsr, ws);
         const uint64_t nl = nextLong(&wsr);
@@ -2055,13 +2087,12 @@ int initBlendedNoise(BlendedNoise *bn, uint64_t ws, int dim)
         octaveInit(&bn->octmax, &rnd, bn->oct+16, -15, 16);
         octaveInit(&bn->octmain, &rnd, bn->oct+32, -7, 8);
         break;
+    }
     default: UNREACHABLE();
     }
-
-    return 1;
 }
 
-double sampleBase3dNoise(BlendedNoise *bn, int x, int y, int z)
+double sampleBase3dNoise(const BlendedNoise *bn, int x, int y, int z)
 {
     const double scaledX = x * bn->xzMultiplier;
     const double scaledY = y * bn->yMultiplier;
@@ -2074,9 +2105,11 @@ double sampleBase3dNoise(BlendedNoise *bn, int x, int y, int z)
     double maxSampleTotal = 0.0;
     double mainSampleTotal = 0.0;
     double o = 1.0;
+    double (*sample)(const PerlinNoise *, double, double, double, double, double) =
+        bn->perlinMode == PERLIN_1_17 ? samplePerlin117 : samplePerlin;
 
     for (int octaveIdx = 0; octaveIdx < 8; octaveIdx++) {
-        mainSampleTotal += samplePerlin(&bn->octmain.octaves[octaveIdx], maintainPrecision(factoredX * o), maintainPrecision(factoredY * o), maintainPrecision(factoredZ * o), bn->factoredSmearedYScale * o, factoredY * o) / o;
+        mainSampleTotal += sample(&bn->octmain.octaves[octaveIdx], maintainPrecision(factoredX * o), maintainPrecision(factoredY * o), maintainPrecision(factoredZ * o), bn->factoredSmearedYScale * o, factoredY * o) / o;
         o /= 2.0;
     }
 
@@ -2090,11 +2123,11 @@ double sampleBase3dNoise(BlendedNoise *bn, int x, int y, int z)
         double yamp = bn->smearedYScale * o;
         double ymax = scaledY * o;
         if (q < 1.0) {
-            minSampleTotal += samplePerlin(&bn->octmin.octaves[octaveIdx], sampleX, sampleY, sampleZ, yamp, ymax) / o;
+            minSampleTotal += sample(&bn->octmin.octaves[octaveIdx], sampleX, sampleY, sampleZ, yamp, ymax) / o;
         }
 
         if (q > 0.0) {
-            maxSampleTotal += samplePerlin(&bn->octmax.octaves[octaveIdx], sampleX, sampleY, sampleZ, yamp, ymax) / o;
+            maxSampleTotal += sample(&bn->octmax.octaves[octaveIdx], sampleX, sampleY, sampleZ, yamp, ymax) / o;
         }
 
         o /= 2.0;

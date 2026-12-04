@@ -147,18 +147,68 @@ enum MobEffectType {
     EFFECT_NUM
 };
 
+enum PotionType {
+    POTION_WATER,
+    POTION_MUNDANE,
+    POTION_THICK,
+    POTION_AWKWARD,
+    POTION_NIGHT_VISION,
+    POTION_LONG_NIGHT_VISION,
+    POTION_INVISIBILITY,
+    POTION_LONG_INVISIBILITY,
+    POTION_LEAPING,
+    POTION_LONG_LEAPING,
+    POTION_STRONG_LEAPING,
+    POTION_FIRE_RESISTANCE,
+    POTION_LONG_FIRE_RESISTANCE,
+    POTION_SWIFTNESS,
+    POTION_LONG_SWIFTNESS,
+    POTION_STRONG_SWIFTNESS,
+    POTION_SLOWNESS,
+    POTION_LONG_SLOWNESS,
+    POTION_STRONG_SLOWNESS,
+    POTION_TURTLE_MASTER,
+    POTION_LONG_TURTLE_MASTER,
+    POTION_STRONG_TURTLE_MASTER,
+    POTION_WATER_BREATHING,
+    POTION_LONG_WATER_BREATHING,
+    POTION_HEALING,
+    POTION_STRONG_HEALING,
+    POTION_HARMING,
+    POTION_STRONG_HARMING,
+    POTION_POISON,
+    POTION_LONG_POISON,
+    POTION_STRONG_POISON,
+    POTION_REGENERATION,
+    POTION_LONG_REGENERATION,
+    POTION_STRONG_REGENERATION,
+    POTION_STRENGTH,
+    POTION_LONG_STRENGTH,
+    POTION_STRONG_STRENGTH,
+    POTION_WEAKNESS,
+    POTION_LONG_WEAKNESS,
+    POTION_LUCK,
+    POTION_SLOW_FALLING,
+    POTION_LONG_SLOW_FALLING,
+    POTION_WIND_CHARGED,
+    POTION_WEAVING,
+    POTION_OOZING,
+    POTION_INFESTED,
+    POTION_NUM,
+};
+
 typedef enum ItemType ItemType;
 typedef enum Enchantment Enchantment;
 
 // ----------------------------------------------------------------------------------------
 
 STRUCT(MobEffect) {
-    const int effect;
     const char* effect_name;
+    const int effect;
     const int is_instantaneous;
 };
 
-extern const struct MobEffect MOB_EFFECTS[EFFECT_NUM];
+extern const MobEffect MOB_EFFECTS[EFFECT_NUM];
 
 STRUCT(MobEffectEntry) {
     const MobEffect *mob_effect;
@@ -170,6 +220,15 @@ STRUCT(MobEffectInstance) {
     int effect;
     int duration;
 };
+
+STRUCT(Potion) {
+    const char *potion_name;
+    const int potion;
+    const int mob_effect_count;
+    const MobEffectInstance mob_effects[2]; ///< 2 is the max currently
+};
+
+extern const struct Potion POTIONS[POTION_NUM];
 
 typedef struct EnchantInstance EnchantInstance;
 struct EnchantInstance {
@@ -183,58 +242,74 @@ struct ItemStack {
     int count;
 
     int enchantment_count;
-    EnchantInstance enchantments[16]; // 12 is the theoretical maximum for 1.17 and below, 16 should be safe for all versions
+    EnchantInstance enchantments[16]; ///< 12 is the theoretical maximum for 1.17 and below, 16 should be safe for all versions
 
     MobEffectInstance mob_effect;
 };
 
 // ----------------------------------------------------------------------------------------
 
-typedef int (*RollCountFunction)(uint64_t*, const int, const int);
+STRUCT(LootItemCondition) {
+    /// condition function
+    int (*fun)(RandomSource* rand, const void* params);
+    /// pointer to the param array used by the function
+    const void* params;
+    /// predefined params
+    float params_float[1];
+};
 
-typedef struct LootFunction LootFunction;
-struct LootFunction {
-    // actual function pointer
-    void (*fun)(uint64_t* rand, ItemStack* is, const void* params);
-    // pointer to the param array used by the function
+void create_random_chance(LootItemCondition* lic, float chance);
+void create_location_predicate(LootItemCondition* lic, const int* biomes, int list_length);
+void create_no_op_condition(LootItemCondition* lic);
+
+typedef int (*RollCountFunction)(RandomSource*, int, int);
+
+STRUCT(LootFunction) {
+    /// actual function pointer
+    void (*fun)(RandomSource* rand, ItemStack* is, const void* params);
+    /// pointer to the param array used by the function
     const void* params;
 
     // predefined function parameter arrays
-    int params_int[2];          // for simple functions
-    int* varparams_int;         // for enchantRandomly
-    int** varparams_int_arr;    // for enchantWithLevels
-    int varparams_int_arr_size; // for cleaning up after enchantWithLevels
+    int params_int[2];          ///< for simple functions
+    int* varparams_int;         ///< for enchantRandomly
+    int** varparams_int_arr;    ///< for enchantWithLevels
+    int varparams_int_arr_size; ///< for cleaning up after enchantWithLevels
 };
 
 // ----------------------------------------------------------------------------------------
 // Roll count choice functions
 
-static inline int roll_count_constant(uint64_t* rand, const int min, const int max)
+static inline int roll_count_constant(RandomSource* unused1_, const int min, int unused2_)
 {
+    (void)(unused1_); // Unused
+    (void)(unused2_); // Unused
     return min;
 }
 
-static inline int roll_count_uniform(uint64_t* rand, const int min, const int max)
+static inline int roll_count_uniform(RandomSource* rand, const int min, const int max)
 {
     const int bound = max - min + 1;
-    return nextInt(rand, bound) + min;
+    return absNextInt(rand, bound) + min;
 }
 
 // ----------------------------------------------------------------------------------------
 // Loot function initializers
 
-void create_set_count(LootFunction* lf, const int min, const int max);
-void create_set_effect(LootFunction* lf, const int count, const MobEffectEntry mobEffects[]);
+void create_set_count(LootFunction* lf, int min, int max);
+void create_set_effect(LootFunction* lf, int count, const MobEffectEntry mobEffects[]);
+void create_set_potion(LootFunction* lf, const Potion *potion);
 void create_set_damage(LootFunction* lf);
-void create_skip_calls(LootFunction* lf, const int skip_count);
+void create_skip_calls(LootFunction* lf, int skip_count);
 void create_no_op(LootFunction* lf);
-void create_enchant_randomly_one_enchant(LootFunction* lf, const Enchantment enchantment);
-void create_enchant_randomly_list(LootFunction* lf, const Enchantment* list, const int list_length);
-void create_enchant_randomly(LootFunction* lf, const int version, const ItemType item, const int isTreasure);
-void create_enchant_randomly_tag(LootFunction* lf, const int version, const ItemType item, const char* tag, const int allowTreasure);
-void create_enchant_with_levels(LootFunction* lf, const int version, const char* item_name, const ItemType item_type, const int min_level, const int max_level, const int isTreasure);
-void create_enchant_with_levels_tag(LootFunction* lf, const int version, const char* item_name, const ItemType item_type, const int min_level, const int max_level, const char* tag, const int allowTreasure);
-const char* get_enchantment_name(const Enchantment enchantment);
+void create_enchant_randomly_one_enchant(LootFunction* lf, Enchantment enchantment);
+void create_enchant_randomly_list(LootFunction* lf, const Enchantment* list, int list_length);
+void create_enchant_randomly(LootFunction* lf, int version, ItemType item, int isTreasure);
+void create_enchant_randomly_tag(LootFunction* lf, int version, ItemType item, const char* tag, int allowTreasure);
+void create_enchant_with_levels(LootFunction* lf, int version, const char* item_name, ItemType item_type, int min_level, int max_level, int isTreasure);
+void create_enchant_with_levels_tag(LootFunction* lf, int version, const char* item_name, ItemType item_type, int min_level, int max_level, const char* tag, int allowTreasure);
+void create_set_enchantments(LootFunction* lf, const Enchantment* enchantments, const int* levels, int list_length);
+const char* get_enchantment_name(Enchantment enchantment);
 
 // test TODO remove
 void test_enchant_vec();

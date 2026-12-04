@@ -4,49 +4,18 @@
 #include <math.h>
 #include <stdio.h>
 
-// grad()
-#if 0
-static double indexedLerp(int idx, double d1, double d2, double d3)
+ATTR(hot, const)
+static inline double indexedLerp(int idx, double d1, double d2, double d3)
 {
-    const double cEdgeX[] = { 1.0,-1.0, 1.0,-1.0, 1.0,-1.0, 1.0,-1.0,
-                              0.0, 0.0, 0.0, 0.0, 1.0, 0.0,-1.0, 0.0 };
-    const double cEdgeY[] = { 1.0, 1.0,-1.0,-1.0, 0.0, 0.0, 0.0, 0.0,
-                              1.0,-1.0, 1.0,-1.0, 1.0,-1.0, 1.0,-1.0 };
-    const double cEdgeZ[] = { 0.0, 0.0, 0.0, 0.0, 1.0, 1.0,-1.0,-1.0,
-                              1.0, 1.0,-1.0,-1.0, 0.0, 1.0, 0.0,-1.0 };
+    static const double cEdgeX[] = {1.0,-1.0, 1.0,-1.0, 1.0,-1.0, 1.0,-1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0,-1.0, 0.0};
+    static const double cEdgeY[] = {1.0, 1.0,-1.0,-1.0, 0.0, 0.0, 0.0, 0.0, 1.0,-1.0, 1.0,-1.0, 1.0,-1.0, 1.0,-1.0};
+    static const double cEdgeZ[] = {0.0, 0.0, 0.0, 0.0, 1.0, 1.0,-1.0,-1.0, 1.0, 1.0,-1.0,-1.0, 0.0, 1.0, 0.0,-1.0};
 
     idx &= 0xf;
     return cEdgeX[idx] * d1 + cEdgeY[idx] * d2 + cEdgeZ[idx] * d3;
 }
-#else
-ATTR(hot, const)
-static inline double indexedLerp(uint8_t idx, double a, double b, double c)
-{
-   switch (idx & 0xf)
-   {
-   case 0:  return  a + b;
-   case 1:  return -a + b;
-   case 2:  return  a - b;
-   case 3:  return -a - b;
-   case 4:  return  a + c;
-   case 5:  return -a + c;
-   case 6:  return  a - c;
-   case 7:  return -a - c;
-   case 8:  return  b + c;
-   case 9:  return -b + c;
-   case 10: return  b - c;
-   case 11: return -b - c;
-   case 12: return  a + b;
-   case 13: return -b + c;
-   case 14: return -a + b;
-   case 15: return -b - c;
-   }
-   UNREACHABLE();
-   return 0;
-}
-#endif
 
-void perlinInit(PerlinNoise *noise, uint64_t *seed)
+void perlinInit(PerlinNoise *__restrict noise, uint64_t *__restrict seed)
 {
     int i = 0;
     //memset(noise, 0, sizeof(*noise));
@@ -76,7 +45,7 @@ void perlinInit(PerlinNoise *noise, uint64_t *seed)
     noise->t2 = d2*d2*d2 * (d2 * (d2*6.0-15.0) + 10.0);
 }
 
-void xPerlinInit(PerlinNoise *noise, Xoroshiro *xr)
+void xPerlinInit(PerlinNoise *__restrict noise, Xoroshiro *__restrict xr)
 {
     int i = 0;
     //memset(noise, 0, sizeof(*noise));
@@ -106,8 +75,9 @@ void xPerlinInit(PerlinNoise *noise, Xoroshiro *xr)
     noise->t2 = d2*d2*d2 * (d2 * (d2*6.0-15.0) + 10.0);
 }
 
-double samplePerlin(const PerlinNoise *noise, double d1, double d2, double d3,
-        double yamp, double ymax)
+ATTR(hot, always_inline)
+static inline double samplePerlinInternal(const PerlinNoise *noise, double d1, double d2, double d3,
+        double yamp, double ymax, double yshift)
 {
     uint8_t h1, h2, h3;
     double t1, t2, t3;
@@ -144,7 +114,7 @@ double samplePerlin(const PerlinNoise *noise, double d1, double d2, double d3,
     if (yamp)
     {
         double yclamp = ymax >= 0.0 && ymax < d2 ? ymax : d2;
-        d2 -= floor(yclamp / yamp) * yamp;
+        d2 -= floor(yclamp / yamp + yshift) * yamp;
     }
 
     const uint8_t *idx = noise->d;
@@ -205,6 +175,18 @@ double samplePerlin(const PerlinNoise *noise, double d1, double d2, double d3,
     l5 = lerp(t2, l5, l7);
 
     return lerp(t3, l1, l5);
+}
+
+double samplePerlin(const PerlinNoise *noise, double d1, double d2, double d3,
+        double yamp, double ymax)
+{
+    return samplePerlinInternal(noise, d1, d2, d3, yamp, ymax, 0.0);
+}
+
+double samplePerlin117(const PerlinNoise *noise, double d1, double d2, double d3,
+        double yamp, double ymax)
+{
+    return samplePerlinInternal(noise, d1, d2, d3, yamp, ymax, (double)1.0e-7f);
 }
 
 static
@@ -336,7 +318,7 @@ void octaveInit(OctaveNoise *noise, uint64_t *seed, PerlinNoise *octaves,
     int i;
     int end = omin+len-1;
     double persist = 1.0 / ((1LL << len) - 1.0);
-    double lacuna = pow(2.0, end);
+    double lacuna = ldexp(1.0, end);
 
     if (len < 1 || end > 0)
     {
@@ -377,7 +359,7 @@ void xOctaveLegacyInit(OctaveNoise *noise, Xoroshiro *xr, PerlinNoise *octaves, 
     int i;
     int end = omin+len-1;
     double persist = 1.0 / ((1LL << len) - 1.0);
-    double lacuna = pow(2.0, end);
+    double lacuna = ldexp(1.0, end);
 
     if (len < 1 || end > 0)
     {
@@ -570,17 +552,6 @@ void doublePerlinInit(DoublePerlinNoise *noise, uint64_t *seed,
     octaveInit(&noise->octB, seed, octavesB, omin, len);
 }
 
-/**
- * Sets up a DoublePerlinNoise generator (MC 1.18+).
- * @noise:      Object to be initialized
- * @xr:         Xoroshiro random object
- * @octaves:    Octaves buffer, size has to be 2x (# non-zeros in amplitudes)
- * @amplitudes: Octave amplitude, needs at least one non-zero
- * @omin:       First octave
- * @len:        Length of amplitudes array
- * @nmax:       Number of octaves available in buffer (can be <=0 to ignore)
- * @return Number of octaves used (see octaves buffer size).
- */
 int xDoublePerlinInit(DoublePerlinNoise *noise, Xoroshiro *xr,
         PerlinNoise *octaves, const double *amplitudes, int omin, int len, int nmax)
 {
@@ -617,4 +588,3 @@ double sampleDoublePerlin(const DoublePerlinNoise *noise,
 
     return v * noise->amplitude;
 }
-
