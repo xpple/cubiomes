@@ -2,10 +2,7 @@
 
 #include <string.h>
 
-#include "piece.h"
-
-STRUCT(OceanRuinTemplateInfo)
-{
+STRUCT(OceanRuinTemplateInfo) {
     const Pos chest;
     const int hasChest;
     const int type;
@@ -48,8 +45,7 @@ static const OceanRuinTemplateInfo coldBig[4][3] = {
     {{{5, 4}, 1, OR_BIG_BRICK_8, "underwater_ruin/big_brick_8"}, {{5, 4}, 1, OR_BIG_CRACKED_8, "underwater_ruin/big_cracked_8"}, {{5, 4}, 1, OR_BIG_MOSSY_8, "underwater_ruin/big_mossy_8"}},
 };
 
-static int isWarmOceanRuinBiome(int biome)
-{
+static inline int isWarmOceanRuinBiome(int biome) {
     const uint64_t warm_bits = (1ULL << warm_ocean)
                              | (1ULL << lukewarm_ocean)
                              | (1ULL << deep_lukewarm_ocean)
@@ -58,179 +54,111 @@ static int isWarmOceanRuinBiome(int biome)
     return (uint32_t) biome < 64 && ((1ULL << biome) & warm_bits);
 }
 
-enum {
-    OCEAN_RUIN_MAX_PIECE_ATTEMPTS = 32,
-};
-
-static Pos getOceanRuinSpan(int isLarge)
-{
-    return isLarge ? (Pos) {15, 15} : (Pos) {5, 6};
+static inline Pos rotateOceanRuinPos(Pos pos, int rotation) {
+    switch (rotation)
+    {
+    case 0: return pos;
+    case 1: return (Pos) {-pos.z, pos.x};
+    case 2: return (Pos) {-pos.x, -pos.z};
+    case 3: return (Pos) {pos.z, -pos.x};
+    default: UNREACHABLE();
+    }
 }
 
-static void initOceanRuinPiece(Piece *piece, const OceanRuinTemplateInfo *info, Pos origin,
-        int rotation, int isLarge)
-{
+static inline void initOceanRuinPiece(Piece *piece, const OceanRuinTemplateInfo *info, Pos origin, int rotation, int isLarge) {
     memset(piece, 0, sizeof(*piece));
     piece->name = info ? info->name : NULL;
     piece->pos = (Pos3) {origin.x, 0, origin.z};
     piece->rot = rotation;
     piece->type = info ? info->type : -1;
 
-    Pos span = getOceanRuinSpan(isLarge);
-    Pos3 offset = {0, 0, 0};
-    Pos3 size = {span.x + 1, 1, span.z + 1};
-    int facing;
-
-    switch (rotation)
-    {
-    case 0:
-        facing = 2;
-        break;
-    case 1:
-        facing = 3;
-        break;
-    case 2:
-        facing = 0;
-        offset.x = -span.x;
-        break;
-    case 3:
-        facing = 1;
-        offset.x = -span.x;
-        break;
-    default: UNREACHABLE();
-    }
-
-    orientBox(piece->pos, offset, size, facing, &piece->bb0, &piece->bb1);
+    Pos corner = rotateOceanRuinPos(isLarge ? (Pos) {15, 15} : (Pos) {5, 6}, rotation);
+    piece->bb0 = (Pos3) {origin.x + (corner.x < 0 ? corner.x : 0), 0, origin.z + (corner.z < 0 ? corner.z : 0)};
+    piece->bb1 = (Pos3) {origin.x + (corner.x > 0 ? corner.x : 0), isLarge ? 15 : 6, origin.z + (corner.z > 0 ? corner.z : 0)};
 }
 
-static Pos getOceanRuinMarkerPos(Piece piece, Pos marker, int isLarge)
-{
-    Pos span = getOceanRuinSpan(isLarge);
-    int x = marker.x;
-    int z = span.z - marker.z;
-    if (piece.rot >= 2)
-        x = span.x - marker.x;
-    rotPos(piece.bb0, piece.bb1, &x, &z, piece.rot);
-    return (Pos) {x, z};
-}
-
-static int recordPiece(Piece *list, int n, int *count, Piece piece)
-{
-    for (int i = 0; i < *count; i++)
-    {
-        Piece *existing = &list[i];
-        if (existing->chestCount == 1 && piece.chestCount == 1 &&
-            existing->chestPoses[0].x == piece.chestPoses[0].x &&
-            existing->chestPoses[0].z == piece.chestPoses[0].z)
-        {
-            *existing = piece;
-            return 1;
-        }
-    }
-
-    if (*count >= n)
+static inline int addTemplateAttempt(Piece *list, int n, int *count, Pos origin, int rotation, int isLarge, const OceanRuinTemplateInfo *info) {
+    if (*count >= n) {
         return 0;
-
-    list[(*count)++] = piece;
-    return 1;
-}
-
-static int addTemplateAttempt(Piece *list, int n, int *count,
-        Pos origin, int rotation, int isLarge, const OceanRuinTemplateInfo *info)
-{
-    if (*count >= n)
-        return 0;
+    }
 
     Piece piece;
     initOceanRuinPiece(&piece, info, origin, rotation, isLarge);
-    if (info->hasChest)
-    {
+    if (info->hasChest) {
+        Pos chest = rotateOceanRuinPos(info->chest, rotation);
         piece.chestCount = 1;
-        piece.chestPoses[0] = getOceanRuinMarkerPos(piece, info->chest, isLarge);
-        piece.lootTables[0] = isLarge ? "underwater_ruin_big" : "underwater_ruin_small";
+        piece.chestPoses[0] = (Pos) {origin.x + chest.x, origin.z + chest.z};
+        piece.lootTables[0] = isLarge ? "chests/underwater_ruin_big" : "chests/underwater_ruin_small";
     }
     list[(*count)++] = piece;
     return 1;
 }
 
-static int addPieceAttempts(Piece *list, int n, int *count,
-        uint64_t *pieceRng, Pos origin, int rotation, int isWarm, int isLarge)
-{
-    if (isWarm)
-    {
+static int addPieceAttempts(Piece *list, int n, int *count, uint64_t *pieceRng, Pos origin, int rotation, int isWarm, int isLarge) {
+    if (isWarm) {
         int idx = nextInt(pieceRng, isLarge ? 4 : 8);
-        return addTemplateAttempt(list, n, count,
-                origin, rotation, isLarge, isLarge ? &warmBig[idx] : &warmSmall[idx]);
+        return addTemplateAttempt(list, n, count, origin, rotation, isLarge, isLarge ? &warmBig[idx] : &warmSmall[idx]);
     }
 
     int idx = nextInt(pieceRng, isLarge ? 4 : 8);
     const OceanRuinTemplateInfo *templates = isLarge ? coldBig[idx] : coldSmall[idx];
-    for (int i = 0; i < 3; i++)
-    {
-        if (!addTemplateAttempt(list, n, count,
-                origin, rotation, isLarge, &templates[i]))
+    #pragma GCC unroll 3
+    for (int i = 0; i < 3; i++) {
+        if (!addTemplateAttempt(list, n, count, origin, rotation, isLarge, &templates[i])) {
             return 0;
+        }
     }
     return 1;
 }
 
-static int getAvailableCandidateIndex(uint8_t removedMask, int idx)
-{
-    for (int i = 0; i < 8; i++)
-    {
-        if (removedMask & (1 << i))
-            continue;
-        if (idx-- == 0)
-            return i;
-    }
-    UNREACHABLE();
-}
-
-static int addClusterRuinAttempts(Piece *list, int n, int *count,
-        uint64_t *pieceRng, Pos origin, int mainRotation, int isWarm)
-{
+static int addClusterRuinAttempts(Piece *list, int n, int *count, uint64_t *pieceRng, Pos origin, int mainRotation, int isWarm) {
     Piece mainPiece;
     initOceanRuinPiece(&mainPiece, NULL, origin, mainRotation, 1);
 
     Pos minCorner = {mainPiece.bb0.x, mainPiece.bb0.z};
-    Pos candidates[8] = {
-        {minCorner.x - 16 + nextIntBetween(pieceRng, 1, 8), minCorner.z + 16 + nextIntBetween(pieceRng, 1, 7)},
-        {minCorner.x - 16 + nextIntBetween(pieceRng, 1, 8), minCorner.z + nextIntBetween(pieceRng, 1, 7)},
-        {minCorner.x - 16 + nextIntBetween(pieceRng, 1, 8), minCorner.z - 16 + nextIntBetween(pieceRng, 4, 8)},
-        {minCorner.x + nextIntBetween(pieceRng, 1, 7), minCorner.z + 16 + nextIntBetween(pieceRng, 1, 7)},
-        {minCorner.x + nextIntBetween(pieceRng, 1, 7), minCorner.z - 16 + nextIntBetween(pieceRng, 4, 6)},
-        {minCorner.x + 16 + nextIntBetween(pieceRng, 1, 7), minCorner.z + 16 + nextIntBetween(pieceRng, 3, 8)},
-        {minCorner.x + 16 + nextIntBetween(pieceRng, 1, 7), minCorner.z + nextIntBetween(pieceRng, 1, 7)},
-        {minCorner.x + 16 + nextIntBetween(pieceRng, 1, 7), minCorner.z - 16 + nextIntBetween(pieceRng, 4, 8)},
+    static const struct { int x, z, maxX, minZ, maxZ; } offsets[8] = {
+        {-16,  16, 8, 1, 7},
+        {-16,   0, 8, 1, 7},
+        {-16, -16, 8, 4, 8},
+        {  0,  16, 7, 1, 7},
+        {  0, -16, 7, 4, 6},
+        { 16,  16, 7, 3, 8},
+        { 16,   0, 7, 1, 7},
+        { 16, -16, 7, 4, 8},
     };
-    uint8_t removedMask = 0;
+    Pos candidates[8];
+    #pragma GCC unroll 8
+    for (int i = 0; i < 8; i++) {
+        candidates[i].x = minCorner.x + offsets[i].x + nextIntBetween(pieceRng, 1, offsets[i].maxX);
+        candidates[i].z = minCorner.z + offsets[i].z + nextIntBetween(pieceRng, offsets[i].minZ, offsets[i].maxZ);
+    }
     int candidateCount = 8;
     int clusterCount = nextIntBetween(pieceRng, 4, 8);
 
-    for (int i = 0; i < clusterCount && candidateCount > 0; i++)
-    {
-        int candidateIdx = getAvailableCandidateIndex(removedMask, nextInt(pieceRng, candidateCount));
+    for (int i = 0; i < clusterCount && candidateCount > 0; i++) {
+        int candidateIdx = nextInt(pieceRng, candidateCount);
         Pos clusterOrigin = candidates[candidateIdx];
-        removedMask |= 1 << candidateIdx;
         candidateCount--;
+        memmove(candidates + candidateIdx, candidates + candidateIdx + 1, (candidateCount - candidateIdx) * sizeof(*candidates));
 
         int clusterRotation = nextInt(pieceRng, 4);
         Piece clusterPiece;
         initOceanRuinPiece(&clusterPiece, NULL, clusterOrigin, clusterRotation, 0);
-        if (hasIntersection(clusterPiece.bb0, clusterPiece.bb1, mainPiece.bb0, mainPiece.bb1))
+        if (hasIntersection(clusterPiece.bb0, clusterPiece.bb1, mainPiece.bb0, mainPiece.bb1)) {
             continue;
+        }
 
-        if (!addPieceAttempts(list, n, count, pieceRng, clusterOrigin, clusterRotation, isWarm, 0))
+        if (!addPieceAttempts(list, n, count, pieceRng, clusterOrigin, clusterRotation, isWarm, 0)) {
             return 0;
+        }
     }
     return 1;
 }
 
-static int getOceanRuinPieceAttempts(Piece *list, int n, StructureVariant *sv,
-        int mc, uint64_t seed, int posX, int posZ)
-{
-    if (mc < MC_1_13 || n <= 0 || !sv)
+int getOceanRuinPieces(Piece *list, int n, const StructureVariant *sv, int mc, uint64_t seed, int posX, int posZ) {
+    if (mc < MC_1_13 || n <= 0 || !list || !sv) {
         return -1;
+    }
 
     uint64_t pieceRng = chunkGenerateRnd(seed, posX >> 4, posZ >> 4);
     int mainRotation = nextInt(&pieceRng, 4);
@@ -239,77 +167,62 @@ static int getOceanRuinPieceAttempts(Piece *list, int n, StructureVariant *sv,
     Pos origin = {posX & ~15, posZ & ~15};
     int count = 0;
 
-    if (!addPieceAttempts(list, n, &count, &pieceRng, origin, mainRotation, isWarm, isLarge))
+    if (!addPieceAttempts(list, n, &count, &pieceRng, origin, mainRotation, isWarm, isLarge)) {
         return -1;
+    }
 
-    if (isLarge && nextFloat(&pieceRng) <= 0.9f)
-    {
-        if (!addClusterRuinAttempts(list, n, &count, &pieceRng, origin, mainRotation, isWarm))
+    if (isLarge && nextFloat(&pieceRng) <= 0.9f) {
+        if (!addClusterRuinAttempts(list, n, &count, &pieceRng, origin, mainRotation, isWarm)) {
             return -1;
+        }
     }
 
     return count;
 }
 
-int getOceanRuinPieces(Piece *list, int n, StructureVariant *sv,
-        int mc, uint64_t seed, int posX, int posZ)
-{
-    Piece attempts[OCEAN_RUIN_MAX_PIECE_ATTEMPTS];
-    int attemptCount = getOceanRuinPieceAttempts(attempts, OCEAN_RUIN_MAX_PIECE_ATTEMPTS,
-            sv, mc, seed, posX, posZ);
-    if (attemptCount < 0)
+int getOceanRuinLoot(Piece *list, int n, StructureSaltConfig ssconf, const StructureVariant *sv, int mc, uint64_t seed, int posX, int posZ) {
+    int count = getOceanRuinPieces(list, n, sv, mc, seed, posX, posZ);
+    if (count < 0) {
         return -1;
-
-    int count = 0;
-    for (int i = 0; i < attemptCount; i++)
-    {
-        if (!recordPiece(list, n, &count, attempts[i]))
-            return -1;
-    }
-    return count;
-}
-
-static uint64_t getLootSeedForAttempt(Piece *attempts, int attemptIdx,
-        StructureSaltConfig ssconf, int mc, uint64_t seed)
-{
-    Pos chestPos = attempts[attemptIdx].chestPoses[0];
-    int chunkX = chestPos.x & ~15;
-    int chunkZ = chestPos.z & ~15;
-    int callIdx = 0;
-    for (int i = 0; i < attemptIdx; i++)
-    {
-        Pos prevChestPos = attempts[i].chestPoses[0];
-        if (attempts[i].chestCount == 1 &&
-            (prevChestPos.x & ~15) == chunkX && (prevChestPos.z & ~15) == chunkZ)
-            callIdx++;
     }
 
-    Xoroshiro rng;
-    uint64_t populationSeed = getPopulationSeed(mc, seed, chunkX, chunkZ);
-    xSetSeed(&rng, populationSeed + ssconf.decoratorIndex + 10000 * ssconf.generationStep);
-    uint64_t lootSeed = 0;
-    for (int i = 0; i <= callIdx; i++)
-        lootSeed = xNextLongJ(&rng);
-    return lootSeed;
-}
+    struct {
+        Pos chunk;
+        RandomSource rnd;
+    } states[OR_MAX_PIECES];
+    int stateCount = 0;
+    for (int i = 0; i < count; i++) {
+        Piece *piece = &list[i];
+        if (!piece->chestCount) {
+            continue;
+        }
 
-int getOceanRuinLoot(Piece *list, int n, StructureSaltConfig ssconf,
-        StructureVariant *sv, int mc, uint64_t seed, int posX, int posZ)
-{
-    Piece attempts[OCEAN_RUIN_MAX_PIECE_ATTEMPTS];
-    int attemptCount = getOceanRuinPieceAttempts(attempts, OCEAN_RUIN_MAX_PIECE_ATTEMPTS,
-            sv, mc, seed, posX, posZ);
-    if (attemptCount < 0)
-        return -1;
+        Pos chest = piece->chestPoses[0];
+        Pos chunk = {chest.x & ~15, chest.z & ~15};
+        int j = 0;
+        while (j < stateCount && (states[j].chunk.x != chunk.x || states[j].chunk.z != chunk.z)) {
+            j++;
+        }
+        RandomSource *rnd = &states[j].rnd;
+        if (j == stateCount) {
+            states[j].chunk = chunk;
+            stateCount++;
+            uint64_t populationSeed = getPopulationSeed(mc, seed, chunk.x, chunk.z);
+            rnd->type = mc < MC_1_18 ? JAVA_RANDOM : XOROSHIRO_J;
+            absSetSeed(rnd, populationSeed + ssconf.decoratorIndex + 10000 * ssconf.generationStep);
+        }
+        piece->lootSeeds[0] = absNextLong(rnd);
 
-    int count = 0;
-    for (int i = 0; i < attemptCount; i++)
-    {
-        Piece piece = attempts[i];
-        if (piece.chestCount == 1)
-            piece.lootSeeds[0] = getLootSeedForAttempt(attempts, i, ssconf, mc, seed);
-        if (!recordPiece(list, n, &count, piece))
-            return -1;
+        // ocean ruin pieces can overwrite each other, keep old piece but remove the chest
+        for (int k = 0; k < i; k++) {
+            Piece *prev = &list[k];
+            if (prev->chestCount > 0 && prev->chestPoses[0].x == chest.x && prev->chestPoses[0].z == chest.z) {
+                prev->chestCount = 0;
+                prev->chestPoses[0] = (Pos) {0, 0};
+                prev->lootSeeds[0] = 0;
+                prev->lootTables[0] = NULL;
+            }
+        }
     }
     return count;
 }

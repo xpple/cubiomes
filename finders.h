@@ -579,7 +579,9 @@ uint64_t chunkGenerateRnd(uint64_t worldSeed, int chunkX, int chunkZ)
 {
     uint64_t rnd;
     setSeed(&rnd, worldSeed);
-    rnd = (nextLong(&rnd) * chunkX) ^ (nextLong(&rnd) * chunkZ) ^ worldSeed;
+    uint64_t x = nextLong(&rnd);
+    uint64_t z = nextLong(&rnd);
+    rnd = (x * chunkX) ^ (z * chunkZ) ^ worldSeed;
     setSeed(&rnd, rnd);
     return rnd;
 }

@@ -57,40 +57,36 @@ enum {
     OR_BIG_CRACKED_8,
     OR_BIG_MOSSY_8,
     OR_PIECE_COUNT,
+    OR_MAX_PIECES = 3 * (1 + 8), ///< one main ruin and up to eight cluster ruins
 };
 
-/**
- * Generate ocean ruin pieces. The returned pieces include chest positions and
- * loot tables for pieces that contain loot chests, but not loot seeds.
- *
- * @param list the output list of pieces
- * @param n the maximum number of pieces to generate
- * @param sv the structure variant, used to distinguish warm/cold ruins
- * @param mc the Minecraft version
- * @param seed the world seed
- * @param posX the block X-coordinate as yielded by getStructurePos
- * @param posZ the block Z-coordinate as yielded by getStructurePos
- * @return the number of pieces, or -1 if unsupported or insufficient output
- */
-int getOceanRuinPieces(Piece *list, int n, StructureVariant *sv,
-        int mc, uint64_t seed, int posX, int posZ);
+/// Generate ocean ruin pieces. Chest positions and loot tables are included, but
+/// not loot seeds. Use getOceanRuinLoot to resolve them. Note that pieces may
+/// overwrite each other.
+///
+/// Y coordinates are relative, exact terrain height is not computed.
+///
+/// @param[out] list the output list of pieces
+/// @param n the maximum number of pieces to generate
+/// @param[in] sv the structure variant, used to distinguish warm/cold ruins
+/// @param mc the Minecraft version
+/// @param seed the world seed
+/// @param posX,posZ the block coordinates as yielded by getStructurePos
+/// @return the number of pieces, or -1 on error
+int getOceanRuinPieces(Piece *list, int n, const StructureVariant *sv, int mc, uint64_t seed, int posX, int posZ);
 
-/**
- * Generate ocean ruin pieces. The returned pieces include chest positions,
- * loot tables and loot seeds for pieces that contain loot chests.
- *
- * @param list the output list of pieces
- * @param n the maximum number of pieces to generate
- * @param ssconf the salt config, use getStructureSaltConfig to obtain it
- * @param sv the structure variant, used to distinguish warm/cold ruins
- * @param mc the Minecraft version
- * @param seed the world seed
- * @param posX the block X-coordinate as yielded by getStructurePos
- * @param posZ the block Z-coordinate as yielded by getStructurePos
- * @return the number of pieces, or -1 if unsupported or insufficient output
- */
-int getOceanRuinLoot(Piece *list, int n, StructureSaltConfig ssconf,
-        StructureVariant *sv, int mc, uint64_t seed, int posX, int posZ);
+/// Generate ocean ruin pieces and assign loot seeds. All pieces are retained,
+/// but only the last chest at each X/Z position retains chest information.
+///
+/// @param[out] list the output list of pieces
+/// @param n the maximum number of pieces to generate
+/// @param ssconf the salt config, use getStructureSaltConfig to obtain it
+/// @param[in] sv the structure variant, used to distinguish warm/cold ruins
+/// @param mc the Minecraft version
+/// @param seed the world seed
+/// @param posX,posZ the block coordinates as yielded by getStructurePos
+/// @return the number of pieces, or -1 on error
+int getOceanRuinLoot(Piece *list, int n, StructureSaltConfig ssconf, const StructureVariant *sv, int mc, uint64_t seed, int posX, int posZ);
 
 #ifdef __cplusplus
 }

@@ -324,6 +324,8 @@ int getStructureSaltConfig(int structureType, int mc, int biome, StructureSaltCo
     ss_ocean_ruin_warm_1192 =                       {4, 11},
     ss_ocean_ruin_cold_1194 =                       {4,  7},
     ss_ocean_ruin_warm_1194 =                       {4,  8},
+    ss_ocean_ruin_cold_263 =                        {4, 25},
+    ss_ocean_ruin_warm_263 =                        {4, 26},
 
     ss_jungle_pyramid_113 =                         {3,  3},
     ss_jungle_pyramid_1161 =                        {4,  2},
@@ -468,9 +470,12 @@ int getStructureSaltConfig(int structureType, int mc, int biome, StructureSaltCo
         else if (mc < MC_1_19_4) { // deep_warm_ocean was removed in 1.18
             *ssconf = biome == warm_ocean || biome == lukewarm_ocean ||
             biome == deep_lukewarm_ocean ? ss_ocean_ruin_warm_1192 : ss_ocean_ruin_cold_1192;
-        } else {
+        } else if (mc < MC_26_3) {
             *ssconf = biome == warm_ocean || biome == lukewarm_ocean ||
             biome == deep_lukewarm_ocean ? ss_ocean_ruin_warm_1194 : ss_ocean_ruin_cold_1194;
+        } else {
+            *ssconf = biome == warm_ocean || biome == lukewarm_ocean ||
+            biome == deep_lukewarm_ocean ? ss_ocean_ruin_warm_263 : ss_ocean_ruin_cold_263;
         }
         return mc >= MC_1_13;
     case Jungle_Pyramid:

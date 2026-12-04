@@ -81,8 +81,8 @@ static void create_loot_functions() {
     create_set_count(&(loot_pool__0->loot_functions[1]), 1, 3);
     create_set_count(&(loot_pool__0->loot_functions[2]), 2, 3);
     LootPool* loot_pool__1 = &(context.loot_pools[1]);
-    create_enchant_randomly(&(loot_pool__1->loot_functions[0]), MC_1_13, get_item_type("minecraft:book"), 0);
-    create_enchant_randomly(&(loot_pool__1->loot_functions[1]), MC_1_13, get_item_type("minecraft:fishing_rod"), 0);
+    create_enchant_randomly(&(loot_pool__1->loot_functions[0]), MC_1_13, get_item_type("minecraft:book"), 1);
+    create_enchant_randomly(&(loot_pool__1->loot_functions[1]), MC_1_13, get_item_type("minecraft:fishing_rod"), 1);
     create_no_op(&(loot_pool__1->loot_functions[2]));
 }
 

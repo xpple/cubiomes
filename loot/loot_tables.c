@@ -82,11 +82,16 @@
 #include "loot_tables/chests/trial_chambers/reward_rare_1_21_1.h"
 #include "loot_tables/chests/trial_chambers/reward_unique_1_21_1.h"
 #include "loot_tables/chests/underwater_ruin_big_1_13.h"
+#include "loot_tables/chests/underwater_ruin_big_1_14.h"
 #include "loot_tables/chests/underwater_ruin_big_1_18.h"
+#include "loot_tables/chests/underwater_ruin_big_1_21_1.h"
 #include "loot_tables/chests/underwater_ruin_big_1_21_11.h"
+#include "loot_tables/chests/underwater_ruin_big_26_3.h"
 #include "loot_tables/chests/underwater_ruin_small_1_13.h"
 #include "loot_tables/chests/underwater_ruin_small_1_18.h"
+#include "loot_tables/chests/underwater_ruin_small_1_21_1.h"
 #include "loot_tables/chests/underwater_ruin_small_1_21_11.h"
+#include "loot_tables/chests/underwater_ruin_small_26_3.h"
 
 int init_loot_table_name(const LootTableContext** context, const char* loot_table, int version) {
     static const struct { const char *loot_table; int (*fun)(const LootTableContext**, int); } data[] = {
@@ -119,6 +124,8 @@ int init_loot_table_name(const LootTableContext** context, const char* loot_tabl
         {"chests/trial_chambers/reward_ominous_unique", init_reward_ominous_unique},
         {"chests/trial_chambers/reward_rare", init_reward_rare},
         {"chests/trial_chambers/reward_unique", init_reward_unique},
+        {"chests/underwater_ruin_big", init_underwater_ruin_big},
+        {"chests/underwater_ruin_small", init_underwater_ruin_small},
     };
     size_t lo = 0, hi = sizeof(data) / sizeof(*data);
     while (lo < hi) {
@@ -331,15 +338,20 @@ int init_reward_unique(const LootTableContext** context, int version) {
 }
 
 int init_underwater_ruin_big(const LootTableContext** context, int version) {
-    if (version < MC_1_18) *context = init_underwater_ruin_big_1_13();
-    else if (version < MC_1_21_11) *context = init_underwater_ruin_big_1_18();
-    else *context = init_underwater_ruin_big_1_21_11();
+    if (version < MC_1_14) *context = init_underwater_ruin_big_1_13();
+    else if (version < MC_1_18) *context = init_underwater_ruin_big_1_14();
+    else if (version < MC_1_21_1) *context = init_underwater_ruin_big_1_18();
+    else if (version < MC_1_21_11) *context = init_underwater_ruin_big_1_21_1();
+    else if (version < MC_26_3) *context = init_underwater_ruin_big_1_21_11();
+    else *context = init_underwater_ruin_big_26_3();
     return version > MC_1_12;
 }
 
 int init_underwater_ruin_small(const LootTableContext** context, int version) {
     if (version < MC_1_18) *context = init_underwater_ruin_small_1_13();
-    else if (version < MC_1_21_11) *context = init_underwater_ruin_small_1_18();
-    else *context = init_underwater_ruin_small_1_21_11();
+    else if (version < MC_1_21_1) *context = init_underwater_ruin_small_1_18();
+    else if (version < MC_1_21_11) *context = init_underwater_ruin_small_1_21_1();
+    else if (version < MC_26_3) *context = init_underwater_ruin_small_1_21_11();
+    else *context = init_underwater_ruin_small_26_3();
     return version > MC_1_12;
 }

@@ -137,11 +137,16 @@ set(HEADERS
 	loot/loot_tables/chests/trial_chambers/reward_rare_1_21_1.h
 	loot/loot_tables/chests/trial_chambers/reward_unique_1_21_1.h
 	loot/loot_tables/chests/underwater_ruin_big_1_13.h
+	loot/loot_tables/chests/underwater_ruin_big_1_14.h
 	loot/loot_tables/chests/underwater_ruin_big_1_18.h
+	loot/loot_tables/chests/underwater_ruin_big_1_21_1.h
 	loot/loot_tables/chests/underwater_ruin_big_1_21_11.h
+	loot/loot_tables/chests/underwater_ruin_big_26_3.h
 	loot/loot_tables/chests/underwater_ruin_small_1_13.h
 	loot/loot_tables/chests/underwater_ruin_small_1_18.h
+	loot/loot_tables/chests/underwater_ruin_small_1_21_1.h
 	loot/loot_tables/chests/underwater_ruin_small_1_21_11.h
+	loot/loot_tables/chests/underwater_ruin_small_26_3.h
 	loot/cjson/cJSON.h
 )
 set(SOURCES
@@ -247,11 +252,16 @@ set(SOURCES
 	loot/loot_tables/chests/trial_chambers/reward_rare_1_21_1.c
 	loot/loot_tables/chests/trial_chambers/reward_unique_1_21_1.c
 	loot/loot_tables/chests/underwater_ruin_big_1_13.c
+	loot/loot_tables/chests/underwater_ruin_big_1_14.c
 	loot/loot_tables/chests/underwater_ruin_big_1_18.c
+	loot/loot_tables/chests/underwater_ruin_big_1_21_1.c
 	loot/loot_tables/chests/underwater_ruin_big_1_21_11.c
+	loot/loot_tables/chests/underwater_ruin_big_26_3.c
 	loot/loot_tables/chests/underwater_ruin_small_1_13.c
 	loot/loot_tables/chests/underwater_ruin_small_1_18.c
+	loot/loot_tables/chests/underwater_ruin_small_1_21_1.c
 	loot/loot_tables/chests/underwater_ruin_small_1_21_11.c
+	loot/loot_tables/chests/underwater_ruin_small_26_3.c
 	loot/cjson/cJSON.c
 )
 

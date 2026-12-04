@@ -387,7 +387,8 @@ def parse_loot_function(json_function_entry, entry_name: str | None) -> LootFunc
     if json_function == 'enchant_randomly':
         assert entry_name is not None
         enchantments = json_function_entry.get("enchantments", json_function_entry.get("options", None))
-        treasure = json_function_entry.get("treasure", False)
+        # old enchant_randomly included treasure enchantments
+        treasure = json_function_entry.get("treasure", True)
         return EnchantRandomlyFunction(enchantments, entry_name, bool(treasure))
     if json_function == 'enchant_with_levels':
         assert entry_name is not None

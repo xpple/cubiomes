@@ -184,7 +184,7 @@ static void parse_set_potion(LootFunction* loot_function, const cJSON* function_
 static void parse_enchant_randomly(LootTableContext* ctx, LootFunction* loot_function, const cJSON* function_data, const char* item_name)
 {
     const ItemType item_type = get_item_type(item_name);
-    int is_treasure = 0;
+    int is_treasure = 1;
     cJSON* treasure = cJSON_GetObjectItem(function_data, "treasure");
     if (treasure != NULL)
         is_treasure = (int)cJSON_IsTrue(treasure);
