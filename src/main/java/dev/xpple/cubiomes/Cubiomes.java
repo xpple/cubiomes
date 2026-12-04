@@ -17,6 +17,595 @@ public class Cubiomes extends Cubiomes_1 {
     Cubiomes() {
         // Should not be called directly
     }
+    private static final int ITEM_SHEARS = (int)156L;
+    /**
+     * {@snippet lang=c :
+     * enum Item.ITEM_SHEARS = 156
+     * }
+     */
+    public static int ITEM_SHEARS() {
+        return ITEM_SHEARS;
+    }
+    private static final int ITEM_SHIELD = (int)157L;
+    /**
+     * {@snippet lang=c :
+     * enum Item.ITEM_SHIELD = 157
+     * }
+     */
+    public static int ITEM_SHIELD() {
+        return ITEM_SHIELD;
+    }
+    private static final int ITEM_SNOUT_ARMOR_TRIM_SMITHING_TEMPLATE = (int)158L;
+    /**
+     * {@snippet lang=c :
+     * enum Item.ITEM_SNOUT_ARMOR_TRIM_SMITHING_TEMPLATE = 158
+     * }
+     */
+    public static int ITEM_SNOUT_ARMOR_TRIM_SMITHING_TEMPLATE() {
+        return ITEM_SNOUT_ARMOR_TRIM_SMITHING_TEMPLATE;
+    }
+    private static final int ITEM_SPECTRAL_ARROW = (int)159L;
+    /**
+     * {@snippet lang=c :
+     * enum Item.ITEM_SPECTRAL_ARROW = 159
+     * }
+     */
+    public static int ITEM_SPECTRAL_ARROW() {
+        return ITEM_SPECTRAL_ARROW;
+    }
+    private static final int ITEM_SPIDER_EYE = (int)160L;
+    /**
+     * {@snippet lang=c :
+     * enum Item.ITEM_SPIDER_EYE = 160
+     * }
+     */
+    public static int ITEM_SPIDER_EYE() {
+        return ITEM_SPIDER_EYE;
+    }
+    private static final int ITEM_SPIRE_ARMOR_TRIM_SMITHING_TEMPLATE = (int)161L;
+    /**
+     * {@snippet lang=c :
+     * enum Item.ITEM_SPIRE_ARMOR_TRIM_SMITHING_TEMPLATE = 161
+     * }
+     */
+    public static int ITEM_SPIRE_ARMOR_TRIM_SMITHING_TEMPLATE() {
+        return ITEM_SPIRE_ARMOR_TRIM_SMITHING_TEMPLATE;
+    }
+    private static final int ITEM_SPYGLASS = (int)162L;
+    /**
+     * {@snippet lang=c :
+     * enum Item.ITEM_SPYGLASS = 162
+     * }
+     */
+    public static int ITEM_SPYGLASS() {
+        return ITEM_SPYGLASS;
+    }
+    private static final int ITEM_STONE_AXE = (int)163L;
+    /**
+     * {@snippet lang=c :
+     * enum Item.ITEM_STONE_AXE = 163
+     * }
+     */
+    public static int ITEM_STONE_AXE() {
+        return ITEM_STONE_AXE;
+    }
+    private static final int ITEM_STONE_SPEAR = (int)164L;
+    /**
+     * {@snippet lang=c :
+     * enum Item.ITEM_STONE_SPEAR = 164
+     * }
+     */
+    public static int ITEM_STONE_SPEAR() {
+        return ITEM_STONE_SPEAR;
+    }
+    private static final int ITEM_STRAW_BED = (int)165L;
+    /**
+     * {@snippet lang=c :
+     * enum Item.ITEM_STRAW_BED = 165
+     * }
+     */
+    public static int ITEM_STRAW_BED() {
+        return ITEM_STRAW_BED;
+    }
+    private static final int ITEM_STRING = (int)166L;
+    /**
+     * {@snippet lang=c :
+     * enum Item.ITEM_STRING = 166
+     * }
+     */
+    public static int ITEM_STRING() {
+        return ITEM_STRING;
+    }
+    private static final int ITEM_SUSPICIOUS_STEW = (int)167L;
+    /**
+     * {@snippet lang=c :
+     * enum Item.ITEM_SUSPICIOUS_STEW = 167
+     * }
+     */
+    public static int ITEM_SUSPICIOUS_STEW() {
+        return ITEM_SUSPICIOUS_STEW;
+    }
+    private static final int ITEM_TIPPED_ARROW = (int)168L;
+    /**
+     * {@snippet lang=c :
+     * enum Item.ITEM_TIPPED_ARROW = 168
+     * }
+     */
+    public static int ITEM_TIPPED_ARROW() {
+        return ITEM_TIPPED_ARROW;
+    }
+    private static final int ITEM_TNT = (int)169L;
+    /**
+     * {@snippet lang=c :
+     * enum Item.ITEM_TNT = 169
+     * }
+     */
+    public static int ITEM_TNT() {
+        return ITEM_TNT;
+    }
+    private static final int ITEM_TORCH = (int)170L;
+    /**
+     * {@snippet lang=c :
+     * enum Item.ITEM_TORCH = 170
+     * }
+     */
+    public static int ITEM_TORCH() {
+        return ITEM_TORCH;
+    }
+    private static final int ITEM_TRIDENT = (int)171L;
+    /**
+     * {@snippet lang=c :
+     * enum Item.ITEM_TRIDENT = 171
+     * }
+     */
+    public static int ITEM_TRIDENT() {
+        return ITEM_TRIDENT;
+    }
+    private static final int ITEM_TRIPWIRE_HOOK = (int)172L;
+    /**
+     * {@snippet lang=c :
+     * enum Item.ITEM_TRIPWIRE_HOOK = 172
+     * }
+     */
+    public static int ITEM_TRIPWIRE_HOOK() {
+        return ITEM_TRIPWIRE_HOOK;
+    }
+    private static final int ITEM_WARM_OCEAN_RUINS_MAP = (int)173L;
+    /**
+     * {@snippet lang=c :
+     * enum Item.ITEM_WARM_OCEAN_RUINS_MAP = 173
+     * }
+     */
+    public static int ITEM_WARM_OCEAN_RUINS_MAP() {
+        return ITEM_WARM_OCEAN_RUINS_MAP;
+    }
+    private static final int ITEM_WHEAT = (int)174L;
+    /**
+     * {@snippet lang=c :
+     * enum Item.ITEM_WHEAT = 174
+     * }
+     */
+    public static int ITEM_WHEAT() {
+        return ITEM_WHEAT;
+    }
+    private static final int ITEM_WHITE_CANDLE = (int)175L;
+    /**
+     * {@snippet lang=c :
+     * enum Item.ITEM_WHITE_CANDLE = 175
+     * }
+     */
+    public static int ITEM_WHITE_CANDLE() {
+        return ITEM_WHITE_CANDLE;
+    }
+    private static final int ITEM_WHITE_CUSHION = (int)176L;
+    /**
+     * {@snippet lang=c :
+     * enum Item.ITEM_WHITE_CUSHION = 176
+     * }
+     */
+    public static int ITEM_WHITE_CUSHION() {
+        return ITEM_WHITE_CUSHION;
+    }
+    private static final int ITEM_WILD_ARMOR_TRIM_SMITHING_TEMPLATE = (int)177L;
+    /**
+     * {@snippet lang=c :
+     * enum Item.ITEM_WILD_ARMOR_TRIM_SMITHING_TEMPLATE = 177
+     * }
+     */
+    public static int ITEM_WILD_ARMOR_TRIM_SMITHING_TEMPLATE() {
+        return ITEM_WILD_ARMOR_TRIM_SMITHING_TEMPLATE;
+    }
+    private static final int ITEM_WIND_CHARGE = (int)178L;
+    /**
+     * {@snippet lang=c :
+     * enum Item.ITEM_WIND_CHARGE = 178
+     * }
+     */
+    public static int ITEM_WIND_CHARGE() {
+        return ITEM_WIND_CHARGE;
+    }
+    private static final int ITEM_WOODEN_AXE = (int)179L;
+    /**
+     * {@snippet lang=c :
+     * enum Item.ITEM_WOODEN_AXE = 179
+     * }
+     */
+    public static int ITEM_WOODEN_AXE() {
+        return ITEM_WOODEN_AXE;
+    }
+    private static final int ITEM_WOODLAND_MANSION_MAP = (int)180L;
+    /**
+     * {@snippet lang=c :
+     * enum Item.ITEM_WOODLAND_MANSION_MAP = 180
+     * }
+     */
+    public static int ITEM_WOODLAND_MANSION_MAP() {
+        return ITEM_WOODLAND_MANSION_MAP;
+    }
+    private static final int NUM_ITEMS = (int)181L;
+    /**
+     * {@snippet lang=c :
+     * enum Item.NUM_ITEMS = 181
+     * }
+     */
+    public static int NUM_ITEMS() {
+        return NUM_ITEMS;
+    }
+
+    private static class item_name2global_id {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
+            Cubiomes.C_INT,
+            Cubiomes.C_POINTER
+        );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("item_name2global_id");
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
+    /**
+     * Function descriptor for:
+     * {@snippet lang=c :
+     * int item_name2global_id(const char *name)
+     * }
+     */
+    public static FunctionDescriptor item_name2global_id$descriptor() {
+        return item_name2global_id.DESC;
+    }
+
+    /**
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * int item_name2global_id(const char *name)
+     * }
+     */
+    public static MethodHandle item_name2global_id$handle() {
+        return item_name2global_id.HANDLE;
+    }
+
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * int item_name2global_id(const char *name)
+     * }
+     */
+    public static MemorySegment item_name2global_id$address() {
+        return item_name2global_id.ADDR;
+    }
+
+    /**
+     * {@snippet lang=c :
+     * int item_name2global_id(const char *name)
+     * }
+     */
+    public static int item_name2global_id(MemorySegment name) {
+        var mh$ = item_name2global_id.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("item_name2global_id", name);
+            }
+            return (int)mh$.invokeExact(name);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
+        }
+    }
+
+    private static class global_id2item_name {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
+            Cubiomes.C_POINTER,
+            Cubiomes.C_INT,
+            Cubiomes.C_INT
+        );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("global_id2item_name");
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
+    /**
+     * Function descriptor for:
+     * {@snippet lang=c :
+     * const char *global_id2item_name(int global_id, int mc)
+     * }
+     */
+    public static FunctionDescriptor global_id2item_name$descriptor() {
+        return global_id2item_name.DESC;
+    }
+
+    /**
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * const char *global_id2item_name(int global_id, int mc)
+     * }
+     */
+    public static MethodHandle global_id2item_name$handle() {
+        return global_id2item_name.HANDLE;
+    }
+
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * const char *global_id2item_name(int global_id, int mc)
+     * }
+     */
+    public static MemorySegment global_id2item_name$address() {
+        return global_id2item_name.ADDR;
+    }
+
+    /**
+     * {@snippet lang=c :
+     * const char *global_id2item_name(int global_id, int mc)
+     * }
+     */
+    public static MemorySegment global_id2item_name(int global_id, int mc) {
+        var mh$ = global_id2item_name.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("global_id2item_name", global_id, mc);
+            }
+            return (MemorySegment)mh$.invokeExact(global_id, mc);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
+        }
+    }
+    private static final int NO_ITEM = (int)0L;
+    /**
+     * {@snippet lang=c :
+     * enum ItemType.NO_ITEM = 0
+     * }
+     */
+    public static int NO_ITEM() {
+        return NO_ITEM;
+    }
+    private static final int HELMET = (int)1L;
+    /**
+     * {@snippet lang=c :
+     * enum ItemType.HELMET = 1
+     * }
+     */
+    public static int HELMET() {
+        return HELMET;
+    }
+    private static final int CHESTPLATE = (int)2L;
+    /**
+     * {@snippet lang=c :
+     * enum ItemType.CHESTPLATE = 2
+     * }
+     */
+    public static int CHESTPLATE() {
+        return CHESTPLATE;
+    }
+    private static final int LEGGINGS = (int)3L;
+    /**
+     * {@snippet lang=c :
+     * enum ItemType.LEGGINGS = 3
+     * }
+     */
+    public static int LEGGINGS() {
+        return LEGGINGS;
+    }
+    private static final int BOOTS = (int)4L;
+    /**
+     * {@snippet lang=c :
+     * enum ItemType.BOOTS = 4
+     * }
+     */
+    public static int BOOTS() {
+        return BOOTS;
+    }
+    private static final int SWORD = (int)5L;
+    /**
+     * {@snippet lang=c :
+     * enum ItemType.SWORD = 5
+     * }
+     */
+    public static int SWORD() {
+        return SWORD;
+    }
+    private static final int PICKAXE = (int)6L;
+    /**
+     * {@snippet lang=c :
+     * enum ItemType.PICKAXE = 6
+     * }
+     */
+    public static int PICKAXE() {
+        return PICKAXE;
+    }
+    private static final int SHOVEL = (int)7L;
+    /**
+     * {@snippet lang=c :
+     * enum ItemType.SHOVEL = 7
+     * }
+     */
+    public static int SHOVEL() {
+        return SHOVEL;
+    }
+    private static final int AXE = (int)8L;
+    /**
+     * {@snippet lang=c :
+     * enum ItemType.AXE = 8
+     * }
+     */
+    public static int AXE() {
+        return AXE;
+    }
+    private static final int HOE = (int)9L;
+    /**
+     * {@snippet lang=c :
+     * enum ItemType.HOE = 9
+     * }
+     */
+    public static int HOE() {
+        return HOE;
+    }
+    private static final int FISHING_ROD = (int)10L;
+    /**
+     * {@snippet lang=c :
+     * enum ItemType.FISHING_ROD = 10
+     * }
+     */
+    public static int FISHING_ROD() {
+        return FISHING_ROD;
+    }
+    private static final int BOW = (int)11L;
+    /**
+     * {@snippet lang=c :
+     * enum ItemType.BOW = 11
+     * }
+     */
+    public static int BOW() {
+        return BOW;
+    }
+    private static final int CROSSBOW = (int)12L;
+    /**
+     * {@snippet lang=c :
+     * enum ItemType.CROSSBOW = 12
+     * }
+     */
+    public static int CROSSBOW() {
+        return CROSSBOW;
+    }
+    private static final int TRIDENT = (int)13L;
+    /**
+     * {@snippet lang=c :
+     * enum ItemType.TRIDENT = 13
+     * }
+     */
+    public static int TRIDENT() {
+        return TRIDENT;
+    }
+    private static final int MACE = (int)14L;
+    /**
+     * {@snippet lang=c :
+     * enum ItemType.MACE = 14
+     * }
+     */
+    public static int MACE() {
+        return MACE;
+    }
+    private static final int BOOK = (int)15L;
+    /**
+     * {@snippet lang=c :
+     * enum ItemType.BOOK = 15
+     * }
+     */
+    public static int BOOK() {
+        return BOOK;
+    }
+    private static final int SPEAR = (int)16L;
+    /**
+     * {@snippet lang=c :
+     * enum ItemType.SPEAR = 16
+     * }
+     */
+    public static int SPEAR() {
+        return SPEAR;
+    }
+    private static final int NO_ENCHANTMENT = (int)0L;
+    /**
+     * {@snippet lang=c :
+     * enum Enchantment.NO_ENCHANTMENT = 0
+     * }
+     */
+    public static int NO_ENCHANTMENT() {
+        return NO_ENCHANTMENT;
+    }
+    private static final int PROTECTION = (int)1L;
+    /**
+     * {@snippet lang=c :
+     * enum Enchantment.PROTECTION = 1
+     * }
+     */
+    public static int PROTECTION() {
+        return PROTECTION;
+    }
+    private static final int FIRE_PROTECTION = (int)2L;
+    /**
+     * {@snippet lang=c :
+     * enum Enchantment.FIRE_PROTECTION = 2
+     * }
+     */
+    public static int FIRE_PROTECTION() {
+        return FIRE_PROTECTION;
+    }
+    private static final int BLAST_PROTECTION = (int)3L;
+    /**
+     * {@snippet lang=c :
+     * enum Enchantment.BLAST_PROTECTION = 3
+     * }
+     */
+    public static int BLAST_PROTECTION() {
+        return BLAST_PROTECTION;
+    }
+    private static final int PROJECTILE_PROTECTION = (int)4L;
+    /**
+     * {@snippet lang=c :
+     * enum Enchantment.PROJECTILE_PROTECTION = 4
+     * }
+     */
+    public static int PROJECTILE_PROTECTION() {
+        return PROJECTILE_PROTECTION;
+    }
+    private static final int RESPIRATION = (int)5L;
+    /**
+     * {@snippet lang=c :
+     * enum Enchantment.RESPIRATION = 5
+     * }
+     */
+    public static int RESPIRATION() {
+        return RESPIRATION;
+    }
+    private static final int AQUA_AFFINITY = (int)6L;
+    /**
+     * {@snippet lang=c :
+     * enum Enchantment.AQUA_AFFINITY = 6
+     * }
+     */
+    public static int AQUA_AFFINITY() {
+        return AQUA_AFFINITY;
+    }
+    private static final int THORNS = (int)7L;
+    /**
+     * {@snippet lang=c :
+     * enum Enchantment.THORNS = 7
+     * }
+     */
+    public static int THORNS() {
+        return THORNS;
+    }
+    private static final int SWIFT_SNEAK = (int)8L;
+    /**
+     * {@snippet lang=c :
+     * enum Enchantment.SWIFT_SNEAK = 8
+     * }
+     */
+    public static int SWIFT_SNEAK() {
+        return SWIFT_SNEAK;
+    }
     private static final int FEATHER_FALLING = (int)9L;
     /**
      * {@snippet lang=c :
@@ -4730,6 +5319,128 @@ public class Cubiomes extends Cubiomes_1 {
         try {
             if (TRACE_DOWNCALLS) {
                 traceDowncall("init_reward_unique", context, version);
+            }
+            return (int)mh$.invokeExact(context, version);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
+        }
+    }
+
+    private static class init_underwater_ruin_big {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
+            Cubiomes.C_INT,
+            Cubiomes.C_POINTER,
+            Cubiomes.C_INT
+        );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("init_underwater_ruin_big");
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
+    /**
+     * Function descriptor for:
+     * {@snippet lang=c :
+     * int init_underwater_ruin_big(const LootTableContext **context, int version)
+     * }
+     */
+    public static FunctionDescriptor init_underwater_ruin_big$descriptor() {
+        return init_underwater_ruin_big.DESC;
+    }
+
+    /**
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * int init_underwater_ruin_big(const LootTableContext **context, int version)
+     * }
+     */
+    public static MethodHandle init_underwater_ruin_big$handle() {
+        return init_underwater_ruin_big.HANDLE;
+    }
+
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * int init_underwater_ruin_big(const LootTableContext **context, int version)
+     * }
+     */
+    public static MemorySegment init_underwater_ruin_big$address() {
+        return init_underwater_ruin_big.ADDR;
+    }
+
+    /**
+     * {@snippet lang=c :
+     * int init_underwater_ruin_big(const LootTableContext **context, int version)
+     * }
+     */
+    public static int init_underwater_ruin_big(MemorySegment context, int version) {
+        var mh$ = init_underwater_ruin_big.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("init_underwater_ruin_big", context, version);
+            }
+            return (int)mh$.invokeExact(context, version);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
+        }
+    }
+
+    private static class init_underwater_ruin_small {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
+            Cubiomes.C_INT,
+            Cubiomes.C_POINTER,
+            Cubiomes.C_INT
+        );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("init_underwater_ruin_small");
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
+    /**
+     * Function descriptor for:
+     * {@snippet lang=c :
+     * int init_underwater_ruin_small(const LootTableContext **context, int version)
+     * }
+     */
+    public static FunctionDescriptor init_underwater_ruin_small$descriptor() {
+        return init_underwater_ruin_small.DESC;
+    }
+
+    /**
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * int init_underwater_ruin_small(const LootTableContext **context, int version)
+     * }
+     */
+    public static MethodHandle init_underwater_ruin_small$handle() {
+        return init_underwater_ruin_small.HANDLE;
+    }
+
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * int init_underwater_ruin_small(const LootTableContext **context, int version)
+     * }
+     */
+    public static MemorySegment init_underwater_ruin_small$address() {
+        return init_underwater_ruin_small.ADDR;
+    }
+
+    /**
+     * {@snippet lang=c :
+     * int init_underwater_ruin_small(const LootTableContext **context, int version)
+     * }
+     */
+    public static int init_underwater_ruin_small(MemorySegment context, int version) {
+        var mh$ = init_underwater_ruin_small.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("init_underwater_ruin_small", context, version);
             }
             return (int)mh$.invokeExact(context, version);
         } catch (Error | RuntimeException ex) {
@@ -10780,6 +11491,776 @@ public class Cubiomes extends Cubiomes_1 {
             try {
                 if (TRACE_DOWNCALLS) {
                     traceDowncall("init_reward_unique_1_21_1", x0);
+                }
+                return (MemorySegment) spreader.invokeExact(x0);
+            } catch(IllegalArgumentException | ClassCastException ex$)  {
+                throw ex$; // rethrow IAE from passing wrong number/type of args
+            } catch (Throwable ex$) {
+               throw new AssertionError("should not reach here", ex$);
+            }
+        }
+    }
+
+    /**
+     * Variadic invoker class for:
+     * {@snippet lang=c :
+     * LootTableContext *init_underwater_ruin_big_1_13()
+     * }
+     */
+    public static class init_underwater_ruin_big_1_13 {
+        private static final FunctionDescriptor BASE_DESC = FunctionDescriptor.of(
+                Cubiomes.C_POINTER        );
+        private static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("init_underwater_ruin_big_1_13");
+
+        private final MethodHandle handle;
+        private final FunctionDescriptor descriptor;
+        private final MethodHandle spreader;
+
+        private init_underwater_ruin_big_1_13(MethodHandle handle, FunctionDescriptor descriptor, MethodHandle spreader) {
+            this.handle = handle;
+            this.descriptor = descriptor;
+            this.spreader = spreader;
+        }
+
+        /**
+         * Variadic invoker factory for:
+         * {@snippet lang=c :
+         * LootTableContext *init_underwater_ruin_big_1_13()
+         * }
+         */
+        public static init_underwater_ruin_big_1_13 makeInvoker(MemoryLayout... layouts) {
+            FunctionDescriptor desc$ = BASE_DESC.appendArgumentLayouts(layouts);
+            Linker.Option fva$ = Linker.Option.firstVariadicArg(BASE_DESC.argumentLayouts().size());
+            var mh$ = Linker.nativeLinker().downcallHandle(ADDR, desc$, fva$);
+            var spreader$ = mh$.asSpreader(Object[].class, layouts.length);
+            return new init_underwater_ruin_big_1_13(mh$, desc$, spreader$);
+        }
+
+        /**
+         * {@return the address}
+         */
+        public static MemorySegment address() {
+            return ADDR;
+        }
+
+        /**
+         * {@return the specialized method handle}
+         */
+        public MethodHandle handle() {
+            return handle;
+        }
+
+        /**
+         * {@return the specialized descriptor}
+         */
+        public FunctionDescriptor descriptor() {
+            return descriptor;
+        }
+
+        public MemorySegment apply(Object... x0) {
+            try {
+                if (TRACE_DOWNCALLS) {
+                    traceDowncall("init_underwater_ruin_big_1_13", x0);
+                }
+                return (MemorySegment) spreader.invokeExact(x0);
+            } catch(IllegalArgumentException | ClassCastException ex$)  {
+                throw ex$; // rethrow IAE from passing wrong number/type of args
+            } catch (Throwable ex$) {
+               throw new AssertionError("should not reach here", ex$);
+            }
+        }
+    }
+
+    /**
+     * Variadic invoker class for:
+     * {@snippet lang=c :
+     * LootTableContext *init_underwater_ruin_big_1_14()
+     * }
+     */
+    public static class init_underwater_ruin_big_1_14 {
+        private static final FunctionDescriptor BASE_DESC = FunctionDescriptor.of(
+                Cubiomes.C_POINTER        );
+        private static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("init_underwater_ruin_big_1_14");
+
+        private final MethodHandle handle;
+        private final FunctionDescriptor descriptor;
+        private final MethodHandle spreader;
+
+        private init_underwater_ruin_big_1_14(MethodHandle handle, FunctionDescriptor descriptor, MethodHandle spreader) {
+            this.handle = handle;
+            this.descriptor = descriptor;
+            this.spreader = spreader;
+        }
+
+        /**
+         * Variadic invoker factory for:
+         * {@snippet lang=c :
+         * LootTableContext *init_underwater_ruin_big_1_14()
+         * }
+         */
+        public static init_underwater_ruin_big_1_14 makeInvoker(MemoryLayout... layouts) {
+            FunctionDescriptor desc$ = BASE_DESC.appendArgumentLayouts(layouts);
+            Linker.Option fva$ = Linker.Option.firstVariadicArg(BASE_DESC.argumentLayouts().size());
+            var mh$ = Linker.nativeLinker().downcallHandle(ADDR, desc$, fva$);
+            var spreader$ = mh$.asSpreader(Object[].class, layouts.length);
+            return new init_underwater_ruin_big_1_14(mh$, desc$, spreader$);
+        }
+
+        /**
+         * {@return the address}
+         */
+        public static MemorySegment address() {
+            return ADDR;
+        }
+
+        /**
+         * {@return the specialized method handle}
+         */
+        public MethodHandle handle() {
+            return handle;
+        }
+
+        /**
+         * {@return the specialized descriptor}
+         */
+        public FunctionDescriptor descriptor() {
+            return descriptor;
+        }
+
+        public MemorySegment apply(Object... x0) {
+            try {
+                if (TRACE_DOWNCALLS) {
+                    traceDowncall("init_underwater_ruin_big_1_14", x0);
+                }
+                return (MemorySegment) spreader.invokeExact(x0);
+            } catch(IllegalArgumentException | ClassCastException ex$)  {
+                throw ex$; // rethrow IAE from passing wrong number/type of args
+            } catch (Throwable ex$) {
+               throw new AssertionError("should not reach here", ex$);
+            }
+        }
+    }
+
+    /**
+     * Variadic invoker class for:
+     * {@snippet lang=c :
+     * LootTableContext *init_underwater_ruin_big_1_18()
+     * }
+     */
+    public static class init_underwater_ruin_big_1_18 {
+        private static final FunctionDescriptor BASE_DESC = FunctionDescriptor.of(
+                Cubiomes.C_POINTER        );
+        private static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("init_underwater_ruin_big_1_18");
+
+        private final MethodHandle handle;
+        private final FunctionDescriptor descriptor;
+        private final MethodHandle spreader;
+
+        private init_underwater_ruin_big_1_18(MethodHandle handle, FunctionDescriptor descriptor, MethodHandle spreader) {
+            this.handle = handle;
+            this.descriptor = descriptor;
+            this.spreader = spreader;
+        }
+
+        /**
+         * Variadic invoker factory for:
+         * {@snippet lang=c :
+         * LootTableContext *init_underwater_ruin_big_1_18()
+         * }
+         */
+        public static init_underwater_ruin_big_1_18 makeInvoker(MemoryLayout... layouts) {
+            FunctionDescriptor desc$ = BASE_DESC.appendArgumentLayouts(layouts);
+            Linker.Option fva$ = Linker.Option.firstVariadicArg(BASE_DESC.argumentLayouts().size());
+            var mh$ = Linker.nativeLinker().downcallHandle(ADDR, desc$, fva$);
+            var spreader$ = mh$.asSpreader(Object[].class, layouts.length);
+            return new init_underwater_ruin_big_1_18(mh$, desc$, spreader$);
+        }
+
+        /**
+         * {@return the address}
+         */
+        public static MemorySegment address() {
+            return ADDR;
+        }
+
+        /**
+         * {@return the specialized method handle}
+         */
+        public MethodHandle handle() {
+            return handle;
+        }
+
+        /**
+         * {@return the specialized descriptor}
+         */
+        public FunctionDescriptor descriptor() {
+            return descriptor;
+        }
+
+        public MemorySegment apply(Object... x0) {
+            try {
+                if (TRACE_DOWNCALLS) {
+                    traceDowncall("init_underwater_ruin_big_1_18", x0);
+                }
+                return (MemorySegment) spreader.invokeExact(x0);
+            } catch(IllegalArgumentException | ClassCastException ex$)  {
+                throw ex$; // rethrow IAE from passing wrong number/type of args
+            } catch (Throwable ex$) {
+               throw new AssertionError("should not reach here", ex$);
+            }
+        }
+    }
+
+    /**
+     * Variadic invoker class for:
+     * {@snippet lang=c :
+     * LootTableContext *init_underwater_ruin_big_1_21_1()
+     * }
+     */
+    public static class init_underwater_ruin_big_1_21_1 {
+        private static final FunctionDescriptor BASE_DESC = FunctionDescriptor.of(
+                Cubiomes.C_POINTER        );
+        private static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("init_underwater_ruin_big_1_21_1");
+
+        private final MethodHandle handle;
+        private final FunctionDescriptor descriptor;
+        private final MethodHandle spreader;
+
+        private init_underwater_ruin_big_1_21_1(MethodHandle handle, FunctionDescriptor descriptor, MethodHandle spreader) {
+            this.handle = handle;
+            this.descriptor = descriptor;
+            this.spreader = spreader;
+        }
+
+        /**
+         * Variadic invoker factory for:
+         * {@snippet lang=c :
+         * LootTableContext *init_underwater_ruin_big_1_21_1()
+         * }
+         */
+        public static init_underwater_ruin_big_1_21_1 makeInvoker(MemoryLayout... layouts) {
+            FunctionDescriptor desc$ = BASE_DESC.appendArgumentLayouts(layouts);
+            Linker.Option fva$ = Linker.Option.firstVariadicArg(BASE_DESC.argumentLayouts().size());
+            var mh$ = Linker.nativeLinker().downcallHandle(ADDR, desc$, fva$);
+            var spreader$ = mh$.asSpreader(Object[].class, layouts.length);
+            return new init_underwater_ruin_big_1_21_1(mh$, desc$, spreader$);
+        }
+
+        /**
+         * {@return the address}
+         */
+        public static MemorySegment address() {
+            return ADDR;
+        }
+
+        /**
+         * {@return the specialized method handle}
+         */
+        public MethodHandle handle() {
+            return handle;
+        }
+
+        /**
+         * {@return the specialized descriptor}
+         */
+        public FunctionDescriptor descriptor() {
+            return descriptor;
+        }
+
+        public MemorySegment apply(Object... x0) {
+            try {
+                if (TRACE_DOWNCALLS) {
+                    traceDowncall("init_underwater_ruin_big_1_21_1", x0);
+                }
+                return (MemorySegment) spreader.invokeExact(x0);
+            } catch(IllegalArgumentException | ClassCastException ex$)  {
+                throw ex$; // rethrow IAE from passing wrong number/type of args
+            } catch (Throwable ex$) {
+               throw new AssertionError("should not reach here", ex$);
+            }
+        }
+    }
+
+    /**
+     * Variadic invoker class for:
+     * {@snippet lang=c :
+     * LootTableContext *init_underwater_ruin_big_1_21_11()
+     * }
+     */
+    public static class init_underwater_ruin_big_1_21_11 {
+        private static final FunctionDescriptor BASE_DESC = FunctionDescriptor.of(
+                Cubiomes.C_POINTER        );
+        private static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("init_underwater_ruin_big_1_21_11");
+
+        private final MethodHandle handle;
+        private final FunctionDescriptor descriptor;
+        private final MethodHandle spreader;
+
+        private init_underwater_ruin_big_1_21_11(MethodHandle handle, FunctionDescriptor descriptor, MethodHandle spreader) {
+            this.handle = handle;
+            this.descriptor = descriptor;
+            this.spreader = spreader;
+        }
+
+        /**
+         * Variadic invoker factory for:
+         * {@snippet lang=c :
+         * LootTableContext *init_underwater_ruin_big_1_21_11()
+         * }
+         */
+        public static init_underwater_ruin_big_1_21_11 makeInvoker(MemoryLayout... layouts) {
+            FunctionDescriptor desc$ = BASE_DESC.appendArgumentLayouts(layouts);
+            Linker.Option fva$ = Linker.Option.firstVariadicArg(BASE_DESC.argumentLayouts().size());
+            var mh$ = Linker.nativeLinker().downcallHandle(ADDR, desc$, fva$);
+            var spreader$ = mh$.asSpreader(Object[].class, layouts.length);
+            return new init_underwater_ruin_big_1_21_11(mh$, desc$, spreader$);
+        }
+
+        /**
+         * {@return the address}
+         */
+        public static MemorySegment address() {
+            return ADDR;
+        }
+
+        /**
+         * {@return the specialized method handle}
+         */
+        public MethodHandle handle() {
+            return handle;
+        }
+
+        /**
+         * {@return the specialized descriptor}
+         */
+        public FunctionDescriptor descriptor() {
+            return descriptor;
+        }
+
+        public MemorySegment apply(Object... x0) {
+            try {
+                if (TRACE_DOWNCALLS) {
+                    traceDowncall("init_underwater_ruin_big_1_21_11", x0);
+                }
+                return (MemorySegment) spreader.invokeExact(x0);
+            } catch(IllegalArgumentException | ClassCastException ex$)  {
+                throw ex$; // rethrow IAE from passing wrong number/type of args
+            } catch (Throwable ex$) {
+               throw new AssertionError("should not reach here", ex$);
+            }
+        }
+    }
+
+    /**
+     * Variadic invoker class for:
+     * {@snippet lang=c :
+     * LootTableContext *init_underwater_ruin_big_26_3()
+     * }
+     */
+    public static class init_underwater_ruin_big_26_3 {
+        private static final FunctionDescriptor BASE_DESC = FunctionDescriptor.of(
+                Cubiomes.C_POINTER        );
+        private static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("init_underwater_ruin_big_26_3");
+
+        private final MethodHandle handle;
+        private final FunctionDescriptor descriptor;
+        private final MethodHandle spreader;
+
+        private init_underwater_ruin_big_26_3(MethodHandle handle, FunctionDescriptor descriptor, MethodHandle spreader) {
+            this.handle = handle;
+            this.descriptor = descriptor;
+            this.spreader = spreader;
+        }
+
+        /**
+         * Variadic invoker factory for:
+         * {@snippet lang=c :
+         * LootTableContext *init_underwater_ruin_big_26_3()
+         * }
+         */
+        public static init_underwater_ruin_big_26_3 makeInvoker(MemoryLayout... layouts) {
+            FunctionDescriptor desc$ = BASE_DESC.appendArgumentLayouts(layouts);
+            Linker.Option fva$ = Linker.Option.firstVariadicArg(BASE_DESC.argumentLayouts().size());
+            var mh$ = Linker.nativeLinker().downcallHandle(ADDR, desc$, fva$);
+            var spreader$ = mh$.asSpreader(Object[].class, layouts.length);
+            return new init_underwater_ruin_big_26_3(mh$, desc$, spreader$);
+        }
+
+        /**
+         * {@return the address}
+         */
+        public static MemorySegment address() {
+            return ADDR;
+        }
+
+        /**
+         * {@return the specialized method handle}
+         */
+        public MethodHandle handle() {
+            return handle;
+        }
+
+        /**
+         * {@return the specialized descriptor}
+         */
+        public FunctionDescriptor descriptor() {
+            return descriptor;
+        }
+
+        public MemorySegment apply(Object... x0) {
+            try {
+                if (TRACE_DOWNCALLS) {
+                    traceDowncall("init_underwater_ruin_big_26_3", x0);
+                }
+                return (MemorySegment) spreader.invokeExact(x0);
+            } catch(IllegalArgumentException | ClassCastException ex$)  {
+                throw ex$; // rethrow IAE from passing wrong number/type of args
+            } catch (Throwable ex$) {
+               throw new AssertionError("should not reach here", ex$);
+            }
+        }
+    }
+
+    /**
+     * Variadic invoker class for:
+     * {@snippet lang=c :
+     * LootTableContext *init_underwater_ruin_small_1_13()
+     * }
+     */
+    public static class init_underwater_ruin_small_1_13 {
+        private static final FunctionDescriptor BASE_DESC = FunctionDescriptor.of(
+                Cubiomes.C_POINTER        );
+        private static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("init_underwater_ruin_small_1_13");
+
+        private final MethodHandle handle;
+        private final FunctionDescriptor descriptor;
+        private final MethodHandle spreader;
+
+        private init_underwater_ruin_small_1_13(MethodHandle handle, FunctionDescriptor descriptor, MethodHandle spreader) {
+            this.handle = handle;
+            this.descriptor = descriptor;
+            this.spreader = spreader;
+        }
+
+        /**
+         * Variadic invoker factory for:
+         * {@snippet lang=c :
+         * LootTableContext *init_underwater_ruin_small_1_13()
+         * }
+         */
+        public static init_underwater_ruin_small_1_13 makeInvoker(MemoryLayout... layouts) {
+            FunctionDescriptor desc$ = BASE_DESC.appendArgumentLayouts(layouts);
+            Linker.Option fva$ = Linker.Option.firstVariadicArg(BASE_DESC.argumentLayouts().size());
+            var mh$ = Linker.nativeLinker().downcallHandle(ADDR, desc$, fva$);
+            var spreader$ = mh$.asSpreader(Object[].class, layouts.length);
+            return new init_underwater_ruin_small_1_13(mh$, desc$, spreader$);
+        }
+
+        /**
+         * {@return the address}
+         */
+        public static MemorySegment address() {
+            return ADDR;
+        }
+
+        /**
+         * {@return the specialized method handle}
+         */
+        public MethodHandle handle() {
+            return handle;
+        }
+
+        /**
+         * {@return the specialized descriptor}
+         */
+        public FunctionDescriptor descriptor() {
+            return descriptor;
+        }
+
+        public MemorySegment apply(Object... x0) {
+            try {
+                if (TRACE_DOWNCALLS) {
+                    traceDowncall("init_underwater_ruin_small_1_13", x0);
+                }
+                return (MemorySegment) spreader.invokeExact(x0);
+            } catch(IllegalArgumentException | ClassCastException ex$)  {
+                throw ex$; // rethrow IAE from passing wrong number/type of args
+            } catch (Throwable ex$) {
+               throw new AssertionError("should not reach here", ex$);
+            }
+        }
+    }
+
+    /**
+     * Variadic invoker class for:
+     * {@snippet lang=c :
+     * LootTableContext *init_underwater_ruin_small_1_18()
+     * }
+     */
+    public static class init_underwater_ruin_small_1_18 {
+        private static final FunctionDescriptor BASE_DESC = FunctionDescriptor.of(
+                Cubiomes.C_POINTER        );
+        private static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("init_underwater_ruin_small_1_18");
+
+        private final MethodHandle handle;
+        private final FunctionDescriptor descriptor;
+        private final MethodHandle spreader;
+
+        private init_underwater_ruin_small_1_18(MethodHandle handle, FunctionDescriptor descriptor, MethodHandle spreader) {
+            this.handle = handle;
+            this.descriptor = descriptor;
+            this.spreader = spreader;
+        }
+
+        /**
+         * Variadic invoker factory for:
+         * {@snippet lang=c :
+         * LootTableContext *init_underwater_ruin_small_1_18()
+         * }
+         */
+        public static init_underwater_ruin_small_1_18 makeInvoker(MemoryLayout... layouts) {
+            FunctionDescriptor desc$ = BASE_DESC.appendArgumentLayouts(layouts);
+            Linker.Option fva$ = Linker.Option.firstVariadicArg(BASE_DESC.argumentLayouts().size());
+            var mh$ = Linker.nativeLinker().downcallHandle(ADDR, desc$, fva$);
+            var spreader$ = mh$.asSpreader(Object[].class, layouts.length);
+            return new init_underwater_ruin_small_1_18(mh$, desc$, spreader$);
+        }
+
+        /**
+         * {@return the address}
+         */
+        public static MemorySegment address() {
+            return ADDR;
+        }
+
+        /**
+         * {@return the specialized method handle}
+         */
+        public MethodHandle handle() {
+            return handle;
+        }
+
+        /**
+         * {@return the specialized descriptor}
+         */
+        public FunctionDescriptor descriptor() {
+            return descriptor;
+        }
+
+        public MemorySegment apply(Object... x0) {
+            try {
+                if (TRACE_DOWNCALLS) {
+                    traceDowncall("init_underwater_ruin_small_1_18", x0);
+                }
+                return (MemorySegment) spreader.invokeExact(x0);
+            } catch(IllegalArgumentException | ClassCastException ex$)  {
+                throw ex$; // rethrow IAE from passing wrong number/type of args
+            } catch (Throwable ex$) {
+               throw new AssertionError("should not reach here", ex$);
+            }
+        }
+    }
+
+    /**
+     * Variadic invoker class for:
+     * {@snippet lang=c :
+     * LootTableContext *init_underwater_ruin_small_1_21_1()
+     * }
+     */
+    public static class init_underwater_ruin_small_1_21_1 {
+        private static final FunctionDescriptor BASE_DESC = FunctionDescriptor.of(
+                Cubiomes.C_POINTER        );
+        private static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("init_underwater_ruin_small_1_21_1");
+
+        private final MethodHandle handle;
+        private final FunctionDescriptor descriptor;
+        private final MethodHandle spreader;
+
+        private init_underwater_ruin_small_1_21_1(MethodHandle handle, FunctionDescriptor descriptor, MethodHandle spreader) {
+            this.handle = handle;
+            this.descriptor = descriptor;
+            this.spreader = spreader;
+        }
+
+        /**
+         * Variadic invoker factory for:
+         * {@snippet lang=c :
+         * LootTableContext *init_underwater_ruin_small_1_21_1()
+         * }
+         */
+        public static init_underwater_ruin_small_1_21_1 makeInvoker(MemoryLayout... layouts) {
+            FunctionDescriptor desc$ = BASE_DESC.appendArgumentLayouts(layouts);
+            Linker.Option fva$ = Linker.Option.firstVariadicArg(BASE_DESC.argumentLayouts().size());
+            var mh$ = Linker.nativeLinker().downcallHandle(ADDR, desc$, fva$);
+            var spreader$ = mh$.asSpreader(Object[].class, layouts.length);
+            return new init_underwater_ruin_small_1_21_1(mh$, desc$, spreader$);
+        }
+
+        /**
+         * {@return the address}
+         */
+        public static MemorySegment address() {
+            return ADDR;
+        }
+
+        /**
+         * {@return the specialized method handle}
+         */
+        public MethodHandle handle() {
+            return handle;
+        }
+
+        /**
+         * {@return the specialized descriptor}
+         */
+        public FunctionDescriptor descriptor() {
+            return descriptor;
+        }
+
+        public MemorySegment apply(Object... x0) {
+            try {
+                if (TRACE_DOWNCALLS) {
+                    traceDowncall("init_underwater_ruin_small_1_21_1", x0);
+                }
+                return (MemorySegment) spreader.invokeExact(x0);
+            } catch(IllegalArgumentException | ClassCastException ex$)  {
+                throw ex$; // rethrow IAE from passing wrong number/type of args
+            } catch (Throwable ex$) {
+               throw new AssertionError("should not reach here", ex$);
+            }
+        }
+    }
+
+    /**
+     * Variadic invoker class for:
+     * {@snippet lang=c :
+     * LootTableContext *init_underwater_ruin_small_1_21_11()
+     * }
+     */
+    public static class init_underwater_ruin_small_1_21_11 {
+        private static final FunctionDescriptor BASE_DESC = FunctionDescriptor.of(
+                Cubiomes.C_POINTER        );
+        private static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("init_underwater_ruin_small_1_21_11");
+
+        private final MethodHandle handle;
+        private final FunctionDescriptor descriptor;
+        private final MethodHandle spreader;
+
+        private init_underwater_ruin_small_1_21_11(MethodHandle handle, FunctionDescriptor descriptor, MethodHandle spreader) {
+            this.handle = handle;
+            this.descriptor = descriptor;
+            this.spreader = spreader;
+        }
+
+        /**
+         * Variadic invoker factory for:
+         * {@snippet lang=c :
+         * LootTableContext *init_underwater_ruin_small_1_21_11()
+         * }
+         */
+        public static init_underwater_ruin_small_1_21_11 makeInvoker(MemoryLayout... layouts) {
+            FunctionDescriptor desc$ = BASE_DESC.appendArgumentLayouts(layouts);
+            Linker.Option fva$ = Linker.Option.firstVariadicArg(BASE_DESC.argumentLayouts().size());
+            var mh$ = Linker.nativeLinker().downcallHandle(ADDR, desc$, fva$);
+            var spreader$ = mh$.asSpreader(Object[].class, layouts.length);
+            return new init_underwater_ruin_small_1_21_11(mh$, desc$, spreader$);
+        }
+
+        /**
+         * {@return the address}
+         */
+        public static MemorySegment address() {
+            return ADDR;
+        }
+
+        /**
+         * {@return the specialized method handle}
+         */
+        public MethodHandle handle() {
+            return handle;
+        }
+
+        /**
+         * {@return the specialized descriptor}
+         */
+        public FunctionDescriptor descriptor() {
+            return descriptor;
+        }
+
+        public MemorySegment apply(Object... x0) {
+            try {
+                if (TRACE_DOWNCALLS) {
+                    traceDowncall("init_underwater_ruin_small_1_21_11", x0);
+                }
+                return (MemorySegment) spreader.invokeExact(x0);
+            } catch(IllegalArgumentException | ClassCastException ex$)  {
+                throw ex$; // rethrow IAE from passing wrong number/type of args
+            } catch (Throwable ex$) {
+               throw new AssertionError("should not reach here", ex$);
+            }
+        }
+    }
+
+    /**
+     * Variadic invoker class for:
+     * {@snippet lang=c :
+     * LootTableContext *init_underwater_ruin_small_26_3()
+     * }
+     */
+    public static class init_underwater_ruin_small_26_3 {
+        private static final FunctionDescriptor BASE_DESC = FunctionDescriptor.of(
+                Cubiomes.C_POINTER        );
+        private static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("init_underwater_ruin_small_26_3");
+
+        private final MethodHandle handle;
+        private final FunctionDescriptor descriptor;
+        private final MethodHandle spreader;
+
+        private init_underwater_ruin_small_26_3(MethodHandle handle, FunctionDescriptor descriptor, MethodHandle spreader) {
+            this.handle = handle;
+            this.descriptor = descriptor;
+            this.spreader = spreader;
+        }
+
+        /**
+         * Variadic invoker factory for:
+         * {@snippet lang=c :
+         * LootTableContext *init_underwater_ruin_small_26_3()
+         * }
+         */
+        public static init_underwater_ruin_small_26_3 makeInvoker(MemoryLayout... layouts) {
+            FunctionDescriptor desc$ = BASE_DESC.appendArgumentLayouts(layouts);
+            Linker.Option fva$ = Linker.Option.firstVariadicArg(BASE_DESC.argumentLayouts().size());
+            var mh$ = Linker.nativeLinker().downcallHandle(ADDR, desc$, fva$);
+            var spreader$ = mh$.asSpreader(Object[].class, layouts.length);
+            return new init_underwater_ruin_small_26_3(mh$, desc$, spreader$);
+        }
+
+        /**
+         * {@return the address}
+         */
+        public static MemorySegment address() {
+            return ADDR;
+        }
+
+        /**
+         * {@return the specialized method handle}
+         */
+        public MethodHandle handle() {
+            return handle;
+        }
+
+        /**
+         * {@return the specialized descriptor}
+         */
+        public FunctionDescriptor descriptor() {
+            return descriptor;
+        }
+
+        public MemorySegment apply(Object... x0) {
+            try {
+                if (TRACE_DOWNCALLS) {
+                    traceDowncall("init_underwater_ruin_small_26_3", x0);
                 }
                 return (MemorySegment) spreader.invokeExact(x0);
             } catch(IllegalArgumentException | ClassCastException ex$)  {
