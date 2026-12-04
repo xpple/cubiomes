@@ -101,7 +101,7 @@ static LootTableContext context = {
 
 static void create_loot_functions() {
     LootPool* loot_pool__0 = &(context.loot_pools[0]);
-    create_enchant_randomly_tag(&(loot_pool__0->loot_functions[0]), MC_26_2, get_item_type("minecraft:book"), "#minecraft:on_random_loot", 0);
+    create_enchant_randomly_tag(&(loot_pool__0->loot_functions[0]), MC_26_2, get_item_type("minecraft:book"), "#minecraft:on_random_loot", 1);
     LootPool* loot_pool__1 = &(context.loot_pools[1]);
     create_set_count(&(loot_pool__1->loot_functions[0]), 1, 5);
     create_set_count(&(loot_pool__1->loot_functions[1]), 1, 3);

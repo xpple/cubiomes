@@ -42,5 +42,7 @@ int init_reward_ominous_rare(const LootTableContext** context, int version);
 int init_reward_ominous_unique(const LootTableContext** context, int version);
 int init_reward_rare(const LootTableContext** context, int version);
 int init_reward_unique(const LootTableContext** context, int version);
+int init_underwater_ruin_big(const LootTableContext** context, int version);
+int init_underwater_ruin_small(const LootTableContext** context, int version);
 
 #endif //LOOT_TABLES_H

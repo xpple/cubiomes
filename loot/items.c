@@ -25,6 +25,7 @@ int item_name2global_id(const char* name) {
         {"minecraft:bundle", ITEM_BUNDLE},
         {"minecraft:buried_ancient_city_map", ITEM_BURIED_ANCIENT_CITY_MAP},
         {"minecraft:buried_mineshaft_map", ITEM_BURIED_MINESHAFT_MAP},
+        {"minecraft:buried_treasure_map", ITEM_BURIED_TREASURE_MAP},
         {"minecraft:buried_trial_chambers_map", ITEM_BURIED_TRIAL_CHAMBERS_MAP},
         {"minecraft:carrot", ITEM_CARROT},
         {"minecraft:chain", ITEM_CHAIN},
@@ -228,6 +229,7 @@ const char* global_id2item_name(int global_id, int mc) {
     case ITEM_BUNDLE: return "minecraft:bundle";
     case ITEM_BURIED_ANCIENT_CITY_MAP: return "minecraft:buried_ancient_city_map";
     case ITEM_BURIED_MINESHAFT_MAP: return "minecraft:buried_mineshaft_map";
+    case ITEM_BURIED_TREASURE_MAP: return "minecraft:buried_treasure_map";
     case ITEM_BURIED_TRIAL_CHAMBERS_MAP: return "minecraft:buried_trial_chambers_map";
     case ITEM_CARROT: return "minecraft:carrot";
     case ITEM_CHAIN: return "minecraft:chain";
@@ -372,6 +374,7 @@ const char* global_id2item_name(int global_id, int mc) {
     case ITEM_SPIRE_ARMOR_TRIM_SMITHING_TEMPLATE: return "minecraft:spire_armor_trim_smithing_template";
     case ITEM_SPYGLASS: return "minecraft:spyglass";
     case ITEM_STONE_AXE: return "minecraft:stone_axe";
+    case ITEM_STONE_SPEAR: return "minecraft:stone_spear";
     case ITEM_STRAW_BED: return "minecraft:straw_bed";
     case ITEM_STRING: return "minecraft:string";
     case ITEM_SUSPICIOUS_STEW: return "minecraft:suspicious_stew";
