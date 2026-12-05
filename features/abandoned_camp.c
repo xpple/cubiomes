@@ -483,7 +483,6 @@ int getAbandonedCampPieces(Piece *list, StructureSaltConfig ssconf, StructureVar
         switch (sv->start) {
         case 1:
         case 4:
-        case 6:
         case 7:
         case 9:
             tent->chestCount = 1;
@@ -500,6 +499,17 @@ int getAbandonedCampPieces(Piece *list, StructureSaltConfig ssconf, StructureVar
         case 8:
             tent->chestCount = 1;
             tent->lootTables[0] = "chests/abandoned_camp_common_chest";
+            break;
+        case 6:
+            if (mc >= MC_26_4) {
+                tent->chestCount = 3;
+                tent->lootTables[0] = "barrels/abandoned_camp_barrel";
+                tent->lootTables[1] = "barrels/abandoned_camp_barrel";
+                tent->lootTables[2] = "barrels/abandoned_camp_barrel";
+            } else {
+                tent->chestCount = 1;
+                tent->lootTables[0] = "barrels/abandoned_camp_barrel";
+            }
             break;
         default: UNREACHABLE();
         }

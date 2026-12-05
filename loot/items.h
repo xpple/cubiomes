@@ -22,6 +22,7 @@ enum Item {
     ITEM_BUNDLE,
     ITEM_BURIED_ANCIENT_CITY_MAP,
     ITEM_BURIED_MINESHAFT_MAP,
+    ITEM_BURIED_TREASURE_MAP,
     ITEM_BURIED_TRIAL_CHAMBERS_MAP,
     ITEM_CARROT,
     ITEM_CHAIN,
@@ -132,6 +133,7 @@ enum Item {
     ITEM_MOSS_BLOCK,
     ITEM_MUSIC_DISC_BOUNCE,
     ITEM_MUSIC_DISC_CREATOR,
+    ITEM_MUSIC_DISC_FLURRY,
     ITEM_MUSIC_DISC_OTHERSIDE,
     ITEM_MUSIC_DISC_PIGSTEP,
     ITEM_MUSIC_DISC_PRECIPICE,
@@ -166,6 +168,7 @@ enum Item {
     ITEM_SPIRE_ARMOR_TRIM_SMITHING_TEMPLATE,
     ITEM_SPYGLASS,
     ITEM_STONE_AXE,
+    ITEM_STONE_SPEAR,
     ITEM_STRAW_BED,
     ITEM_STRING,
     ITEM_SUSPICIOUS_STEW,
@@ -185,8 +188,10 @@ enum Item {
     NUM_ITEMS
 };
 
+/// Gets the global `Item` id for a namespaced item name, or ITEM_UNKNOWN.
 int item_name2global_id(const char* name);
 
+/// Gets the namespaced item name for the given version, or NULL for an unknown id.
 const char* global_id2item_name(int global_id, int mc);
 
 #endif //ITEMS_H

@@ -159,7 +159,7 @@ static void create_loot_functions() {
     create_set_count(&(loot_pool__3->loot_functions[1]), 2, 7);
     create_set_count(&(loot_pool__3->loot_functions[2]), 1, 3);
     create_set_count(&(loot_pool__3->loot_functions[3]), 1, 3);
-    create_enchant_randomly(&(loot_pool__3->loot_functions[4]), MC_1_19_2, get_item_type("minecraft:book"), 0);
+    create_enchant_randomly(&(loot_pool__3->loot_functions[4]), MC_1_19_2, get_item_type("minecraft:book"), 1);
     LootPool* loot_pool__4 = &(context.loot_pools[4]);
     create_skip_calls(&(loot_pool__4->loot_functions[0]), 1);
 }

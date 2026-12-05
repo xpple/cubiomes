@@ -75,8 +75,9 @@ void xPerlinInit(PerlinNoise *__restrict noise, Xoroshiro *__restrict xr)
     noise->t2 = d2*d2*d2 * (d2 * (d2*6.0-15.0) + 10.0);
 }
 
-double samplePerlin(const PerlinNoise *noise, double d1, double d2, double d3,
-        double yamp, double ymax)
+ATTR(hot, always_inline)
+static inline double samplePerlinInternal(const PerlinNoise *noise, double d1, double d2, double d3,
+        double yamp, double ymax, double yshift)
 {
     uint8_t h1, h2, h3;
     double t1, t2, t3;
@@ -113,7 +114,7 @@ double samplePerlin(const PerlinNoise *noise, double d1, double d2, double d3,
     if (yamp)
     {
         double yclamp = ymax >= 0.0 && ymax < d2 ? ymax : d2;
-        d2 -= floor(yclamp / yamp) * yamp;
+        d2 -= floor(yclamp / yamp + yshift) * yamp;
     }
 
     const uint8_t *idx = noise->d;
@@ -174,6 +175,18 @@ double samplePerlin(const PerlinNoise *noise, double d1, double d2, double d3,
     l5 = lerp(t2, l5, l7);
 
     return lerp(t3, l1, l5);
+}
+
+double samplePerlin(const PerlinNoise *noise, double d1, double d2, double d3,
+        double yamp, double ymax)
+{
+    return samplePerlinInternal(noise, d1, d2, d3, yamp, ymax, 0.0);
+}
+
+double samplePerlin117(const PerlinNoise *noise, double d1, double d2, double d3,
+        double yamp, double ymax)
+{
+    return samplePerlinInternal(noise, d1, d2, d3, yamp, ymax, (double)1.0e-7f);
 }
 
 static
@@ -305,7 +318,7 @@ void octaveInit(OctaveNoise *noise, uint64_t *seed, PerlinNoise *octaves,
     int i;
     int end = omin+len-1;
     double persist = 1.0 / ((1LL << len) - 1.0);
-    double lacuna = pow(2.0, end);
+    double lacuna = ldexp(1.0, end);
 
     if (len < 1 || end > 0)
     {
@@ -346,7 +359,7 @@ void xOctaveLegacyInit(OctaveNoise *noise, Xoroshiro *xr, PerlinNoise *octaves, 
     int i;
     int end = omin+len-1;
     double persist = 1.0 / ((1LL << len) - 1.0);
-    double lacuna = pow(2.0, end);
+    double lacuna = ldexp(1.0, end);
 
     if (len < 1 || end > 0)
     {
@@ -539,17 +552,6 @@ void doublePerlinInit(DoublePerlinNoise *noise, uint64_t *seed,
     octaveInit(&noise->octB, seed, octavesB, omin, len);
 }
 
-/**
- * Sets up a DoublePerlinNoise generator (MC 1.18+).
- * @noise:      Object to be initialized
- * @xr:         Xoroshiro random object
- * @octaves:    Octaves buffer, size has to be 2x (# non-zeros in amplitudes)
- * @amplitudes: Octave amplitude, needs at least one non-zero
- * @omin:       First octave
- * @len:        Length of amplitudes array
- * @nmax:       Number of octaves available in buffer (can be <=0 to ignore)
- * @return Number of octaves used (see octaves buffer size).
- */
 int xDoublePerlinInit(DoublePerlinNoise *noise, Xoroshiro *xr,
         PerlinNoise *octaves, const double *amplitudes, int omin, int len, int nmax)
 {
@@ -586,4 +588,3 @@ double sampleDoublePerlin(const DoublePerlinNoise *noise,
 
     return v * noise->amplitude;
 }
-

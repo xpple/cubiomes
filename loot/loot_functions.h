@@ -208,7 +208,7 @@ STRUCT(MobEffect) {
     const int is_instantaneous;
 };
 
-extern const struct MobEffect MOB_EFFECTS[EFFECT_NUM];
+extern const MobEffect MOB_EFFECTS[EFFECT_NUM];
 
 STRUCT(MobEffectEntry) {
     const MobEffect *mob_effect;
@@ -225,7 +225,7 @@ STRUCT(Potion) {
     const char *potion_name;
     const int potion;
     const int mob_effect_count;
-    const MobEffectInstance mob_effects[2]; // 2 is the max currently
+    const MobEffectInstance mob_effects[2]; ///< 2 is the max currently
 };
 
 extern const struct Potion POTIONS[POTION_NUM];
@@ -242,7 +242,7 @@ struct ItemStack {
     int count;
 
     int enchantment_count;
-    EnchantInstance enchantments[16]; // 12 is the theoretical maximum for 1.17 and below, 16 should be safe for all versions
+    EnchantInstance enchantments[16]; ///< 12 is the theoretical maximum for 1.17 and below, 16 should be safe for all versions
 
     MobEffectInstance mob_effect;
 };
@@ -250,11 +250,11 @@ struct ItemStack {
 // ----------------------------------------------------------------------------------------
 
 STRUCT(LootItemCondition) {
-    // condition function
+    /// condition function
     int (*fun)(RandomSource* rand, const void* params);
-    // pointer to the param array used by the function
+    /// pointer to the param array used by the function
     const void* params;
-    // predefined params
+    /// predefined params
     float params_float[1];
 };
 
@@ -262,27 +262,28 @@ void create_random_chance(LootItemCondition* lic, float chance);
 void create_location_predicate(LootItemCondition* lic, const int* biomes, int list_length);
 void create_no_op_condition(LootItemCondition* lic);
 
-typedef int (*RollCountFunction)(RandomSource*, const int, const int);
+typedef int (*RollCountFunction)(RandomSource*, int, int);
 
 STRUCT(LootFunction) {
-    // actual function pointer
+    /// actual function pointer
     void (*fun)(RandomSource* rand, ItemStack* is, const void* params);
-    // pointer to the param array used by the function
+    /// pointer to the param array used by the function
     const void* params;
 
     // predefined function parameter arrays
-    int params_int[2];          // for simple functions
-    int* varparams_int;         // for enchantRandomly
-    int** varparams_int_arr;    // for enchantWithLevels
-    int varparams_int_arr_size; // for cleaning up after enchantWithLevels
+    int params_int[2];          ///< for simple functions
+    int* varparams_int;         ///< for enchantRandomly
+    int** varparams_int_arr;    ///< for enchantWithLevels
+    int varparams_int_arr_size; ///< for cleaning up after enchantWithLevels
 };
 
 // ----------------------------------------------------------------------------------------
 // Roll count choice functions
 
-static inline int roll_count_constant(RandomSource*, const int min, int unused_)
+static inline int roll_count_constant(RandomSource* unused1_, const int min, int unused2_)
 {
-    (void)(unused_); // Unused
+    (void)(unused1_); // Unused
+    (void)(unused2_); // Unused
     return min;
 }
 
@@ -295,20 +296,20 @@ static inline int roll_count_uniform(RandomSource* rand, const int min, const in
 // ----------------------------------------------------------------------------------------
 // Loot function initializers
 
-void create_set_count(LootFunction* lf, const int min, const int max);
-void create_set_effect(LootFunction* lf, const int count, const MobEffectEntry mobEffects[]);
+void create_set_count(LootFunction* lf, int min, int max);
+void create_set_effect(LootFunction* lf, int count, const MobEffectEntry mobEffects[]);
 void create_set_potion(LootFunction* lf, const Potion *potion);
 void create_set_damage(LootFunction* lf);
-void create_skip_calls(LootFunction* lf, const int skip_count);
+void create_skip_calls(LootFunction* lf, int skip_count);
 void create_no_op(LootFunction* lf);
-void create_enchant_randomly_one_enchant(LootFunction* lf, const Enchantment enchantment);
-void create_enchant_randomly_list(LootFunction* lf, const Enchantment* list, const int list_length);
-void create_enchant_randomly(LootFunction* lf, const int version, const ItemType item, const int isTreasure);
-void create_enchant_randomly_tag(LootFunction* lf, const int version, const ItemType item, const char* tag, const int allowTreasure);
-void create_enchant_with_levels(LootFunction* lf, const int version, const char* item_name, const ItemType item_type, const int min_level, const int max_level, const int isTreasure);
-void create_enchant_with_levels_tag(LootFunction* lf, const int version, const char* item_name, const ItemType item_type, const int min_level, const int max_level, const char* tag, const int allowTreasure);
-void create_set_enchantments(LootFunction* lf, const Enchantment* enchantments, const int* levels, const int list_length);
-const char* get_enchantment_name(const Enchantment enchantment);
+void create_enchant_randomly_one_enchant(LootFunction* lf, Enchantment enchantment);
+void create_enchant_randomly_list(LootFunction* lf, const Enchantment* list, int list_length);
+void create_enchant_randomly(LootFunction* lf, int version, ItemType item, int isTreasure);
+void create_enchant_randomly_tag(LootFunction* lf, int version, ItemType item, const char* tag, int allowTreasure);
+void create_enchant_with_levels(LootFunction* lf, int version, const char* item_name, ItemType item_type, int min_level, int max_level, int isTreasure);
+void create_enchant_with_levels_tag(LootFunction* lf, int version, const char* item_name, ItemType item_type, int min_level, int max_level, const char* tag, int allowTreasure);
+void create_set_enchantments(LootFunction* lf, const Enchantment* enchantments, const int* levels, int list_length);
+const char* get_enchantment_name(Enchantment enchantment);
 
 // test TODO remove
 void test_enchant_vec();

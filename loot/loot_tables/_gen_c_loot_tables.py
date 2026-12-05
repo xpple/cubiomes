@@ -263,7 +263,10 @@ def parse_loot_table(version: str, json_pools) -> LootTableContext:
         min_rolls, max_rolls, roll_count_function = parse_pool_rolls(json_pool["rolls"])
 
         conditions: list[LootItemCondition] = []
-        for condition_json in json_pool.get("conditions", []):
+        json_conditions = json_pool.get("conditions", json_pool.get("condition", []))
+        if isinstance(json_conditions, dict):
+            json_conditions = [json_conditions]
+        for condition_json in json_conditions:
             conditions.append(parse_item_condition(condition_json))
 
         pool_loot_functions: list[LootFunction] = []
@@ -310,7 +313,7 @@ def parse_loot_table(version: str, json_pools) -> LootTableContext:
 
 
 def parse_item_condition(json_condition_entry) -> LootItemCondition:
-    json_condition = json_condition_entry["condition"]
+    json_condition = json_condition_entry.get("condition", json_condition_entry.get("type"))
     if json_condition.startswith('minecraft:'):
         json_condition = json_condition[len('minecraft:'):]
     if json_condition == 'random_chance':
@@ -384,7 +387,8 @@ def parse_loot_function(json_function_entry, entry_name: str | None) -> LootFunc
     if json_function == 'enchant_randomly':
         assert entry_name is not None
         enchantments = json_function_entry.get("enchantments", json_function_entry.get("options", None))
-        treasure = json_function_entry.get("treasure", False)
+        # old enchant_randomly included treasure enchantments
+        treasure = json_function_entry.get("treasure", True)
         return EnchantRandomlyFunction(enchantments, entry_name, bool(treasure))
     if json_function == 'enchant_with_levels':
         assert entry_name is not None
