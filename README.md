@@ -1,44 +1,62 @@
 # cubiomes
 
-Cubiomes is a standalone library, written in C, that mimics the biome and feature generation of *Minecraft: Java Edition*.
-It is intended as a powerful tool to devise very fast, custom seed-finding applications and large-scale map viewers with minimal memory usage.
+Cubiomes is a standalone library, written in C, that mimics the biome and feature generation of *Minecraft: Java Edition*. It is intended as a powerful tool to devise very fast, custom seedfinding applications and large-scale map viewers with minimal memory usage.
 
 ## Relationship to upstream
 
-This project is an active fork of [Cubiomes by Cubitect](https://github.com/Cubitect/cubiomes). I will add features to it as I need them. Some of the features I have added, I have also opened PRs for. Others are outside the scope of Cubiomes as indicated by Cubitect. For example, he has said that things like chest loot are not within Cubiomes' scope. These features will just be maintained in this repository. You can see all my PRs [here](https://github.com/Cubitect/cubiomes/issues?q=is%3Apr%20author%3Axpple).
+This project is an active fork of [Cubiomes by Cubitect](https://github.com/Cubitect/cubiomes). I have opened several pull requests with additions and fixes to upstream, but it seems it has unfortunately been abandoned. This fork now independently continues development.
 
-Below is a list of all the major additions:
+If you are looking for an up-to-date version of [Cubiomes Viewer](https://github.com/Cubitect/cubiomes-viewer) that uses this library, these two exist:
 
-- Up-to-date biome generation.
-- Ore generation (1.13+).
-- Ore vein generation (1.18+).
-- Stronghold generation (1.8+).
-- Mineshaft generation (b1.8+).
-- Abandoned camp generation (26.3+).
-- Structure loot support (1.13+). At the time of writing, the following structures are supported: Bastions (limited), Buried Treasures, Desert Pyramids, End Cities, Igloos, Jungle Temples, Nether Fortresses, Ocean Ruins, Pillager Outposts, Ruined Portals (OW/NE), Shipwrecks, Strongholds, Mineshafts and Abandoned Camps.
-- Fast Xoroshiro128++ state advancement.
-- Canyon/cave carvers (1.13+).
-- Terrain generation (1.14+).
-- Various bug fixes.
+- https://github.com/MinecraftAtHome/cubiomes-viewer
+- https://github.com/SunnySlopes/cubiomes-viewer
 
-MSVC is **not** supported for this fork. Please use MinGW, UCRT64, Clang, or GCC.
+I dropped support for Make in favour of CMake. Additionally, if you are on Windows, please use MinGW, UCRT64, Clang, or GCC to compile the project. MSVC is **not** supported. If you have questions about this, feel free to send me a message request on Discord (handle: `xpple`).
 
 ## Java bindings
-I have set up the automatic creation of Java bindings based on commits to the master branch. See the [java-bindings](https://github.com/xpple/cubiomes/tree/java-bindings) branch for more information.
 
-#### Cubiomes-Viewer
+I have set up the automatic creation of Java bindings based on commits to the master branch. The Java bindings are [published to Maven Central](https://central.sonatype.com/artifact/dev.xpple/cubiomes) and support all major operating systems and CPU architectures. See the [java-bindings](https://github.com/xpple/cubiomes/tree/java-bindings) branch for more information.
 
-If you want to get started without coding, there is a [graphical application](https://github.com/Cubitect/cubiomes-viewer) based on the upstream version of this library.
+## Features
 
+Below is a list of all the major features in this library:
 
-#### Audience
+- Biome generation (b1.7+).
+- Terrain generation (1.14+).
+- Canyon/cave carvers (1.13+).
+- Structure placements and properties (b1.8+).
+- Ore generation (1.13+).
+- [Ore vein](https://minecraft.wiki/w/Ore_vein) generation (1.18+).
+- Structure piece and loot generation (loot generation only for 1.13+):
+  - Mineshaft generation (b1.8+).
+  - Fortress generation (1.0+).
+  - Stronghold generation and portal eye count (including eye count).
+  - End city generation (1.9+).
+  - Ocean ruin generation (1.13+).
+  - Abandoned camp generation (26.3+).
+- Structure loot generation (1.13+, excluding the above list): Bastions (limited), Buried Treasures, Desert Pyramids, Igloos, Jungle Temples, Pillager Outposts, Ruined Portals (OW/NE) and Shipwrecks.
+- Arbitrary loot table support, including support for [random sequences](https://minecraft.wiki/w/Random_sequence_format).
+- Fast Xoroshiro128++ state advancement.
+
+There are many more features than the above, if you need something, chances are it is supported.
+
+## Audience
 
 You should be familiar with the C programming language. A basic understanding of the Minecraft biome generation process would also be helpful.
 
+I have made an effort to document the code with Doxygen comments, but the best documentation remains the code itself.
+
+## API and ABI stability
+
+I unfortunately do not offer any API and ABI stability guarantees. I try to avoid breaking things unnecessarily, but in general the changing nature of Minecraft versions requires me to make breaking changes. This means that you should keep a few things in mind:
+
+- Never rely on the stability of the values of enum constants. Serialise and deserialise using string representations. Usually bit flags are an exception.
+- Pin cubiomes to a fixed commit. When updating, check for changes and recompile everything.
+- Compile your application with `-fwrapv` and at least `-Wall -Wextra`.
 
 ## Getting Started
 
-This section is meant to give you a quick starting point with small example programs if you want to use this library to find your own biome-dependent features.
+This section is meant to give you a quick starting point with small example programs if you want to use this library to find your own biome-dependent features. You can also have a look at the [`tests`](https://github.com/xpple/cubiomes/tree/master/tests) directory for some more examples.
 
 All terminal commands seen below are for Unix/Linux systems; Windows is similar, barring some minor adjustments.
 
@@ -81,18 +99,22 @@ int main()
 }
 ```
 
-You can compile this code by creating a shared library (`libcubiomes.so`, `libcubiomes.dylib` or `cubiomes.dll` depending on your OS) or an archive (`libcubiomes_static.a`) using the CMake build script:
+You can compile this code by creating a shared library (`libcubiomes.so`, `libcubiomes.dylib` or `cubiomes.dll` depending on your OS) or an archive (`(lib)cubiomes_static.a`) using the CMake build script:
+
 ```shell
 $ cd cubiomes
 $ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 $ cmake --build build
 ```
+
 Then you can compile your program, while linking the archive or shared library, using either of the following commands.
+
 ```shell
 $ gcc find_biome_at.c -Lbuild -Wl,-rpath,build -lcubiomes -O3 -Wall -Wextra -fwrapv -lm # dynamic
 $ gcc find_biome_at.c -Lbuild -lcubiomes_static -O3 -Wall -Wextra -fwrapv -lm # static
 ```
-Both commands assume that your source code is saved as `find_biome_at.c` in the Cubiomes working directory. If your makefile is configured to use pthreads, you may also need to add the `-lpthread` option for the compiler.
+
+Both commands assume that your source code is saved as `find_biome_at.c` in the Cubiomes working directory.
 
 The option `-fwrapv` enforces two's complement for signed integer overflow, which is otherwise undefined behavior. It is not really necessary for this example, but it is a common pitfall when dealing with code that emulates the behavior of Java.
 
@@ -161,13 +183,11 @@ int main()
 }
 ```
 
-
 ### Structure Generation
 
 The generation of structures can usually be regarded as a two-stage process: generation attempts and biome checks. For most structures, Minecraft divides the world into a grid of regions (usually 32x32 chunks) and performs one generation attempt in each. We can use `getStructurePos()` to get the position of such a generation attempt, and then test whether a structure will actually generate there with `isViableStructurePos()`; however, this is more expensive to compute (requiring many microseconds instead of nanoseconds).
 
-Note: some structures (in particular desert pyramids, jungle temples, and woodland mansions) in 1.18 no longer depend solely on the biomes and can also fail to generate based on the surface height near the generation attempt. Unfortunately, cubiomes does not provide block-level world generation and cannot check for this, and may therefore yield false positive positions. Support for an approximation of the surface height might be added in the future to improve accuracy.
-
+Note: some structures (in particular desert pyramids, jungle temples, and woodland mansions) in 1.18 no longer depend solely on the biomes and can also fail to generate based on the surface height near the generation attempt. Currently, cubiomes does not do these block-level world generation checks, and may therefore yield false positive positions. See also [#19](https://github.com/xpple/cubiomes/issues/19).
 
 ```C
 // find a seed with a certain structure at the origin chunk
@@ -212,12 +232,11 @@ int main()
 }
 ```
 
-#### Quad-Witch-Huts
+### Quad-Witch-Huts
 
 A commonly desired feature is Quad-Witch-Huts or similar multi-structure clusters. To test for these types of seeds, we can look a little deeper into how the generation attempts are determined. Notice that the positions depend only on the structure type, region coordinates, and the lower 48 bits of the seed. Also, once we have found a seed with the desired generation attempts, we can move them around by transforming the 48-bit seed using `moveStructure()`. This means there is a set of seed bases that can function as a starting point to generate all other seeds with similar structure placement.
 
 The function `searchAll48()` can be used to find a complete set of 48-bit seed bases for a custom criterion. Given that in general, it can take a very long time to check all 2^48 seeds (days or weeks), the function provides some functionality to save the results to disk which can be loaded again using `loadSavedSeeds()`. Luckily, it is possible in some cases to reduce the search space even further: for Swamp Huts and structures with a similar structure configuration, there are only a handful of constellations where the structures are close enough together to run simultaneously. Conveniently, these constellations differ uniquely at the lower 20 bits. (This is hard to prove, or at least I haven't found a rigorous proof that doesn't rely on brute forcing.) By specifying a list of lower 20-bit values, we can reduce the search space to the order of 2^28, which can be checked in a reasonable amount of time.
-
 
 ```C
 // find seeds with a quad-witch-hut about the origin
@@ -290,10 +309,9 @@ int main()
 }
 ```
 
-#### Strongholds and Spawn
+### Strongholds and Spawn
 
 Strongholds, as well as the world spawn point, actually search until they find a suitable location, rather than checking a single spot like most other structures. This causes them to be particularly slow to find. Furthermore, the positions of strongholds have to be generated in a certain order, which can be done in iteratively with `initFirstStronghold()` and `nextStronghold()`. For the world spawn, the exact coordinate is found after a search for a grass or podzol block prior to 1.18, or for any top-solid nonwaterlogged block in 1.18+. This library cannot model individual blocks, so the search relies on heuristics such as biomes and climate-dependent world heights. Alternatively, we can simply use `estimateSpawn()` and terminate the search after the first biome/climate check under the assumption that grass/a top-solid nonwaterlogged block is nearby.
-
 
 ```C
 // find spawn and the first N strongholds
@@ -331,6 +349,3 @@ int main()
     return 0;
 }
 ```
-
-
-
