@@ -508,17 +508,17 @@ static void init_entry_functions(const cJSON* entry_data, LootPool* pool, const 
     if (functions_field == NULL)
         return;
 
+    const int entry_item = pool->entry_to_item[entry_id];
+    if (entry_item < 0)
+        return; // empty or subtable entry
+    const char* entry_item_name = ctx->item_names[entry_item];
+
     cJSON *wrapper = NULL;
     if (cJSON_IsObject(functions_field)) {
         wrapper = cJSON_CreateArray();
         cJSON_AddItemReferenceToArray(wrapper, functions_field);
         functions_field = wrapper;
     }
-
-    const int entry_item = pool->entry_to_item[entry_id];
-    const char* entry_item_name = entry_item == -1 ? NULL : ctx->item_names[entry_item];
-    if (entry_item_name == NULL)
-        return; // empty entry
 
     int findex = pool->entry_functions_index[entry_id];
     int fcount = pool->entry_functions_count[entry_id];
@@ -636,7 +636,8 @@ static int init_loot_pool(const cJSON* pool_data, const int pool_id, LootTableCo
 
     // second pass: initialize loot functions
     int function_count = last_ix < 0 ? 0 : pool->entry_functions_index[last_ix] + pool->entry_functions_count[last_ix];
-    pool->loot_functions = (LootFunction*)malloc(function_count * sizeof(LootFunction));
+    // use calloc to make skipped slots safe to free()
+    pool->loot_functions = (LootFunction*)calloc(function_count, sizeof(LootFunction));
     if (function_count > 0 && pool->loot_functions == NULL)
         return -1; // FIXME add logging
 
@@ -1014,7 +1015,7 @@ void free_loot_table(const LootTableContext* context)
     free(context->global_item_ids);
 
     // free unresolved subtable names
-    for (int i = 0; i < context->unresolved_subtable_count; i++)
+    for (int i = context->subtable_count; i < context->subtable_count + context->unresolved_subtable_count; i++)
         if (context->unresolved_subtable_names[i] != NULL)
             free(context->unresolved_subtable_names[i]);
 
