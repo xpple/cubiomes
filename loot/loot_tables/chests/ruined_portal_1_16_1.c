@@ -15,11 +15,13 @@ static int global_item_ids[25] = {ITEM_OBSIDIAN, ITEM_FLINT, ITEM_IRON_NUGGET, I
 static LootItemCondition conditions__0[0];
 static int precomputed_loot__0[398] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 16, 16, 16, 16, 16, 17, 17, 17, 17, 17, 18, 18, 18, 18, 18, 19, 19, 19, 19, 19, 20, 20, 20, 20, 20, 21, 21, 21, 21, 21, 22, 23, 24};
 static int entry_to_item__0[25] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24};
+static int entry_conditions_count__0[25] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+static int entry_conditions_index__0[25] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 static int entry_functions_count__0[25] = {1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1};
 static int entry_functions_index__0[25] = {0, 1, 2, 3, 3, 3, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 14, 14, 15, 15, 16, 16, 16};
 static LootFunction loot_functions__0[17];
 static const LootPool ruined_portal_1_16_1__0 = {
-    .condition_count = 0,
+    .pool_condition_count = 0,
     .conditions = conditions__0,
     .min_rolls = 4,
     .max_rolls = 8,
@@ -28,6 +30,8 @@ static const LootPool ruined_portal_1_16_1__0 = {
     .total_weight = 398,
     .precomputed_loot = precomputed_loot__0,
     .entry_to_item = entry_to_item__0,
+    .entry_conditions_index = entry_conditions_index__0,
+    .entry_conditions_count = entry_conditions_count__0,
     .entry_functions_count = entry_functions_count__0,
     .entry_functions_index = entry_functions_index__0,
     .loot_functions = loot_functions__0,
@@ -53,15 +57,15 @@ static void create_loot_functions() {
     create_set_count(&(loot_pool__0->loot_functions[1]), 1, 4);
     create_set_count(&(loot_pool__0->loot_functions[2]), 9, 18);
     create_set_count(&(loot_pool__0->loot_functions[3]), 4, 24);
-    create_enchant_randomly(&(loot_pool__0->loot_functions[4]), MC_1_16_1, get_item_type("minecraft:golden_sword"), 0);
-    create_enchant_randomly(&(loot_pool__0->loot_functions[5]), MC_1_16_1, get_item_type("minecraft:golden_axe"), 0);
-    create_enchant_randomly(&(loot_pool__0->loot_functions[6]), MC_1_16_1, get_item_type("minecraft:golden_hoe"), 0);
-    create_enchant_randomly(&(loot_pool__0->loot_functions[7]), MC_1_16_1, get_item_type("minecraft:golden_shovel"), 0);
-    create_enchant_randomly(&(loot_pool__0->loot_functions[8]), MC_1_16_1, get_item_type("minecraft:golden_pickaxe"), 0);
-    create_enchant_randomly(&(loot_pool__0->loot_functions[9]), MC_1_16_1, get_item_type("minecraft:golden_boots"), 0);
-    create_enchant_randomly(&(loot_pool__0->loot_functions[10]), MC_1_16_1, get_item_type("minecraft:golden_chestplate"), 0);
-    create_enchant_randomly(&(loot_pool__0->loot_functions[11]), MC_1_16_1, get_item_type("minecraft:golden_helmet"), 0);
-    create_enchant_randomly(&(loot_pool__0->loot_functions[12]), MC_1_16_1, get_item_type("minecraft:golden_leggings"), 0);
+    create_enchant_randomly(&(loot_pool__0->loot_functions[4]), MC_1_16_1, get_item_type("minecraft:golden_sword"), 1);
+    create_enchant_randomly(&(loot_pool__0->loot_functions[5]), MC_1_16_1, get_item_type("minecraft:golden_axe"), 1);
+    create_enchant_randomly(&(loot_pool__0->loot_functions[6]), MC_1_16_1, get_item_type("minecraft:golden_hoe"), 1);
+    create_enchant_randomly(&(loot_pool__0->loot_functions[7]), MC_1_16_1, get_item_type("minecraft:golden_shovel"), 1);
+    create_enchant_randomly(&(loot_pool__0->loot_functions[8]), MC_1_16_1, get_item_type("minecraft:golden_pickaxe"), 1);
+    create_enchant_randomly(&(loot_pool__0->loot_functions[9]), MC_1_16_1, get_item_type("minecraft:golden_boots"), 1);
+    create_enchant_randomly(&(loot_pool__0->loot_functions[10]), MC_1_16_1, get_item_type("minecraft:golden_chestplate"), 1);
+    create_enchant_randomly(&(loot_pool__0->loot_functions[11]), MC_1_16_1, get_item_type("minecraft:golden_helmet"), 1);
+    create_enchant_randomly(&(loot_pool__0->loot_functions[12]), MC_1_16_1, get_item_type("minecraft:golden_leggings"), 1);
     create_set_count(&(loot_pool__0->loot_functions[13]), 4, 12);
     create_set_count(&(loot_pool__0->loot_functions[14]), 4, 12);
     create_set_count(&(loot_pool__0->loot_functions[15]), 2, 8);

@@ -4,6 +4,8 @@
 #include "features/abandoned_camp.h"
 #include "features/end_city.h"
 #include "features/fortress.h"
+#include "features/mineshaft.h"
+#include "features/ocean_ruin.h"
 #include "features/stronghold.h"
 
 #include <stdio.h>
@@ -314,6 +316,17 @@ int getStructureSaltConfig(int structureType, int mc, int biome, StructureSaltCo
     ss_igloo_1192 =                                 {4,  3},
     ss_igloo_263 =                                  {4, 21},
 
+    ss_ocean_ruin_113 =                             {3,  8},
+    ss_ocean_ruin_1161 =                            {4,  9},
+    ss_ocean_ruin_cold_118 =                        {4,  9},
+    ss_ocean_ruin_warm_118 =                        {4, 10},
+    ss_ocean_ruin_cold_1192 =                       {4, 10},
+    ss_ocean_ruin_warm_1192 =                       {4, 11},
+    ss_ocean_ruin_cold_1194 =                       {4,  7},
+    ss_ocean_ruin_warm_1194 =                       {4,  8},
+    ss_ocean_ruin_cold_263 =                        {4, 25},
+    ss_ocean_ruin_warm_263 =                        {4, 26},
+
     ss_jungle_pyramid_113 =                         {3,  3},
     ss_jungle_pyramid_1161 =                        {4,  2},
     ss_jungle_pyramid_1194 =                        {4,  4},
@@ -370,6 +383,13 @@ int getStructureSaltConfig(int structureType, int mc, int biome, StructureSaltCo
     ss_stronghold_1192 =                            {4,  8},
     ss_stronghold_1194 =                            {4, 19},
     ss_stronghold_263 =                             {4, 37},
+
+    ss_mineshaft_113 =                              {2,  0},
+    ss_mineshaft_1161 =                             {3,  0},
+    ss_mineshaft_1194 =                             {3,  1},
+
+    ss_mineshaft_mesa_118 =                         {3,  1},
+    ss_mineshaft_mesa_1194 =                        {3,  2},
 
     ss_ruined_portal_nether_118 =                   {4, 24},
     ss_ruined_portal_nether_1192 =                  {4, 25},
@@ -439,6 +459,25 @@ int getStructureSaltConfig(int structureType, int mc, int biome, StructureSaltCo
         else if (mc < MC_26_3) *ssconf = ss_igloo_1192;
         else *ssconf = ss_igloo_263;
         return mc >= MC_1_13;
+    case Ocean_Ruin:
+        if (mc < MC_1_16_1) *ssconf = ss_ocean_ruin_113;
+        else if (mc < MC_1_18) *ssconf = ss_ocean_ruin_1161;
+        else if (mc < MC_1_19_2) {
+            *ssconf = biome == warm_ocean || biome == lukewarm_ocean ||
+            biome == deep_lukewarm_ocean || biome == deep_warm_ocean
+            ? ss_ocean_ruin_warm_118 : ss_ocean_ruin_cold_118;
+        }
+        else if (mc < MC_1_19_4) { // deep_warm_ocean was removed in 1.18
+            *ssconf = biome == warm_ocean || biome == lukewarm_ocean ||
+            biome == deep_lukewarm_ocean ? ss_ocean_ruin_warm_1192 : ss_ocean_ruin_cold_1192;
+        } else if (mc < MC_26_3) {
+            *ssconf = biome == warm_ocean || biome == lukewarm_ocean ||
+            biome == deep_lukewarm_ocean ? ss_ocean_ruin_warm_1194 : ss_ocean_ruin_cold_1194;
+        } else {
+            *ssconf = biome == warm_ocean || biome == lukewarm_ocean ||
+            biome == deep_lukewarm_ocean ? ss_ocean_ruin_warm_263 : ss_ocean_ruin_cold_263;
+        }
+        return mc >= MC_1_13;
     case Jungle_Pyramid:
         if (mc < MC_1_16_1) *ssconf = ss_jungle_pyramid_113;
         else if (mc < MC_1_19_4) *ssconf = ss_jungle_pyramid_1161;
@@ -503,6 +542,18 @@ int getStructureSaltConfig(int structureType, int mc, int biome, StructureSaltCo
         else if (mc < MC_1_19_4) *ssconf = ss_stronghold_1192;
         else if (mc < MC_26_3) *ssconf = ss_stronghold_1194;
         else *ssconf = ss_stronghold_263;
+        return mc >= MC_1_13;
+    case Mineshaft:
+        if (mc < MC_1_16_1) *ssconf = ss_mineshaft_113;
+        else if (mc < MC_1_18) *ssconf = ss_mineshaft_1161;
+        else if (mc < MC_1_19_4) {
+            if (getCategory(mc, biome) == mesa) *ssconf = ss_mineshaft_mesa_118;
+            else *ssconf = ss_mineshaft_1161;
+        }
+        else {
+            if (getCategory(mc, biome) == mesa) *ssconf = ss_mineshaft_mesa_1194;
+            else *ssconf = ss_mineshaft_1194;
+        }
         return mc >= MC_1_13;
     case Ruined_Portal_N:
         if (mc < MC_1_19_2) *ssconf = ss_ruined_portal_nether_118;
@@ -697,7 +748,11 @@ int getMineshafts(int mc, uint64_t seed, int cx0, int cz0, int cx1, int cz1,
             else
             {
                 skipNextN(&s, 1);
-                if unlikely(nextDouble(&s) < 0.004)
+                int isStart;
+                if (mc == MC_B1_8) isStart = nextInt(&s, 80) == 0;
+                else if (mc < MC_1_4) isStart = nextInt(&s, 100) == 0;
+                else isStart = nextDouble(&s) < (mc < MC_1_7 ? 0.01 : 0.004);
+                if unlikely(isStart)
                 {
                     int d = i;
                     if (-i > d) d = -i;
@@ -1407,7 +1462,7 @@ Pos getSpawn(const Generator *g)
         return spawn;
 
     SurfaceNoise sn;
-    initSurfaceNoise(&sn, DIM_OVERWORLD, g->seed);
+    initSurfaceNoise(&sn, DIM_OVERWORLD, g->seed, g->mc);
 
     if (g->mc <= MC_1_12)
     {
@@ -2535,6 +2590,10 @@ int getVariant(StructureVariant *r, int structType, int mc, uint64_t seed,
 
     switch (structType)
     {
+    case Ocean_Ruin:
+        r->biome = biomeID; // to determine cold/warm
+        return 1;
+
     case Village:
         if (mc <= MC_1_9)
             return 0;
@@ -3126,6 +3185,7 @@ int getStructurePieces(Piece *list, int n, int stype, StructureSaltConfig ssconf
         p->lootSeeds[0] = absNextLong(&rnd);
         return 1;
     }
+    case Ocean_Ruin: return getOceanRuinLoot(list, n, ssconf, sv, mc, seed, posX, posZ);
     case Shipwreck: {
         static const struct { const char *name; const int sx, sy, sz; const int chestCount; const char *lootTables[3]; const Pos chestPoses[3]; } sw_info[] = {
         {"shipwreck/with_mast", 9, 21, 28, 3, {"chests/shipwreck_supply", "chests/shipwreck_map", "chests/shipwreck_treasure"}, {(Pos) {4, 9}, (Pos) {5, 18}, (Pos) {6, 24}}},
@@ -3598,6 +3658,7 @@ int getStructurePieces(Piece *list, int n, int stype, StructureSaltConfig ssconf
         return count;
     }
     case Stronghold: return getStrongholdLoot(list, n, ssconf, mc, seed, posX >> 4, posZ >> 4);
+    case Mineshaft: return getMineshaftLoot(list, n, ssconf, mc, seed, posX >> 4, posZ >> 4);
     case Abandoned_Camp: return getAbandonedCampPieces(list, ssconf, sv, mc, seed, posX >> 4, posZ >> 4);
     // structures that have one piece and one chest
     case Treasure: {
@@ -6266,6 +6327,11 @@ static const int g_biome_para_range_263_diff[][13] = {
 {dappled_forest          ,  -4500,-1500, IMIN,-3500, -1900, IMAX,  IMIN, IMAX,  IMIN, IMAX,  -500, IMAX},
 {-1,0,0,0,0,0,0,0,0,0,0,0,0}};
 
+static const int g_biome_para_range_264_diff[][13] = {
+{ice_caves               ,  IMIN, IMAX,  IMIN, IMAX,  IMIN, IMAX,  IMIN, IMAX,  IMIN, IMAX,     0, IMAX},
+{-1,0,0,0,0,0,0,0,0,0,0,0,0}
+};
+
 /**
  * Gets the min/max parameter values within which a biome change can occur.
  */
@@ -6285,7 +6351,7 @@ const int *getBiomeParaExtremes(int mc)
     static const int extremes[] = {
         -4501, 5500,
         -3500, 6999,
-        -10500, 300,
+        -10500, 3001,
         -7799, 5500,
         1000, 10500, // depth has more dependencies
         -9333, 9333,
@@ -6303,6 +6369,14 @@ const int *getBiomeParaLimits(int mc, int id)
     if (mc <= MC_1_17)
         return NULL;
     int i;
+    if (mc > MC_26_3)
+    {
+        for (i = 0; g_biome_para_range_264_diff[i][0] != -1; i++)
+        {
+            if (g_biome_para_range_264_diff[i][0] == id)
+                return &g_biome_para_range_264_diff[i][1];
+        }
+    }
     if (mc > MC_26_2)
     {
         for (i = 0; g_biome_para_range_263_diff[i][0] != -1; i++)
@@ -6434,5 +6508,3 @@ int getLargestRec(int match, const int *ids, int sx, int sz, Pos *p0, Pos *p1)
     free(meta);
     return ret;
 }
-
-

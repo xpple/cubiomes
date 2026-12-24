@@ -2,6 +2,8 @@
 
 #include <string.h>
 
+#include "piece.h"
+
 // WARNING: Be wary of multiple evaluation.
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 // WARNING: Be wary of multiple evaluation.
@@ -63,7 +65,7 @@ static inline void updateGenerationStatus(StrongholdPieceEnv *env) {
     env->generationStopped = 1;
 }
 
-static inline Piece* hasCollision(StrongholdPieceEnv *env, Pos3 b0, Pos3 b1) {
+static inline Piece* hasCollision(const StrongholdPieceEnv *env, Pos3 b0, Pos3 b1) {
     int i, n = *env->n;
     for (i = 0; i < n; i++) {
         Piece *q = env->list + i;
@@ -197,7 +199,7 @@ L_box_end:;
     return 1;
 }
 
-static void extendStronghold(StrongholdPieceEnv *env, Piece *piece, int x, int y, int z, int facing) {
+static void extendStronghold(StrongholdPieceEnv *env, const Piece *piece, int x, int y, int z, int facing) {
     if (piece->depth > 50) {
         return;
     }
@@ -246,7 +248,7 @@ static void extendStronghold(StrongholdPieceEnv *env, Piece *piece, int x, int y
     addStrongholdPiece(env, SH_FILLER_CORRIDOR, x, y, z, depth, facing);
 }
 
-static void generateSmallDoorChildForward(StrongholdPieceEnv *env, Piece *piece, int offx, int offy) {
+static void generateSmallDoorChildForward(StrongholdPieceEnv *env, const Piece *piece, int offx, int offy) {
     // WEST and EAST are swapped on old versions
     switch (piece->rot) {
     case 0: // facing 2
@@ -265,7 +267,7 @@ static void generateSmallDoorChildForward(StrongholdPieceEnv *env, Piece *piece,
     }
 }
 
-static void generateSmallDoorChildLeft(StrongholdPieceEnv *env, Piece *piece, int offy, int offz) {
+static void generateSmallDoorChildLeft(StrongholdPieceEnv *env, const Piece *piece, int offy, int offz) {
     switch (piece->rot) {
     case 0:
     case 2:
@@ -279,7 +281,7 @@ static void generateSmallDoorChildLeft(StrongholdPieceEnv *env, Piece *piece, in
     }
 }
 
-static void generateSmallDoorChildRight(StrongholdPieceEnv *env, Piece *piece, int offy, int offz) {
+static void generateSmallDoorChildRight(StrongholdPieceEnv *env, const Piece *piece, int offy, int offz) {
     switch (piece->rot) {
     case 0:
     case 2:
@@ -293,7 +295,7 @@ static void generateSmallDoorChildRight(StrongholdPieceEnv *env, Piece *piece, i
     }
 }
 
-static void extendStrongholdPiece(StrongholdPieceEnv *env, Piece *piece) {
+static void extendStrongholdPiece(StrongholdPieceEnv *env, const Piece *piece) {
     switch (piece->type) {
     case SH_STRAIGHT:
         generateSmallDoorChildForward(env, piece, 1, 1);
@@ -479,51 +481,6 @@ int getStrongholdPieces(Piece *list, int n, int mc, uint64_t seed, int chunkX, i
     return *env.n;
 }
 
-static inline void rotPos(Pos3 bb0, Pos3 bb1, int *x, int *z, int rot) {
-    int posX, posZ;
-    switch (rot) {
-    case 0: posX = bb0.x + *x, posZ = bb1.z - *z; break;
-    case 1: posX = bb0.x + *z, posZ = bb0.z + *x; break;
-    case 2: posX = bb0.x + *x, posZ = bb0.z + *z; break;
-    case 3: posX = bb1.x - *z, posZ = bb0.z + *x; break;
-    default: UNREACHABLE();
-    }
-    *x = posX, *z = posZ;
-}
-
-static void generateBox(Piece *p, int cx, int cz, int x0, int y0, int z0, int x1, int y1, int z1, int skipAir, RandomSource *rnd) {
-    if (!skipAir) {
-        int w = x1 - x0 + 1;
-        int d = z1 - z0 + 1;
-        int h = y1 - y0 + 1;
-        int skips = w * d * h;
-        if (!(w == 1 || d == 1 || h == 1)) {
-            skips -= (w - 2) * (d - 2) * (h - 2);
-        }
-        absSkipN(rnd, skips);
-        return;
-    }
-
-    for (int y = y0; y <= y1; y++) {
-        for (int x = x0; x <= x1; x++) {
-            for (int z = z0; z <= z1; z++) {
-                int tx = x, tz = z;
-                rotPos(p->bb0, p->bb1, &tx, &tz, p->rot);
-                if (tx >= cx && tx < cx + 16 && tz >= cz && tz < cz + 16) {
-                    if (y == y0 || y == y1 || x == x0 || x == x1 || z == z0 || z == z1) {
-                        absNextFloat(rnd);
-                    }
-                }
-            }
-        }
-    }
-}
-
-ATTR(always_inline)
-static inline void generateMaybeBox(int x0, int y0, int z0, int x1, int y1, int z1, RandomSource *rnd) {
-    absSkipN(rnd, (y1-y0+1) * (x1-x0+1) * (z1-z0+1));
-}
-
 static const Pos eye_positions[] = {
     {4, 8},
     {5, 8},
@@ -541,9 +498,7 @@ static const Pos eye_positions[] = {
 
 int getStrongholdLoot(Piece *list, int n, StructureSaltConfig ssconf, int mc, uint64_t seed, int chunkX, int chunkZ) {
     int count = getStrongholdPieces(list, n, mc, seed, chunkX, chunkZ);
-    if (!count) {
-        return 0;
-    }
+
     const int legacy = mc <= MC_1_17;
     int minX = list->bb0.x;
     int minZ = list->bb0.z;
@@ -690,6 +645,7 @@ int getStrongholdLoot(Piece *list, int n, StructureSaltConfig ssconf, int mc, ui
                     // generateBox(p, cx, cz, 4, 2, 6, 6, 2, 7, 0, rnd);
                     // generateBox(p, cx, cz, 4, 3, 7, 6, 3, 7, 0, rnd);
 
+                    int twelveEyes = 1;
                     for (int j = 0; j < 12; j++) {
                         if (absNextFloat(&rnd) > 0.9F) {
                             Pos relPos = eye_positions[j];
@@ -697,6 +653,21 @@ int getStrongholdLoot(Piece *list, int n, StructureSaltConfig ssconf, int mc, ui
                             rotPos(p->bb0, p->bb1, &eyePosX, &eyePosZ, p->rot);
                             if (eyePosX >= cx && eyePosX < cx + 16 && eyePosZ >= cz && eyePosZ < cz + 16) {
                                 p->additionalData |= (1 << j);
+                            }
+                        } else {
+                            twelveEyes = 0;
+                        }
+                    }
+                    if (twelveEyes) {
+                        #pragma GCC unroll 2
+                        for (int lx = 4; lx <= 6; lx += 2) {
+                            #pragma GCC unroll 2
+                            for (int lz = 9; lz <= 11; lz += 2) {
+                                int eyePosX = lx, eyePosZ = lz;
+                                rotPos(p->bb0, p->bb1, &eyePosX, &eyePosZ, p->rot);
+                                if (eyePosX >= cx && eyePosX < cx + 16 && eyePosZ >= cz && eyePosZ < cz + 16) {
+                                    p->additionalData |= (1 << 12);
+                                }
                             }
                         }
                     }

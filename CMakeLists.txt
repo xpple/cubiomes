@@ -44,11 +44,14 @@ set(HEADERS
 	rng.h
 	util.h
 	quadbase.h
-	xrms.h
     features/abandoned_camp.h
 	features/end_city.h
 	features/fortress.h
+    features/mineshaft.h
+    features/ocean_ruin.h
 	features/ore.h
+	features/overworld_fossil.h
+	features/piece.h
 	features/stronghold.h
 	features/village.h
 	loot/items.h
@@ -61,6 +64,10 @@ set(HEADERS
 	loot/loot_tables/barrels/abandoned_camp_barrel_26_3.h
 	loot/loot_tables/chests/abandoned_camp_common_chest_26_3.h
 	loot/loot_tables/chests/abandoned_camp_secret_chest_26_3.h
+	loot/loot_tables/chests/abandoned_mineshaft_1_13.h
+	loot/loot_tables/chests/abandoned_mineshaft_1_17.h
+	loot/loot_tables/chests/abandoned_mineshaft_1_21_1.h
+	loot/loot_tables/chests/abandoned_mineshaft_26_2.h
 	loot/loot_tables/chests/bastion_bridge_1_16_1.h
 	loot/loot_tables/chests/bastion_bridge_1_16_5.h
 	loot/loot_tables/chests/bastion_bridge_1_20.h
@@ -82,6 +89,7 @@ set(HEADERS
 	loot/loot_tables/chests/end_city_treasure_1_21_9.h
 	loot/loot_tables/chests/end_city_treasure_1_21_11.h
 	loot/loot_tables/chests/igloo_chest_1_13.h
+	loot/loot_tables/chests/igloo_chest_26_4.h
 	loot/loot_tables/chests/jungle_temple_1_13.h
 	loot/loot_tables/chests/jungle_temple_1_14.h
 	loot/loot_tables/chests/jungle_temple_1_20.h
@@ -117,7 +125,10 @@ set(HEADERS
 	loot/loot_tables/chests/stronghold_corridor_1_21_9.h
 	loot/loot_tables/chests/stronghold_crossing_1_13.h
 	loot/loot_tables/chests/stronghold_library_1_13.h
+	loot/loot_tables/chests/stronghold_library_1_14.h
 	loot/loot_tables/chests/stronghold_library_1_20.h
+	loot/loot_tables/chests/stronghold_library_1_21_1.h
+	loot/loot_tables/chests/stronghold_library_1_21_11.h
 	loot/loot_tables/chests/trial_chambers/reward_1_21_1.h
 	loot/loot_tables/chests/trial_chambers/reward_common_1_21_1.h
     loot/loot_tables/chests/trial_chambers/reward_ominous_1_21_1.h
@@ -126,6 +137,17 @@ set(HEADERS
     loot/loot_tables/chests/trial_chambers/reward_ominous_unique_1_21_1.h
 	loot/loot_tables/chests/trial_chambers/reward_rare_1_21_1.h
 	loot/loot_tables/chests/trial_chambers/reward_unique_1_21_1.h
+	loot/loot_tables/chests/underwater_ruin_big_1_13.h
+	loot/loot_tables/chests/underwater_ruin_big_1_14.h
+	loot/loot_tables/chests/underwater_ruin_big_1_18.h
+	loot/loot_tables/chests/underwater_ruin_big_1_21_1.h
+	loot/loot_tables/chests/underwater_ruin_big_1_21_11.h
+	loot/loot_tables/chests/underwater_ruin_big_26_3.h
+	loot/loot_tables/chests/underwater_ruin_small_1_13.h
+	loot/loot_tables/chests/underwater_ruin_small_1_18.h
+	loot/loot_tables/chests/underwater_ruin_small_1_21_1.h
+	loot/loot_tables/chests/underwater_ruin_small_1_21_11.h
+	loot/loot_tables/chests/underwater_ruin_small_26_3.h
 	loot/cjson/cJSON.h
 )
 set(SOURCES
@@ -138,12 +160,16 @@ set(SOURCES
 	noise.c
 	terrainnoise.c
 	util.c
+	sin.c
+	xrms.c
 	quadbase.c
-	xradv.c
 	features/abandoned_camp.c
 	features/end_city.c
 	features/fortress.c
+    features/mineshaft.c
+    features/ocean_ruin.c
 	features/ore.c
+	features/overworld_fossil.c
 	features/stronghold.c
 	features/village.c
 	loot/items.c
@@ -154,6 +180,10 @@ set(SOURCES
 	loot/loot_tables/barrels/abandoned_camp_barrel_26_3.c
 	loot/loot_tables/chests/abandoned_camp_common_chest_26_3.c
 	loot/loot_tables/chests/abandoned_camp_secret_chest_26_3.c
+	loot/loot_tables/chests/abandoned_mineshaft_1_13.c
+	loot/loot_tables/chests/abandoned_mineshaft_1_17.c
+	loot/loot_tables/chests/abandoned_mineshaft_1_21_1.c
+	loot/loot_tables/chests/abandoned_mineshaft_26_2.c
 	loot/loot_tables/chests/bastion_bridge_1_16_1.c
 	loot/loot_tables/chests/bastion_bridge_1_16_5.c
 	loot/loot_tables/chests/bastion_bridge_1_20.c
@@ -175,6 +205,7 @@ set(SOURCES
 	loot/loot_tables/chests/end_city_treasure_1_21_9.c
 	loot/loot_tables/chests/end_city_treasure_1_21_11.c
 	loot/loot_tables/chests/igloo_chest_1_13.c
+	loot/loot_tables/chests/igloo_chest_26_4.c
 	loot/loot_tables/chests/jungle_temple_1_13.c
 	loot/loot_tables/chests/jungle_temple_1_14.c
 	loot/loot_tables/chests/jungle_temple_1_20.c
@@ -210,7 +241,10 @@ set(SOURCES
 	loot/loot_tables/chests/stronghold_corridor_1_21_9.c
 	loot/loot_tables/chests/stronghold_crossing_1_13.c
 	loot/loot_tables/chests/stronghold_library_1_13.c
+	loot/loot_tables/chests/stronghold_library_1_14.c
 	loot/loot_tables/chests/stronghold_library_1_20.c
+	loot/loot_tables/chests/stronghold_library_1_21_1.c
+	loot/loot_tables/chests/stronghold_library_1_21_11.c
 	loot/loot_tables/chests/trial_chambers/reward_1_21_1.c
 	loot/loot_tables/chests/trial_chambers/reward_common_1_21_1.c
     loot/loot_tables/chests/trial_chambers/reward_ominous_1_21_1.c
@@ -219,6 +253,17 @@ set(SOURCES
     loot/loot_tables/chests/trial_chambers/reward_ominous_unique_1_21_1.c
 	loot/loot_tables/chests/trial_chambers/reward_rare_1_21_1.c
 	loot/loot_tables/chests/trial_chambers/reward_unique_1_21_1.c
+	loot/loot_tables/chests/underwater_ruin_big_1_13.c
+	loot/loot_tables/chests/underwater_ruin_big_1_14.c
+	loot/loot_tables/chests/underwater_ruin_big_1_18.c
+	loot/loot_tables/chests/underwater_ruin_big_1_21_1.c
+	loot/loot_tables/chests/underwater_ruin_big_1_21_11.c
+	loot/loot_tables/chests/underwater_ruin_big_26_3.c
+	loot/loot_tables/chests/underwater_ruin_small_1_13.c
+	loot/loot_tables/chests/underwater_ruin_small_1_18.c
+	loot/loot_tables/chests/underwater_ruin_small_1_21_1.c
+	loot/loot_tables/chests/underwater_ruin_small_1_21_11.c
+	loot/loot_tables/chests/underwater_ruin_small_26_3.c
 	loot/cjson/cJSON.c
 )
 

@@ -15,11 +15,13 @@ static int global_item_ids[35] = {ITEM_DIAMOND_PICKAXE, ITEM_DIAMOND_SHOVEL, ITE
 static LootItemCondition conditions__0[0];
 static int precomputed_loot__0[89] = {0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10};
 static int entry_to_item__0[11] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+static int entry_conditions_count__0[11] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+static int entry_conditions_index__0[11] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 static int entry_functions_count__0[11] = {2, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1};
 static int entry_functions_index__0[11] = {0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12};
 static LootFunction loot_functions__0[13];
 static const LootPool bastion_other_1_16_5__0 = {
-    .condition_count = 0,
+    .pool_condition_count = 0,
     .conditions = conditions__0,
     .min_rolls = 1,
     .max_rolls = 1,
@@ -28,6 +30,8 @@ static const LootPool bastion_other_1_16_5__0 = {
     .total_weight = 89,
     .precomputed_loot = precomputed_loot__0,
     .entry_to_item = entry_to_item__0,
+    .entry_conditions_index = entry_conditions_index__0,
+    .entry_conditions_count = entry_conditions_count__0,
     .entry_functions_count = entry_functions_count__0,
     .entry_functions_index = entry_functions_index__0,
     .loot_functions = loot_functions__0,
@@ -35,11 +39,13 @@ static const LootPool bastion_other_1_16_5__0 = {
 static LootItemCondition conditions__1[0];
 static int precomputed_loot__1[20] = {0, 0, 1, 1, 2, 3, 4, 4, 5, 6, 6, 7, 7, 8, 9, 10, 11, 12, 13, 13};
 static int entry_to_item__1[14] = {11, 12, 13, 14, 15, 2, 17, 18, 19, 20, 21, 22, 13, 24};
+static int entry_conditions_count__1[14] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+static int entry_conditions_index__1[14] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 static int entry_functions_count__1[14] = {3, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1};
 static int entry_functions_index__1[14] = {0, 3, 4, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17};
 static LootFunction loot_functions__1[18];
 static const LootPool bastion_other_1_16_5__1 = {
-    .condition_count = 0,
+    .pool_condition_count = 0,
     .conditions = conditions__1,
     .min_rolls = 2,
     .max_rolls = 2,
@@ -48,6 +54,8 @@ static const LootPool bastion_other_1_16_5__1 = {
     .total_weight = 20,
     .precomputed_loot = precomputed_loot__1,
     .entry_to_item = entry_to_item__1,
+    .entry_conditions_index = entry_conditions_index__1,
+    .entry_conditions_count = entry_conditions_count__1,
     .entry_functions_count = entry_functions_count__1,
     .entry_functions_index = entry_functions_index__1,
     .loot_functions = loot_functions__1,
@@ -55,11 +63,13 @@ static const LootPool bastion_other_1_16_5__1 = {
 static LootItemCondition conditions__2[0];
 static int precomputed_loot__2[13] = {0, 0, 1, 2, 2, 3, 4, 5, 6, 7, 8, 8, 9};
 static int entry_to_item__2[10] = {25, 26, 27, 28, 29, 30, 31, 32, 33, 34};
+static int entry_conditions_count__2[10] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+static int entry_conditions_index__2[10] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 static int entry_functions_count__2[10] = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1};
 static int entry_functions_index__2[10] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
 static LootFunction loot_functions__2[10];
 static const LootPool bastion_other_1_16_5__2 = {
-    .condition_count = 0,
+    .pool_condition_count = 0,
     .conditions = conditions__2,
     .min_rolls = 3,
     .max_rolls = 4,
@@ -68,6 +78,8 @@ static const LootPool bastion_other_1_16_5__2 = {
     .total_weight = 13,
     .precomputed_loot = precomputed_loot__2,
     .entry_to_item = entry_to_item__2,
+    .entry_conditions_index = entry_conditions_index__2,
+    .entry_conditions_count = entry_conditions_count__2,
     .entry_functions_count = entry_functions_count__2,
     .entry_functions_index = entry_functions_index__2,
     .loot_functions = loot_functions__2,
@@ -90,10 +102,10 @@ static LootTableContext context = {
 static void create_loot_functions() {
     LootPool* loot_pool__0 = &(context.loot_pools[0]);
     create_set_count(&(loot_pool__0->loot_functions[0]), 1, 1);
-    create_enchant_randomly(&(loot_pool__0->loot_functions[1]), MC_1_16_5, get_item_type("minecraft:diamond_pickaxe"), 0);
+    create_enchant_randomly(&(loot_pool__0->loot_functions[1]), MC_1_16_5, get_item_type("minecraft:diamond_pickaxe"), 1);
     create_set_count(&(loot_pool__0->loot_functions[2]), 1, 1);
     create_skip_calls(&(loot_pool__0->loot_functions[3]), 1);
-    create_enchant_randomly(&(loot_pool__0->loot_functions[4]), MC_1_16_5, get_item_type("minecraft:crossbow"), 0);
+    create_enchant_randomly(&(loot_pool__0->loot_functions[4]), MC_1_16_5, get_item_type("minecraft:crossbow"), 1);
     create_set_count(&(loot_pool__0->loot_functions[5]), 1, 1);
     create_set_count(&(loot_pool__0->loot_functions[6]), 1, 1);
     create_set_count(&(loot_pool__0->loot_functions[7]), 10, 22);
@@ -105,12 +117,12 @@ static void create_loot_functions() {
     LootPool* loot_pool__1 = &(context.loot_pools[1]);
     create_skip_calls(&(loot_pool__1->loot_functions[0]), 1);
     create_set_count(&(loot_pool__1->loot_functions[1]), 1, 1);
-    create_enchant_randomly(&(loot_pool__1->loot_functions[2]), MC_1_16_5, get_item_type("minecraft:iron_sword"), 0);
+    create_enchant_randomly(&(loot_pool__1->loot_functions[2]), MC_1_16_5, get_item_type("minecraft:iron_sword"), 1);
     create_set_count(&(loot_pool__1->loot_functions[3]), 1, 1);
     create_set_count(&(loot_pool__1->loot_functions[4]), 1, 1);
     create_enchant_randomly_one_enchant(&(loot_pool__1->loot_functions[5]), get_enchantment_from_name("minecraft:soul_speed"));
     create_set_count(&(loot_pool__1->loot_functions[6]), 1, 1);
-    create_enchant_randomly(&(loot_pool__1->loot_functions[7]), MC_1_16_5, get_item_type("minecraft:golden_axe"), 0);
+    create_enchant_randomly(&(loot_pool__1->loot_functions[7]), MC_1_16_5, get_item_type("minecraft:golden_axe"), 1);
     create_set_count(&(loot_pool__1->loot_functions[8]), 1, 1);
     create_set_count(&(loot_pool__1->loot_functions[9]), 1, 1);
     create_set_count(&(loot_pool__1->loot_functions[10]), 1, 6);
