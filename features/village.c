@@ -115,7 +115,11 @@ static int createPiece(VillagePieceEnv *start, VillagePieceWeight *weight, int x
     case VILLAGE_FIELD_2:
         // wheat-only farms do not choose crops before 1.4
         if (start->generator->mc < MC_1_4) break;
-        skipNextN(&start->rng, type == VILLAGE_FIELD_1 ? 4 : 2);
+        if (type == VILLAGE_FIELD_1) {
+            skipNextN(&start->rng, 4);
+        } else {
+            skipNextN(&start->rng, 2);
+        }
         break;
     default: break;
     }

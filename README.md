@@ -29,8 +29,9 @@ Below is a list of all the major features in this library:
 - [Ore vein](https://minecraft.wiki/w/Ore_vein) generation (1.18+).
 - Structure piece and loot generation (loot generation only for 1.13+):
   - Mineshaft generation (b1.8+).
+  - Stronghold generation and portal eye count (b1.8+, including eye count).
+  - Village generation (b1.8+ including loot, <1.14).
   - Fortress generation (1.0+).
-  - Stronghold generation and portal eye count (including eye count).
   - End city generation (1.9+).
   - Ocean ruin generation (1.13+).
   - Abandoned camp generation (26.3+).
