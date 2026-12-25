@@ -96,7 +96,7 @@ static void getVillageBox(int x, int z, int type, int length, int facing, Pos3 *
 static int generateAndAddHousePiece(VillagePieceEnv *start, int x, int z, int dir, Piece *outPiece);
 static int generateAndAddRoadPiece(VillagePieceEnv *start, int x, int z, int dir);
 
-static int createPiece(VillagePieceEnv *start, VillagePieceWeight *weight, int x, int z, int dir, Piece *outPiece) {
+static int createPiece(VillagePieceEnv *start, const VillagePieceWeight *weight, int x, int z, int dir, Piece *outPiece) {
     int type = weight->pieceType;
     *outPiece = (Piece){0};
     outPiece->type = type;
@@ -438,9 +438,9 @@ static void generateBlacksmithChest(uint64_t *rng, int mc, VillageItemStack inve
     }
 }
 
-void getVillageBlacksmithInventory(const Piece *list, int count, int mc, uint64_t seed, VillageItemStack inventory[27]) {
+int getVillageBlacksmithInventory(const Piece *list, int count, int mc, uint64_t seed, VillageItemStack inventory[27]) {
     for (int i = 0; i < 27; i++) inventory[i] = (VillageItemStack){ITEM_AIR, 0};
-    if (mc < MC_1_1 || mc >= MC_1_14) return;
+    if (mc < MC_1_1 || mc >= MC_1_14) return 0;
     int chestX = 0, chestZ = 0;
     int foundBlacksmith = 0;
 
@@ -459,7 +459,7 @@ void getVillageBlacksmithInventory(const Piece *list, int count, int mc, uint64_
         }
     }
 
-    if (!foundBlacksmith) return;
+    if (!foundBlacksmith) return 0;
 
     int offset = mc < MC_1_13 ? 8 : 0;
     int chestChunkX = (chestX - offset) >> 4;
@@ -499,4 +499,5 @@ void getVillageBlacksmithInventory(const Piece *list, int count, int mc, uint64_
         setSeed(&popRng, lootSeed);
     }
     generateBlacksmithChest(&popRng, mc, inventory);
+    return 1;
 }

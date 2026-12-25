@@ -17,11 +17,11 @@ enum {
     VILLAGE_HALL,
     VILLAGE_FIELD_1,
     VILLAGE_FIELD_2,
-    VILLAGE_HOUSE_2,
+    VILLAGE_HOUSE_2, ///< blacksmith
     VILLAGE_HOUSE_3,
     VILLAGE_TORCH,
     VILLAGE_PIECE_COUNT,
-    VILLAGE_PIECES_MAX = 64 //< estimate
+    VILLAGE_PIECES_MAX = 64 ///< estimate
 };
 
 /// Generate pre-1.14 village pieces. The output array must hold at least
@@ -59,7 +59,8 @@ STRUCT(VillageItemStack) {
 /// \param mc the Minecraft version
 /// \param seed the world seed (lower 48 bits suffices)
 /// \param[out] inventory the chest inventory
-void getVillageBlacksmithInventory(const Piece *list, int count, int mc, uint64_t seed, VillageItemStack inventory[27]);
+/// \return 0 on error
+int getVillageBlacksmithInventory(const Piece *list, int count, int mc, uint64_t seed, VillageItemStack inventory[27]);
 
 #ifdef __cplusplus
 }
