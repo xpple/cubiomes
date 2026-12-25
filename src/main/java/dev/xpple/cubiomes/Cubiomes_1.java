@@ -14720,6 +14720,7 @@ class Cubiomes_1 extends Cubiomes$shared {
         public static final FunctionDescriptor DESC = FunctionDescriptor.of(
             Cubiomes.C_LONG,
             Cubiomes.C_POINTER,
+            Cubiomes.C_INT,
             Cubiomes.C_LONG,
             Cubiomes.C_INT,
             Cubiomes.C_INT
@@ -14733,7 +14734,7 @@ class Cubiomes_1 extends Cubiomes$shared {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * uint64_t getHouseList(int *houses, uint64_t seed, int chunkX, int chunkZ)
+     * uint64_t getHouseList(int *houses, int mc, uint64_t seed, int chunkX, int chunkZ)
      * }
      */
     public static FunctionDescriptor getHouseList$descriptor() {
@@ -14743,7 +14744,7 @@ class Cubiomes_1 extends Cubiomes$shared {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * uint64_t getHouseList(int *houses, uint64_t seed, int chunkX, int chunkZ)
+     * uint64_t getHouseList(int *houses, int mc, uint64_t seed, int chunkX, int chunkZ)
      * }
      */
     public static MethodHandle getHouseList$handle() {
@@ -14753,7 +14754,7 @@ class Cubiomes_1 extends Cubiomes$shared {
     /**
      * Address for:
      * {@snippet lang=c :
-     * uint64_t getHouseList(int *houses, uint64_t seed, int chunkX, int chunkZ)
+     * uint64_t getHouseList(int *houses, int mc, uint64_t seed, int chunkX, int chunkZ)
      * }
      */
     public static MemorySegment getHouseList$address() {
@@ -14762,16 +14763,16 @@ class Cubiomes_1 extends Cubiomes$shared {
 
     /**
      * {@snippet lang=c :
-     * uint64_t getHouseList(int *houses, uint64_t seed, int chunkX, int chunkZ)
+     * uint64_t getHouseList(int *houses, int mc, uint64_t seed, int chunkX, int chunkZ)
      * }
      */
-    public static long getHouseList(MemorySegment houses, long seed, int chunkX, int chunkZ) {
+    public static long getHouseList(MemorySegment houses, int mc, long seed, int chunkX, int chunkZ) {
         var mh$ = getHouseList.HANDLE;
         try {
             if (TRACE_DOWNCALLS) {
-                traceDowncall("getHouseList", houses, seed, chunkX, chunkZ);
+                traceDowncall("getHouseList", houses, mc, seed, chunkX, chunkZ);
             }
-            return (long)mh$.invokeExact(houses, seed, chunkX, chunkZ);
+            return (long)mh$.invokeExact(houses, mc, seed, chunkX, chunkZ);
         } catch (Error | RuntimeException ex) {
            throw ex;
         } catch (Throwable ex$) {
@@ -20407,6 +20408,258 @@ class Cubiomes_1 extends Cubiomes$shared {
            throw new AssertionError("should not reach here", ex$);
         }
     }
+    private static final int VILLAGE_WELL = (int)0L;
+    /**
+     * {@snippet lang=c :
+     * enum <anonymous>.VILLAGE_WELL = 0
+     * }
+     */
+    public static int VILLAGE_WELL() {
+        return VILLAGE_WELL;
+    }
+    private static final int VILLAGE_PATH = (int)1L;
+    /**
+     * {@snippet lang=c :
+     * enum <anonymous>.VILLAGE_PATH = 1
+     * }
+     */
+    public static int VILLAGE_PATH() {
+        return VILLAGE_PATH;
+    }
+    private static final int VILLAGE_HOUSE_4_GARDEN = (int)2L;
+    /**
+     * {@snippet lang=c :
+     * enum <anonymous>.VILLAGE_HOUSE_4_GARDEN = 2
+     * }
+     */
+    public static int VILLAGE_HOUSE_4_GARDEN() {
+        return VILLAGE_HOUSE_4_GARDEN;
+    }
+    private static final int VILLAGE_CHURCH = (int)3L;
+    /**
+     * {@snippet lang=c :
+     * enum <anonymous>.VILLAGE_CHURCH = 3
+     * }
+     */
+    public static int VILLAGE_CHURCH() {
+        return VILLAGE_CHURCH;
+    }
+    private static final int VILLAGE_HOUSE_1 = (int)4L;
+    /**
+     * {@snippet lang=c :
+     * enum <anonymous>.VILLAGE_HOUSE_1 = 4
+     * }
+     */
+    public static int VILLAGE_HOUSE_1() {
+        return VILLAGE_HOUSE_1;
+    }
+    private static final int VILLAGE_WOOD_HUT = (int)5L;
+    /**
+     * {@snippet lang=c :
+     * enum <anonymous>.VILLAGE_WOOD_HUT = 5
+     * }
+     */
+    public static int VILLAGE_WOOD_HUT() {
+        return VILLAGE_WOOD_HUT;
+    }
+    private static final int VILLAGE_HALL = (int)6L;
+    /**
+     * {@snippet lang=c :
+     * enum <anonymous>.VILLAGE_HALL = 6
+     * }
+     */
+    public static int VILLAGE_HALL() {
+        return VILLAGE_HALL;
+    }
+    private static final int VILLAGE_FIELD_1 = (int)7L;
+    /**
+     * {@snippet lang=c :
+     * enum <anonymous>.VILLAGE_FIELD_1 = 7
+     * }
+     */
+    public static int VILLAGE_FIELD_1() {
+        return VILLAGE_FIELD_1;
+    }
+    private static final int VILLAGE_FIELD_2 = (int)8L;
+    /**
+     * {@snippet lang=c :
+     * enum <anonymous>.VILLAGE_FIELD_2 = 8
+     * }
+     */
+    public static int VILLAGE_FIELD_2() {
+        return VILLAGE_FIELD_2;
+    }
+    private static final int VILLAGE_HOUSE_2 = (int)9L;
+    /**
+     * {@snippet lang=c :
+     * enum <anonymous>.VILLAGE_HOUSE_2 = 9
+     * }
+     */
+    public static int VILLAGE_HOUSE_2() {
+        return VILLAGE_HOUSE_2;
+    }
+    private static final int VILLAGE_HOUSE_3 = (int)10L;
+    /**
+     * {@snippet lang=c :
+     * enum <anonymous>.VILLAGE_HOUSE_3 = 10
+     * }
+     */
+    public static int VILLAGE_HOUSE_3() {
+        return VILLAGE_HOUSE_3;
+    }
+    private static final int VILLAGE_TORCH = (int)11L;
+    /**
+     * {@snippet lang=c :
+     * enum <anonymous>.VILLAGE_TORCH = 11
+     * }
+     */
+    public static int VILLAGE_TORCH() {
+        return VILLAGE_TORCH;
+    }
+    private static final int VILLAGE_PIECE_COUNT = (int)12L;
+    /**
+     * {@snippet lang=c :
+     * enum <anonymous>.VILLAGE_PIECE_COUNT = 12
+     * }
+     */
+    public static int VILLAGE_PIECE_COUNT() {
+        return VILLAGE_PIECE_COUNT;
+    }
+    private static final int VILLAGE_PIECES_MAX = (int)64L;
+    /**
+     * {@snippet lang=c :
+     * enum <anonymous>.VILLAGE_PIECES_MAX = 64
+     * }
+     */
+    public static int VILLAGE_PIECES_MAX() {
+        return VILLAGE_PIECES_MAX;
+    }
+
+    private static class getVillagePieces {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
+            Cubiomes.C_INT,
+            Cubiomes.C_POINTER,
+            Cubiomes.C_POINTER,
+            Cubiomes.C_INT,
+            Cubiomes.C_INT
+        );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("getVillagePieces");
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
+    /**
+     * Function descriptor for:
+     * {@snippet lang=c :
+     * int getVillagePieces(Piece *list, const Generator *g, int chunkX, int chunkZ)
+     * }
+     */
+    public static FunctionDescriptor getVillagePieces$descriptor() {
+        return getVillagePieces.DESC;
+    }
+
+    /**
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * int getVillagePieces(Piece *list, const Generator *g, int chunkX, int chunkZ)
+     * }
+     */
+    public static MethodHandle getVillagePieces$handle() {
+        return getVillagePieces.HANDLE;
+    }
+
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * int getVillagePieces(Piece *list, const Generator *g, int chunkX, int chunkZ)
+     * }
+     */
+    public static MemorySegment getVillagePieces$address() {
+        return getVillagePieces.ADDR;
+    }
+
+    /**
+     * {@snippet lang=c :
+     * int getVillagePieces(Piece *list, const Generator *g, int chunkX, int chunkZ)
+     * }
+     */
+    public static int getVillagePieces(MemorySegment list, MemorySegment g, int chunkX, int chunkZ) {
+        var mh$ = getVillagePieces.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("getVillagePieces", list, g, chunkX, chunkZ);
+            }
+            return (int)mh$.invokeExact(list, g, chunkX, chunkZ);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
+        }
+    }
+
+    private static class getVillageBlacksmithInventory {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.ofVoid(
+            Cubiomes.C_POINTER,
+            Cubiomes.C_INT,
+            Cubiomes.C_INT,
+            Cubiomes.C_LONG,
+            Cubiomes.C_POINTER
+        );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("getVillageBlacksmithInventory");
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
+    /**
+     * Function descriptor for:
+     * {@snippet lang=c :
+     * void getVillageBlacksmithInventory(const Piece *list, int count, int mc, uint64_t seed, VillageItemStack inventory[27])
+     * }
+     */
+    public static FunctionDescriptor getVillageBlacksmithInventory$descriptor() {
+        return getVillageBlacksmithInventory.DESC;
+    }
+
+    /**
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * void getVillageBlacksmithInventory(const Piece *list, int count, int mc, uint64_t seed, VillageItemStack inventory[27])
+     * }
+     */
+    public static MethodHandle getVillageBlacksmithInventory$handle() {
+        return getVillageBlacksmithInventory.HANDLE;
+    }
+
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * void getVillageBlacksmithInventory(const Piece *list, int count, int mc, uint64_t seed, VillageItemStack inventory[27])
+     * }
+     */
+    public static MemorySegment getVillageBlacksmithInventory$address() {
+        return getVillageBlacksmithInventory.ADDR;
+    }
+
+    /**
+     * {@snippet lang=c :
+     * void getVillageBlacksmithInventory(const Piece *list, int count, int mc, uint64_t seed, VillageItemStack inventory[27])
+     * }
+     */
+    public static void getVillageBlacksmithInventory(MemorySegment list, int count, int mc, long seed, MemorySegment inventory) {
+        var mh$ = getVillageBlacksmithInventory.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("getVillageBlacksmithInventory", list, count, mc, seed, inventory);
+            }
+            mh$.invokeExact(list, count, mc, seed, inventory);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
+        }
+    }
     private static final int ITEM_UNKNOWN = (int)-1L;
     /**
      * {@snippet lang=c :
@@ -20434,1400 +20687,1256 @@ class Cubiomes_1 extends Cubiomes$shared {
     public static int ITEM_ACTIVATOR_RAIL() {
         return ITEM_ACTIVATOR_RAIL;
     }
-    private static final int ITEM_ANCIENT_DEBRIS = (int)2L;
+    private static final int ITEM_AIR = (int)2L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_ANCIENT_DEBRIS = 2
+     * enum Item.ITEM_AIR = 2
+     * }
+     */
+    public static int ITEM_AIR() {
+        return ITEM_AIR;
+    }
+    private static final int ITEM_ANCIENT_DEBRIS = (int)3L;
+    /**
+     * {@snippet lang=c :
+     * enum Item.ITEM_ANCIENT_DEBRIS = 3
      * }
      */
     public static int ITEM_ANCIENT_DEBRIS() {
         return ITEM_ANCIENT_DEBRIS;
     }
-    private static final int ITEM_APPLE = (int)3L;
+    private static final int ITEM_APPLE = (int)4L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_APPLE = 3
+     * enum Item.ITEM_APPLE = 4
      * }
      */
     public static int ITEM_APPLE() {
         return ITEM_APPLE;
     }
-    private static final int ITEM_ARROW = (int)4L;
+    private static final int ITEM_ARROW = (int)5L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_ARROW = 4
+     * enum Item.ITEM_ARROW = 5
      * }
      */
     public static int ITEM_ARROW() {
         return ITEM_ARROW;
     }
-    private static final int ITEM_BAMBOO = (int)5L;
+    private static final int ITEM_BAMBOO = (int)6L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_BAMBOO = 5
+     * enum Item.ITEM_BAMBOO = 6
      * }
      */
     public static int ITEM_BAMBOO() {
         return ITEM_BAMBOO;
     }
-    private static final int ITEM_BEETROOT_SEEDS = (int)6L;
+    private static final int ITEM_BEETROOT_SEEDS = (int)7L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_BEETROOT_SEEDS = 6
+     * enum Item.ITEM_BEETROOT_SEEDS = 7
      * }
      */
     public static int ITEM_BEETROOT_SEEDS() {
         return ITEM_BEETROOT_SEEDS;
     }
-    private static final int ITEM_BELL = (int)7L;
+    private static final int ITEM_BELL = (int)8L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_BELL = 7
+     * enum Item.ITEM_BELL = 8
      * }
      */
     public static int ITEM_BELL() {
         return ITEM_BELL;
     }
-    private static final int ITEM_BOLT_ARMOR_TRIM_SMITHING_TEMPLATE = (int)8L;
+    private static final int ITEM_BOLT_ARMOR_TRIM_SMITHING_TEMPLATE = (int)9L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_BOLT_ARMOR_TRIM_SMITHING_TEMPLATE = 8
+     * enum Item.ITEM_BOLT_ARMOR_TRIM_SMITHING_TEMPLATE = 9
      * }
      */
     public static int ITEM_BOLT_ARMOR_TRIM_SMITHING_TEMPLATE() {
         return ITEM_BOLT_ARMOR_TRIM_SMITHING_TEMPLATE;
     }
-    private static final int ITEM_BONE = (int)9L;
+    private static final int ITEM_BONE = (int)10L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_BONE = 9
+     * enum Item.ITEM_BONE = 10
      * }
      */
     public static int ITEM_BONE() {
         return ITEM_BONE;
     }
-    private static final int ITEM_BONE_BLOCK = (int)10L;
+    private static final int ITEM_BONE_BLOCK = (int)11L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_BONE_BLOCK = 10
+     * enum Item.ITEM_BONE_BLOCK = 11
      * }
      */
     public static int ITEM_BONE_BLOCK() {
         return ITEM_BONE_BLOCK;
     }
-    private static final int ITEM_BOOK = (int)11L;
+    private static final int ITEM_BOOK = (int)12L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_BOOK = 11
+     * enum Item.ITEM_BOOK = 12
      * }
      */
     public static int ITEM_BOOK() {
         return ITEM_BOOK;
     }
-    private static final int ITEM_BOW = (int)12L;
+    private static final int ITEM_BOW = (int)13L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_BOW = 12
+     * enum Item.ITEM_BOW = 13
      * }
      */
     public static int ITEM_BOW() {
         return ITEM_BOW;
     }
-    private static final int ITEM_BOWL = (int)13L;
+    private static final int ITEM_BOWL = (int)14L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_BOWL = 13
+     * enum Item.ITEM_BOWL = 14
      * }
      */
     public static int ITEM_BOWL() {
         return ITEM_BOWL;
     }
-    private static final int ITEM_BREAD = (int)14L;
+    private static final int ITEM_BREAD = (int)15L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_BREAD = 14
+     * enum Item.ITEM_BREAD = 15
      * }
      */
     public static int ITEM_BREAD() {
         return ITEM_BREAD;
     }
-    private static final int ITEM_BUCKET = (int)15L;
+    private static final int ITEM_BUCKET = (int)16L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_BUCKET = 15
+     * enum Item.ITEM_BUCKET = 16
      * }
      */
     public static int ITEM_BUCKET() {
         return ITEM_BUCKET;
     }
-    private static final int ITEM_BUNDLE = (int)16L;
+    private static final int ITEM_BUNDLE = (int)17L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_BUNDLE = 16
+     * enum Item.ITEM_BUNDLE = 17
      * }
      */
     public static int ITEM_BUNDLE() {
         return ITEM_BUNDLE;
     }
-    private static final int ITEM_BURIED_ANCIENT_CITY_MAP = (int)17L;
+    private static final int ITEM_BURIED_ANCIENT_CITY_MAP = (int)18L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_BURIED_ANCIENT_CITY_MAP = 17
+     * enum Item.ITEM_BURIED_ANCIENT_CITY_MAP = 18
      * }
      */
     public static int ITEM_BURIED_ANCIENT_CITY_MAP() {
         return ITEM_BURIED_ANCIENT_CITY_MAP;
     }
-    private static final int ITEM_BURIED_MINESHAFT_MAP = (int)18L;
+    private static final int ITEM_BURIED_MINESHAFT_MAP = (int)19L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_BURIED_MINESHAFT_MAP = 18
+     * enum Item.ITEM_BURIED_MINESHAFT_MAP = 19
      * }
      */
     public static int ITEM_BURIED_MINESHAFT_MAP() {
         return ITEM_BURIED_MINESHAFT_MAP;
     }
-    private static final int ITEM_BURIED_TREASURE_MAP = (int)19L;
+    private static final int ITEM_BURIED_TREASURE_MAP = (int)20L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_BURIED_TREASURE_MAP = 19
+     * enum Item.ITEM_BURIED_TREASURE_MAP = 20
      * }
      */
     public static int ITEM_BURIED_TREASURE_MAP() {
         return ITEM_BURIED_TREASURE_MAP;
     }
-    private static final int ITEM_BURIED_TRIAL_CHAMBERS_MAP = (int)20L;
+    private static final int ITEM_BURIED_TRIAL_CHAMBERS_MAP = (int)21L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_BURIED_TRIAL_CHAMBERS_MAP = 20
+     * enum Item.ITEM_BURIED_TRIAL_CHAMBERS_MAP = 21
      * }
      */
     public static int ITEM_BURIED_TRIAL_CHAMBERS_MAP() {
         return ITEM_BURIED_TRIAL_CHAMBERS_MAP;
     }
-    private static final int ITEM_CARROT = (int)21L;
+    private static final int ITEM_CARROT = (int)22L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_CARROT = 21
+     * enum Item.ITEM_CARROT = 22
      * }
      */
     public static int ITEM_CARROT() {
         return ITEM_CARROT;
     }
-    private static final int ITEM_CHAIN = (int)22L;
+    private static final int ITEM_CHAIN = (int)23L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_CHAIN = 22
+     * enum Item.ITEM_CHAIN = 23
      * }
      */
     public static int ITEM_CHAIN() {
         return ITEM_CHAIN;
     }
-    private static final int ITEM_IRON_CHAIN = (int)22L;
+    private static final int ITEM_IRON_CHAIN = (int)23L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_IRON_CHAIN = 22
+     * enum Item.ITEM_IRON_CHAIN = 23
      * }
      */
     public static int ITEM_IRON_CHAIN() {
         return ITEM_IRON_CHAIN;
     }
-    private static final int ITEM_CLOCK = (int)23L;
+    private static final int ITEM_CLOCK = (int)24L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_CLOCK = 23
+     * enum Item.ITEM_CLOCK = 24
      * }
      */
     public static int ITEM_CLOCK() {
         return ITEM_CLOCK;
     }
-    private static final int ITEM_COAL = (int)24L;
+    private static final int ITEM_COAL = (int)25L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_COAL = 24
+     * enum Item.ITEM_COAL = 25
      * }
      */
     public static int ITEM_COAL() {
         return ITEM_COAL;
     }
-    private static final int ITEM_COAST_ARMOR_TRIM_SMITHING_TEMPLATE = (int)25L;
+    private static final int ITEM_COAST_ARMOR_TRIM_SMITHING_TEMPLATE = (int)26L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_COAST_ARMOR_TRIM_SMITHING_TEMPLATE = 25
+     * enum Item.ITEM_COAST_ARMOR_TRIM_SMITHING_TEMPLATE = 26
      * }
      */
     public static int ITEM_COAST_ARMOR_TRIM_SMITHING_TEMPLATE() {
         return ITEM_COAST_ARMOR_TRIM_SMITHING_TEMPLATE;
     }
-    private static final int ITEM_COBWEB = (int)26L;
+    private static final int ITEM_COBWEB = (int)27L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_COBWEB = 26
+     * enum Item.ITEM_COBWEB = 27
      * }
      */
     public static int ITEM_COBWEB() {
         return ITEM_COBWEB;
     }
-    private static final int ITEM_COMPASS = (int)27L;
+    private static final int ITEM_COMPASS = (int)28L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_COMPASS = 27
+     * enum Item.ITEM_COMPASS = 28
      * }
      */
     public static int ITEM_COMPASS() {
         return ITEM_COMPASS;
     }
-    private static final int ITEM_COOKED_COD = (int)28L;
+    private static final int ITEM_COOKED_COD = (int)29L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_COOKED_COD = 28
+     * enum Item.ITEM_COOKED_COD = 29
      * }
      */
     public static int ITEM_COOKED_COD() {
         return ITEM_COOKED_COD;
     }
-    private static final int ITEM_COOKED_PORKCHOP = (int)29L;
+    private static final int ITEM_COOKED_PORKCHOP = (int)30L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_COOKED_PORKCHOP = 29
+     * enum Item.ITEM_COOKED_PORKCHOP = 30
      * }
      */
     public static int ITEM_COOKED_PORKCHOP() {
         return ITEM_COOKED_PORKCHOP;
     }
-    private static final int ITEM_COOKED_SALMON = (int)30L;
+    private static final int ITEM_COOKED_SALMON = (int)31L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_COOKED_SALMON = 30
+     * enum Item.ITEM_COOKED_SALMON = 31
      * }
      */
     public static int ITEM_COOKED_SALMON() {
         return ITEM_COOKED_SALMON;
     }
-    private static final int ITEM_COPPER_AXE = (int)31L;
+    private static final int ITEM_COPPER_AXE = (int)32L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_COPPER_AXE = 31
+     * enum Item.ITEM_COPPER_AXE = 32
      * }
      */
     public static int ITEM_COPPER_AXE() {
         return ITEM_COPPER_AXE;
     }
-    private static final int ITEM_COPPER_BOOTS = (int)32L;
+    private static final int ITEM_COPPER_BOOTS = (int)33L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_COPPER_BOOTS = 32
+     * enum Item.ITEM_COPPER_BOOTS = 33
      * }
      */
     public static int ITEM_COPPER_BOOTS() {
         return ITEM_COPPER_BOOTS;
     }
-    private static final int ITEM_COPPER_CHESTPLATE = (int)33L;
+    private static final int ITEM_COPPER_CHESTPLATE = (int)34L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_COPPER_CHESTPLATE = 33
+     * enum Item.ITEM_COPPER_CHESTPLATE = 34
      * }
      */
     public static int ITEM_COPPER_CHESTPLATE() {
         return ITEM_COPPER_CHESTPLATE;
     }
-    private static final int ITEM_COPPER_HORSE_ARMOR = (int)34L;
+    private static final int ITEM_COPPER_HORSE_ARMOR = (int)35L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_COPPER_HORSE_ARMOR = 34
+     * enum Item.ITEM_COPPER_HORSE_ARMOR = 35
      * }
      */
     public static int ITEM_COPPER_HORSE_ARMOR() {
         return ITEM_COPPER_HORSE_ARMOR;
     }
-    private static final int ITEM_COPPER_INGOT = (int)35L;
+    private static final int ITEM_COPPER_INGOT = (int)36L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_COPPER_INGOT = 35
+     * enum Item.ITEM_COPPER_INGOT = 36
      * }
      */
     public static int ITEM_COPPER_INGOT() {
         return ITEM_COPPER_INGOT;
     }
-    private static final int ITEM_COPPER_LEGGINGS = (int)36L;
+    private static final int ITEM_COPPER_LEGGINGS = (int)37L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_COPPER_LEGGINGS = 36
+     * enum Item.ITEM_COPPER_LEGGINGS = 37
      * }
      */
     public static int ITEM_COPPER_LEGGINGS() {
         return ITEM_COPPER_LEGGINGS;
     }
-    private static final int ITEM_COPPER_NAUTILUS_ARMOR = (int)37L;
+    private static final int ITEM_COPPER_NAUTILUS_ARMOR = (int)38L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_COPPER_NAUTILUS_ARMOR = 37
+     * enum Item.ITEM_COPPER_NAUTILUS_ARMOR = 38
      * }
      */
     public static int ITEM_COPPER_NAUTILUS_ARMOR() {
         return ITEM_COPPER_NAUTILUS_ARMOR;
     }
-    private static final int ITEM_COPPER_SPEAR = (int)38L;
+    private static final int ITEM_COPPER_SPEAR = (int)39L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_COPPER_SPEAR = 38
+     * enum Item.ITEM_COPPER_SPEAR = 39
      * }
      */
     public static int ITEM_COPPER_SPEAR() {
         return ITEM_COPPER_SPEAR;
     }
-    private static final int ITEM_COPPER_SWORD = (int)39L;
+    private static final int ITEM_COPPER_SWORD = (int)40L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_COPPER_SWORD = 39
+     * enum Item.ITEM_COPPER_SWORD = 40
      * }
      */
     public static int ITEM_COPPER_SWORD() {
         return ITEM_COPPER_SWORD;
     }
-    private static final int ITEM_CROSSBOW = (int)40L;
+    private static final int ITEM_CROSSBOW = (int)41L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_CROSSBOW = 40
+     * enum Item.ITEM_CROSSBOW = 41
      * }
      */
     public static int ITEM_CROSSBOW() {
         return ITEM_CROSSBOW;
     }
-    private static final int ITEM_CRYING_OBSIDIAN = (int)41L;
+    private static final int ITEM_CRYING_OBSIDIAN = (int)42L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_CRYING_OBSIDIAN = 41
+     * enum Item.ITEM_CRYING_OBSIDIAN = 42
      * }
      */
     public static int ITEM_CRYING_OBSIDIAN() {
         return ITEM_CRYING_OBSIDIAN;
     }
-    private static final int ITEM_DARK_OAK_LOG = (int)42L;
+    private static final int ITEM_DARK_OAK_LOG = (int)43L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_DARK_OAK_LOG = 42
+     * enum Item.ITEM_DARK_OAK_LOG = 43
      * }
      */
     public static int ITEM_DARK_OAK_LOG() {
         return ITEM_DARK_OAK_LOG;
     }
-    private static final int ITEM_DESERT_PYRAMID_MAP = (int)43L;
+    private static final int ITEM_DESERT_PYRAMID_MAP = (int)44L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_DESERT_PYRAMID_MAP = 43
+     * enum Item.ITEM_DESERT_PYRAMID_MAP = 44
      * }
      */
     public static int ITEM_DESERT_PYRAMID_MAP() {
         return ITEM_DESERT_PYRAMID_MAP;
     }
-    private static final int ITEM_DETECTOR_RAIL = (int)44L;
+    private static final int ITEM_DETECTOR_RAIL = (int)45L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_DETECTOR_RAIL = 44
+     * enum Item.ITEM_DETECTOR_RAIL = 45
      * }
      */
     public static int ITEM_DETECTOR_RAIL() {
         return ITEM_DETECTOR_RAIL;
     }
-    private static final int ITEM_DIAMOND = (int)45L;
+    private static final int ITEM_DIAMOND = (int)46L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_DIAMOND = 45
+     * enum Item.ITEM_DIAMOND = 46
      * }
      */
     public static int ITEM_DIAMOND() {
         return ITEM_DIAMOND;
     }
-    private static final int ITEM_DIAMOND_AXE = (int)46L;
+    private static final int ITEM_DIAMOND_AXE = (int)47L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_DIAMOND_AXE = 46
+     * enum Item.ITEM_DIAMOND_AXE = 47
      * }
      */
     public static int ITEM_DIAMOND_AXE() {
         return ITEM_DIAMOND_AXE;
     }
-    private static final int ITEM_DIAMOND_BLOCK = (int)47L;
+    private static final int ITEM_DIAMOND_BLOCK = (int)48L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_DIAMOND_BLOCK = 47
+     * enum Item.ITEM_DIAMOND_BLOCK = 48
      * }
      */
     public static int ITEM_DIAMOND_BLOCK() {
         return ITEM_DIAMOND_BLOCK;
     }
-    private static final int ITEM_DIAMOND_BOOTS = (int)48L;
+    private static final int ITEM_DIAMOND_BOOTS = (int)49L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_DIAMOND_BOOTS = 48
+     * enum Item.ITEM_DIAMOND_BOOTS = 49
      * }
      */
     public static int ITEM_DIAMOND_BOOTS() {
         return ITEM_DIAMOND_BOOTS;
     }
-    private static final int ITEM_DIAMOND_CHESTPLATE = (int)49L;
+    private static final int ITEM_DIAMOND_CHESTPLATE = (int)50L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_DIAMOND_CHESTPLATE = 49
+     * enum Item.ITEM_DIAMOND_CHESTPLATE = 50
      * }
      */
     public static int ITEM_DIAMOND_CHESTPLATE() {
         return ITEM_DIAMOND_CHESTPLATE;
     }
-    private static final int ITEM_DIAMOND_HELMET = (int)50L;
+    private static final int ITEM_DIAMOND_HELMET = (int)51L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_DIAMOND_HELMET = 50
+     * enum Item.ITEM_DIAMOND_HELMET = 51
      * }
      */
     public static int ITEM_DIAMOND_HELMET() {
         return ITEM_DIAMOND_HELMET;
     }
-    private static final int ITEM_DIAMOND_HORSE_ARMOR = (int)51L;
+    private static final int ITEM_DIAMOND_HORSE_ARMOR = (int)52L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_DIAMOND_HORSE_ARMOR = 51
+     * enum Item.ITEM_DIAMOND_HORSE_ARMOR = 52
      * }
      */
     public static int ITEM_DIAMOND_HORSE_ARMOR() {
         return ITEM_DIAMOND_HORSE_ARMOR;
     }
-    private static final int ITEM_DIAMOND_LEGGINGS = (int)52L;
+    private static final int ITEM_DIAMOND_LEGGINGS = (int)53L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_DIAMOND_LEGGINGS = 52
+     * enum Item.ITEM_DIAMOND_LEGGINGS = 53
      * }
      */
     public static int ITEM_DIAMOND_LEGGINGS() {
         return ITEM_DIAMOND_LEGGINGS;
     }
-    private static final int ITEM_DIAMOND_NAUTILUS_ARMOR = (int)53L;
+    private static final int ITEM_DIAMOND_NAUTILUS_ARMOR = (int)54L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_DIAMOND_NAUTILUS_ARMOR = 53
+     * enum Item.ITEM_DIAMOND_NAUTILUS_ARMOR = 54
      * }
      */
     public static int ITEM_DIAMOND_NAUTILUS_ARMOR() {
         return ITEM_DIAMOND_NAUTILUS_ARMOR;
     }
-    private static final int ITEM_DIAMOND_PICKAXE = (int)54L;
+    private static final int ITEM_DIAMOND_PICKAXE = (int)55L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_DIAMOND_PICKAXE = 54
+     * enum Item.ITEM_DIAMOND_PICKAXE = 55
      * }
      */
     public static int ITEM_DIAMOND_PICKAXE() {
         return ITEM_DIAMOND_PICKAXE;
     }
-    private static final int ITEM_DIAMOND_SHOVEL = (int)55L;
+    private static final int ITEM_DIAMOND_SHOVEL = (int)56L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_DIAMOND_SHOVEL = 55
+     * enum Item.ITEM_DIAMOND_SHOVEL = 56
      * }
      */
     public static int ITEM_DIAMOND_SHOVEL() {
         return ITEM_DIAMOND_SHOVEL;
     }
-    private static final int ITEM_DIAMOND_SPEAR = (int)56L;
+    private static final int ITEM_DIAMOND_SPEAR = (int)57L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_DIAMOND_SPEAR = 56
+     * enum Item.ITEM_DIAMOND_SPEAR = 57
      * }
      */
     public static int ITEM_DIAMOND_SPEAR() {
         return ITEM_DIAMOND_SPEAR;
     }
-    private static final int ITEM_DIAMOND_SWORD = (int)57L;
+    private static final int ITEM_DIAMOND_SWORD = (int)58L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_DIAMOND_SWORD = 57
+     * enum Item.ITEM_DIAMOND_SWORD = 58
      * }
      */
     public static int ITEM_DIAMOND_SWORD() {
         return ITEM_DIAMOND_SWORD;
     }
-    private static final int ITEM_DUNE_ARMOR_TRIM_SMITHING_TEMPLATE = (int)58L;
+    private static final int ITEM_DUNE_ARMOR_TRIM_SMITHING_TEMPLATE = (int)59L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_DUNE_ARMOR_TRIM_SMITHING_TEMPLATE = 58
+     * enum Item.ITEM_DUNE_ARMOR_TRIM_SMITHING_TEMPLATE = 59
      * }
      */
     public static int ITEM_DUNE_ARMOR_TRIM_SMITHING_TEMPLATE() {
         return ITEM_DUNE_ARMOR_TRIM_SMITHING_TEMPLATE;
     }
-    private static final int ITEM_EMERALD = (int)59L;
+    private static final int ITEM_EMERALD = (int)60L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_EMERALD = 59
+     * enum Item.ITEM_EMERALD = 60
      * }
      */
     public static int ITEM_EMERALD() {
         return ITEM_EMERALD;
     }
-    private static final int ITEM_EMERALD_BLOCK = (int)60L;
+    private static final int ITEM_EMERALD_BLOCK = (int)61L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_EMERALD_BLOCK = 60
+     * enum Item.ITEM_EMERALD_BLOCK = 61
      * }
      */
     public static int ITEM_EMERALD_BLOCK() {
         return ITEM_EMERALD_BLOCK;
     }
-    private static final int ITEM_ENCHANTED_GOLDEN_APPLE = (int)61L;
+    private static final int ITEM_ENCHANTED_GOLDEN_APPLE = (int)62L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_ENCHANTED_GOLDEN_APPLE = 61
+     * enum Item.ITEM_ENCHANTED_GOLDEN_APPLE = 62
      * }
      */
     public static int ITEM_ENCHANTED_GOLDEN_APPLE() {
         return ITEM_ENCHANTED_GOLDEN_APPLE;
     }
-    private static final int ITEM_ENDER_PEARL = (int)62L;
+    private static final int ITEM_ENDER_PEARL = (int)63L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_ENDER_PEARL = 62
+     * enum Item.ITEM_ENDER_PEARL = 63
      * }
      */
     public static int ITEM_ENDER_PEARL() {
         return ITEM_ENDER_PEARL;
     }
-    private static final int ITEM_EXPERIENCE_BOTTLE = (int)63L;
+    private static final int ITEM_EXPERIENCE_BOTTLE = (int)64L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_EXPERIENCE_BOTTLE = 63
+     * enum Item.ITEM_EXPERIENCE_BOTTLE = 64
      * }
      */
     public static int ITEM_EXPERIENCE_BOTTLE() {
         return ITEM_EXPERIENCE_BOTTLE;
     }
-    private static final int ITEM_EYE_ARMOR_TRIM_SMITHING_TEMPLATE = (int)64L;
+    private static final int ITEM_EYE_ARMOR_TRIM_SMITHING_TEMPLATE = (int)65L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_EYE_ARMOR_TRIM_SMITHING_TEMPLATE = 64
+     * enum Item.ITEM_EYE_ARMOR_TRIM_SMITHING_TEMPLATE = 65
      * }
      */
     public static int ITEM_EYE_ARMOR_TRIM_SMITHING_TEMPLATE() {
         return ITEM_EYE_ARMOR_TRIM_SMITHING_TEMPLATE;
     }
-    private static final int ITEM_FEATHER = (int)65L;
+    private static final int ITEM_FEATHER = (int)66L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_FEATHER = 65
+     * enum Item.ITEM_FEATHER = 66
      * }
      */
     public static int ITEM_FEATHER() {
         return ITEM_FEATHER;
     }
-    private static final int ITEM_FIRE_CHARGE = (int)66L;
+    private static final int ITEM_FIRE_CHARGE = (int)67L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_FIRE_CHARGE = 66
+     * enum Item.ITEM_FIRE_CHARGE = 67
      * }
      */
     public static int ITEM_FIRE_CHARGE() {
         return ITEM_FIRE_CHARGE;
     }
-    private static final int ITEM_FIREWORK_ROCKET = (int)67L;
+    private static final int ITEM_FIREWORK_ROCKET = (int)68L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_FIREWORK_ROCKET = 67
+     * enum Item.ITEM_FIREWORK_ROCKET = 68
      * }
      */
     public static int ITEM_FIREWORK_ROCKET() {
         return ITEM_FIREWORK_ROCKET;
     }
-    private static final int ITEM_FISHING_ROD = (int)68L;
+    private static final int ITEM_FISHING_ROD = (int)69L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_FISHING_ROD = 68
+     * enum Item.ITEM_FISHING_ROD = 69
      * }
      */
     public static int ITEM_FISHING_ROD() {
         return ITEM_FISHING_ROD;
     }
-    private static final int ITEM_FLINT = (int)69L;
+    private static final int ITEM_FLINT = (int)70L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_FLINT = 69
+     * enum Item.ITEM_FLINT = 70
      * }
      */
     public static int ITEM_FLINT() {
         return ITEM_FLINT;
     }
-    private static final int ITEM_FLINT_AND_STEEL = (int)70L;
+    private static final int ITEM_FLINT_AND_STEEL = (int)71L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_FLINT_AND_STEEL = 70
+     * enum Item.ITEM_FLINT_AND_STEEL = 71
      * }
      */
     public static int ITEM_FLINT_AND_STEEL() {
         return ITEM_FLINT_AND_STEEL;
     }
-    private static final int ITEM_FLOW_ARMOR_TRIM_SMITHING_TEMPLATE = (int)71L;
+    private static final int ITEM_FLOW_ARMOR_TRIM_SMITHING_TEMPLATE = (int)72L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_FLOW_ARMOR_TRIM_SMITHING_TEMPLATE = 71
+     * enum Item.ITEM_FLOW_ARMOR_TRIM_SMITHING_TEMPLATE = 72
      * }
      */
     public static int ITEM_FLOW_ARMOR_TRIM_SMITHING_TEMPLATE() {
         return ITEM_FLOW_ARMOR_TRIM_SMITHING_TEMPLATE;
     }
-    private static final int ITEM_FLOW_BANNER_PATTERN = (int)72L;
+    private static final int ITEM_FLOW_BANNER_PATTERN = (int)73L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_FLOW_BANNER_PATTERN = 72
+     * enum Item.ITEM_FLOW_BANNER_PATTERN = 73
      * }
      */
     public static int ITEM_FLOW_BANNER_PATTERN() {
         return ITEM_FLOW_BANNER_PATTERN;
     }
-    private static final int ITEM_GILDED_BLACKSTONE = (int)73L;
+    private static final int ITEM_GILDED_BLACKSTONE = (int)74L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_GILDED_BLACKSTONE = 73
+     * enum Item.ITEM_GILDED_BLACKSTONE = 74
      * }
      */
     public static int ITEM_GILDED_BLACKSTONE() {
         return ITEM_GILDED_BLACKSTONE;
     }
-    private static final int ITEM_GLASS_BOTTLE = (int)74L;
+    private static final int ITEM_GLASS_BOTTLE = (int)75L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_GLASS_BOTTLE = 74
+     * enum Item.ITEM_GLASS_BOTTLE = 75
      * }
      */
     public static int ITEM_GLASS_BOTTLE() {
         return ITEM_GLASS_BOTTLE;
     }
-    private static final int ITEM_GLISTERING_MELON_SLICE = (int)75L;
+    private static final int ITEM_GLISTERING_MELON_SLICE = (int)76L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_GLISTERING_MELON_SLICE = 75
+     * enum Item.ITEM_GLISTERING_MELON_SLICE = 76
      * }
      */
     public static int ITEM_GLISTERING_MELON_SLICE() {
         return ITEM_GLISTERING_MELON_SLICE;
     }
-    private static final int ITEM_GLOW_BERRIES = (int)76L;
+    private static final int ITEM_GLOW_BERRIES = (int)77L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_GLOW_BERRIES = 76
+     * enum Item.ITEM_GLOW_BERRIES = 77
      * }
      */
     public static int ITEM_GLOW_BERRIES() {
         return ITEM_GLOW_BERRIES;
     }
-    private static final int ITEM_GOAT_HORN = (int)77L;
+    private static final int ITEM_GOAT_HORN = (int)78L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_GOAT_HORN = 77
+     * enum Item.ITEM_GOAT_HORN = 78
      * }
      */
     public static int ITEM_GOAT_HORN() {
         return ITEM_GOAT_HORN;
     }
-    private static final int ITEM_GOLDEN_APPLE = (int)78L;
+    private static final int ITEM_GOLDEN_APPLE = (int)79L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_GOLDEN_APPLE = 78
+     * enum Item.ITEM_GOLDEN_APPLE = 79
      * }
      */
     public static int ITEM_GOLDEN_APPLE() {
         return ITEM_GOLDEN_APPLE;
     }
-    private static final int ITEM_GOLDEN_AXE = (int)79L;
+    private static final int ITEM_GOLDEN_AXE = (int)80L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_GOLDEN_AXE = 79
+     * enum Item.ITEM_GOLDEN_AXE = 80
      * }
      */
     public static int ITEM_GOLDEN_AXE() {
         return ITEM_GOLDEN_AXE;
     }
-    private static final int ITEM_GOLDEN_BOOTS = (int)80L;
+    private static final int ITEM_GOLDEN_BOOTS = (int)81L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_GOLDEN_BOOTS = 80
+     * enum Item.ITEM_GOLDEN_BOOTS = 81
      * }
      */
     public static int ITEM_GOLDEN_BOOTS() {
         return ITEM_GOLDEN_BOOTS;
     }
-    private static final int ITEM_GOLDEN_CARROT = (int)81L;
+    private static final int ITEM_GOLDEN_CARROT = (int)82L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_GOLDEN_CARROT = 81
+     * enum Item.ITEM_GOLDEN_CARROT = 82
      * }
      */
     public static int ITEM_GOLDEN_CARROT() {
         return ITEM_GOLDEN_CARROT;
     }
-    private static final int ITEM_GOLDEN_CHESTPLATE = (int)82L;
+    private static final int ITEM_GOLDEN_CHESTPLATE = (int)83L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_GOLDEN_CHESTPLATE = 82
+     * enum Item.ITEM_GOLDEN_CHESTPLATE = 83
      * }
      */
     public static int ITEM_GOLDEN_CHESTPLATE() {
         return ITEM_GOLDEN_CHESTPLATE;
     }
-    private static final int ITEM_GOLDEN_HELMET = (int)83L;
+    private static final int ITEM_GOLDEN_HELMET = (int)84L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_GOLDEN_HELMET = 83
+     * enum Item.ITEM_GOLDEN_HELMET = 84
      * }
      */
     public static int ITEM_GOLDEN_HELMET() {
         return ITEM_GOLDEN_HELMET;
     }
-    private static final int ITEM_GOLDEN_HOE = (int)84L;
+    private static final int ITEM_GOLDEN_HOE = (int)85L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_GOLDEN_HOE = 84
+     * enum Item.ITEM_GOLDEN_HOE = 85
      * }
      */
     public static int ITEM_GOLDEN_HOE() {
         return ITEM_GOLDEN_HOE;
     }
-    private static final int ITEM_GOLDEN_HORSE_ARMOR = (int)85L;
+    private static final int ITEM_GOLDEN_HORSE_ARMOR = (int)86L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_GOLDEN_HORSE_ARMOR = 85
+     * enum Item.ITEM_GOLDEN_HORSE_ARMOR = 86
      * }
      */
     public static int ITEM_GOLDEN_HORSE_ARMOR() {
         return ITEM_GOLDEN_HORSE_ARMOR;
     }
-    private static final int ITEM_GOLDEN_LEGGINGS = (int)86L;
+    private static final int ITEM_GOLDEN_LEGGINGS = (int)87L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_GOLDEN_LEGGINGS = 86
+     * enum Item.ITEM_GOLDEN_LEGGINGS = 87
      * }
      */
     public static int ITEM_GOLDEN_LEGGINGS() {
         return ITEM_GOLDEN_LEGGINGS;
     }
-    private static final int ITEM_GOLDEN_NAUTILUS_ARMOR = (int)87L;
+    private static final int ITEM_GOLDEN_NAUTILUS_ARMOR = (int)88L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_GOLDEN_NAUTILUS_ARMOR = 87
+     * enum Item.ITEM_GOLDEN_NAUTILUS_ARMOR = 88
      * }
      */
     public static int ITEM_GOLDEN_NAUTILUS_ARMOR() {
         return ITEM_GOLDEN_NAUTILUS_ARMOR;
     }
-    private static final int ITEM_GOLDEN_PICKAXE = (int)88L;
+    private static final int ITEM_GOLDEN_PICKAXE = (int)89L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_GOLDEN_PICKAXE = 88
+     * enum Item.ITEM_GOLDEN_PICKAXE = 89
      * }
      */
     public static int ITEM_GOLDEN_PICKAXE() {
         return ITEM_GOLDEN_PICKAXE;
     }
-    private static final int ITEM_GOLDEN_SHOVEL = (int)89L;
+    private static final int ITEM_GOLDEN_SHOVEL = (int)90L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_GOLDEN_SHOVEL = 89
+     * enum Item.ITEM_GOLDEN_SHOVEL = 90
      * }
      */
     public static int ITEM_GOLDEN_SHOVEL() {
         return ITEM_GOLDEN_SHOVEL;
     }
-    private static final int ITEM_GOLDEN_SWORD = (int)90L;
+    private static final int ITEM_GOLDEN_SWORD = (int)91L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_GOLDEN_SWORD = 90
+     * enum Item.ITEM_GOLDEN_SWORD = 91
      * }
      */
     public static int ITEM_GOLDEN_SWORD() {
         return ITEM_GOLDEN_SWORD;
     }
-    private static final int ITEM_GOLD_BLOCK = (int)91L;
+    private static final int ITEM_GOLD_BLOCK = (int)92L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_GOLD_BLOCK = 91
+     * enum Item.ITEM_GOLD_BLOCK = 92
      * }
      */
     public static int ITEM_GOLD_BLOCK() {
         return ITEM_GOLD_BLOCK;
     }
-    private static final int ITEM_GOLD_INGOT = (int)92L;
+    private static final int ITEM_GOLD_INGOT = (int)93L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_GOLD_INGOT = 92
+     * enum Item.ITEM_GOLD_INGOT = 93
      * }
      */
     public static int ITEM_GOLD_INGOT() {
         return ITEM_GOLD_INGOT;
     }
-    private static final int ITEM_GOLD_NUGGET = (int)93L;
+    private static final int ITEM_GOLD_NUGGET = (int)94L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_GOLD_NUGGET = 93
+     * enum Item.ITEM_GOLD_NUGGET = 94
      * }
      */
     public static int ITEM_GOLD_NUGGET() {
         return ITEM_GOLD_NUGGET;
     }
-    private static final int ITEM_GUNPOWDER = (int)94L;
+    private static final int ITEM_GUNPOWDER = (int)95L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_GUNPOWDER = 94
+     * enum Item.ITEM_GUNPOWDER = 95
      * }
      */
     public static int ITEM_GUNPOWDER() {
         return ITEM_GUNPOWDER;
     }
-    private static final int ITEM_GUSTER_BANNER_PATTERN = (int)95L;
+    private static final int ITEM_GUSTER_BANNER_PATTERN = (int)96L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_GUSTER_BANNER_PATTERN = 95
+     * enum Item.ITEM_GUSTER_BANNER_PATTERN = 96
      * }
      */
     public static int ITEM_GUSTER_BANNER_PATTERN() {
         return ITEM_GUSTER_BANNER_PATTERN;
     }
-    private static final int ITEM_HEART_OF_THE_SEA = (int)96L;
+    private static final int ITEM_HEART_OF_THE_SEA = (int)97L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_HEART_OF_THE_SEA = 96
+     * enum Item.ITEM_HEART_OF_THE_SEA = 97
      * }
      */
     public static int ITEM_HEART_OF_THE_SEA() {
         return ITEM_HEART_OF_THE_SEA;
     }
-    private static final int ITEM_HEAVY_CORE = (int)97L;
+    private static final int ITEM_HEAVY_CORE = (int)98L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_HEAVY_CORE = 97
+     * enum Item.ITEM_HEAVY_CORE = 98
      * }
      */
     public static int ITEM_HEAVY_CORE() {
         return ITEM_HEAVY_CORE;
     }
-    private static final int ITEM_HONEY_BOTTLE = (int)98L;
+    private static final int ITEM_HONEY_BOTTLE = (int)99L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_HONEY_BOTTLE = 98
+     * enum Item.ITEM_HONEY_BOTTLE = 99
      * }
      */
     public static int ITEM_HONEY_BOTTLE() {
         return ITEM_HONEY_BOTTLE;
     }
-    private static final int ITEM_IRON_AXE = (int)99L;
+    private static final int ITEM_IRON_AXE = (int)100L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_IRON_AXE = 99
+     * enum Item.ITEM_IRON_AXE = 100
      * }
      */
     public static int ITEM_IRON_AXE() {
         return ITEM_IRON_AXE;
     }
-    private static final int ITEM_IRON_BLOCK = (int)100L;
+    private static final int ITEM_IRON_BLOCK = (int)101L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_IRON_BLOCK = 100
+     * enum Item.ITEM_IRON_BLOCK = 101
      * }
      */
     public static int ITEM_IRON_BLOCK() {
         return ITEM_IRON_BLOCK;
     }
-    private static final int ITEM_IRON_BOOTS = (int)101L;
+    private static final int ITEM_IRON_BOOTS = (int)102L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_IRON_BOOTS = 101
+     * enum Item.ITEM_IRON_BOOTS = 102
      * }
      */
     public static int ITEM_IRON_BOOTS() {
         return ITEM_IRON_BOOTS;
     }
-    private static final int ITEM_IRON_CHESTPLATE = (int)102L;
+    private static final int ITEM_IRON_CHESTPLATE = (int)103L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_IRON_CHESTPLATE = 102
+     * enum Item.ITEM_IRON_CHESTPLATE = 103
      * }
      */
     public static int ITEM_IRON_CHESTPLATE() {
         return ITEM_IRON_CHESTPLATE;
     }
-    private static final int ITEM_IRON_HELMET = (int)103L;
+    private static final int ITEM_IRON_HELMET = (int)104L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_IRON_HELMET = 103
+     * enum Item.ITEM_IRON_HELMET = 104
      * }
      */
     public static int ITEM_IRON_HELMET() {
         return ITEM_IRON_HELMET;
     }
-    private static final int ITEM_IRON_HORSE_ARMOR = (int)104L;
+    private static final int ITEM_IRON_HORSE_ARMOR = (int)105L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_IRON_HORSE_ARMOR = 104
+     * enum Item.ITEM_IRON_HORSE_ARMOR = 105
      * }
      */
     public static int ITEM_IRON_HORSE_ARMOR() {
         return ITEM_IRON_HORSE_ARMOR;
     }
-    private static final int ITEM_IRON_INGOT = (int)105L;
+    private static final int ITEM_IRON_INGOT = (int)106L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_IRON_INGOT = 105
+     * enum Item.ITEM_IRON_INGOT = 106
      * }
      */
     public static int ITEM_IRON_INGOT() {
         return ITEM_IRON_INGOT;
     }
-    private static final int ITEM_IRON_LEGGINGS = (int)106L;
+    private static final int ITEM_IRON_LEGGINGS = (int)107L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_IRON_LEGGINGS = 106
+     * enum Item.ITEM_IRON_LEGGINGS = 107
      * }
      */
     public static int ITEM_IRON_LEGGINGS() {
         return ITEM_IRON_LEGGINGS;
     }
-    private static final int ITEM_IRON_NAUTILUS_ARMOR = (int)107L;
+    private static final int ITEM_IRON_NAUTILUS_ARMOR = (int)108L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_IRON_NAUTILUS_ARMOR = 107
+     * enum Item.ITEM_IRON_NAUTILUS_ARMOR = 108
      * }
      */
     public static int ITEM_IRON_NAUTILUS_ARMOR() {
         return ITEM_IRON_NAUTILUS_ARMOR;
     }
-    private static final int ITEM_IRON_NUGGET = (int)108L;
+    private static final int ITEM_IRON_NUGGET = (int)109L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_IRON_NUGGET = 108
+     * enum Item.ITEM_IRON_NUGGET = 109
      * }
      */
     public static int ITEM_IRON_NUGGET() {
         return ITEM_IRON_NUGGET;
     }
-    private static final int ITEM_IRON_PICKAXE = (int)109L;
+    private static final int ITEM_IRON_PICKAXE = (int)110L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_IRON_PICKAXE = 109
+     * enum Item.ITEM_IRON_PICKAXE = 110
      * }
      */
     public static int ITEM_IRON_PICKAXE() {
         return ITEM_IRON_PICKAXE;
     }
-    private static final int ITEM_IRON_SHOVEL = (int)110L;
+    private static final int ITEM_IRON_SHOVEL = (int)111L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_IRON_SHOVEL = 110
+     * enum Item.ITEM_IRON_SHOVEL = 111
      * }
      */
     public static int ITEM_IRON_SHOVEL() {
         return ITEM_IRON_SHOVEL;
     }
-    private static final int ITEM_IRON_SPEAR = (int)111L;
+    private static final int ITEM_IRON_SPEAR = (int)112L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_IRON_SPEAR = 111
+     * enum Item.ITEM_IRON_SPEAR = 112
      * }
      */
     public static int ITEM_IRON_SPEAR() {
         return ITEM_IRON_SPEAR;
     }
-    private static final int ITEM_IRON_SWORD = (int)112L;
+    private static final int ITEM_IRON_SWORD = (int)113L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_IRON_SWORD = 112
+     * enum Item.ITEM_IRON_SWORD = 113
      * }
      */
     public static int ITEM_IRON_SWORD() {
         return ITEM_IRON_SWORD;
     }
-    private static final int ITEM_JUNGLE_PYRAMID_MAP = (int)113L;
+    private static final int ITEM_JUNGLE_PYRAMID_MAP = (int)114L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_JUNGLE_PYRAMID_MAP = 113
+     * enum Item.ITEM_JUNGLE_PYRAMID_MAP = 114
      * }
      */
     public static int ITEM_JUNGLE_PYRAMID_MAP() {
         return ITEM_JUNGLE_PYRAMID_MAP;
     }
-    private static final int ITEM_LAPIS_LAZULI = (int)114L;
+    private static final int ITEM_LAPIS_LAZULI = (int)115L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_LAPIS_LAZULI = 114
+     * enum Item.ITEM_LAPIS_LAZULI = 115
      * }
      */
     public static int ITEM_LAPIS_LAZULI() {
         return ITEM_LAPIS_LAZULI;
     }
-    private static final int ITEM_LEAD = (int)115L;
+    private static final int ITEM_LEAD = (int)116L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_LEAD = 115
+     * enum Item.ITEM_LEAD = 116
      * }
      */
     public static int ITEM_LEAD() {
         return ITEM_LEAD;
     }
-    private static final int ITEM_LEATHER = (int)116L;
+    private static final int ITEM_LEATHER = (int)117L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_LEATHER = 116
+     * enum Item.ITEM_LEATHER = 117
      * }
      */
     public static int ITEM_LEATHER() {
         return ITEM_LEATHER;
     }
-    private static final int ITEM_LEATHER_BOOTS = (int)117L;
+    private static final int ITEM_LEATHER_BOOTS = (int)118L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_LEATHER_BOOTS = 117
+     * enum Item.ITEM_LEATHER_BOOTS = 118
      * }
      */
     public static int ITEM_LEATHER_BOOTS() {
         return ITEM_LEATHER_BOOTS;
     }
-    private static final int ITEM_LEATHER_CHESTPLATE = (int)118L;
+    private static final int ITEM_LEATHER_CHESTPLATE = (int)119L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_LEATHER_CHESTPLATE = 118
+     * enum Item.ITEM_LEATHER_CHESTPLATE = 119
      * }
      */
     public static int ITEM_LEATHER_CHESTPLATE() {
         return ITEM_LEATHER_CHESTPLATE;
     }
-    private static final int ITEM_LEATHER_HELMET = (int)119L;
+    private static final int ITEM_LEATHER_HELMET = (int)120L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_LEATHER_HELMET = 119
+     * enum Item.ITEM_LEATHER_HELMET = 120
      * }
      */
     public static int ITEM_LEATHER_HELMET() {
         return ITEM_LEATHER_HELMET;
     }
-    private static final int ITEM_LEATHER_LEGGINGS = (int)120L;
+    private static final int ITEM_LEATHER_LEGGINGS = (int)121L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_LEATHER_LEGGINGS = 120
+     * enum Item.ITEM_LEATHER_LEGGINGS = 121
      * }
      */
     public static int ITEM_LEATHER_LEGGINGS() {
         return ITEM_LEATHER_LEGGINGS;
     }
-    private static final int ITEM_LIGHT_WEIGHTED_PRESSURE_PLATE = (int)121L;
+    private static final int ITEM_LIGHT_WEIGHTED_PRESSURE_PLATE = (int)122L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_LIGHT_WEIGHTED_PRESSURE_PLATE = 121
+     * enum Item.ITEM_LIGHT_WEIGHTED_PRESSURE_PLATE = 122
      * }
      */
     public static int ITEM_LIGHT_WEIGHTED_PRESSURE_PLATE() {
         return ITEM_LIGHT_WEIGHTED_PRESSURE_PLATE;
     }
-    private static final int ITEM_LODESTONE = (int)122L;
+    private static final int ITEM_LODESTONE = (int)123L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_LODESTONE = 122
+     * enum Item.ITEM_LODESTONE = 123
      * }
      */
     public static int ITEM_LODESTONE() {
         return ITEM_LODESTONE;
     }
-    private static final int ITEM_MAGMA_CREAM = (int)123L;
+    private static final int ITEM_MAGMA_CREAM = (int)124L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_MAGMA_CREAM = 123
+     * enum Item.ITEM_MAGMA_CREAM = 124
      * }
      */
     public static int ITEM_MAGMA_CREAM() {
         return ITEM_MAGMA_CREAM;
     }
-    private static final int ITEM_MAP = (int)124L;
+    private static final int ITEM_MAP = (int)125L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_MAP = 124
+     * enum Item.ITEM_MAP = 125
      * }
      */
     public static int ITEM_MAP() {
         return ITEM_MAP;
     }
-    private static final int ITEM_MELON_SEEDS = (int)125L;
+    private static final int ITEM_MELON_SEEDS = (int)126L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_MELON_SEEDS = 125
+     * enum Item.ITEM_MELON_SEEDS = 126
      * }
      */
     public static int ITEM_MELON_SEEDS() {
         return ITEM_MELON_SEEDS;
     }
-    private static final int ITEM_MOSS_BLOCK = (int)126L;
+    private static final int ITEM_MOSS_BLOCK = (int)127L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_MOSS_BLOCK = 126
+     * enum Item.ITEM_MOSS_BLOCK = 127
      * }
      */
     public static int ITEM_MOSS_BLOCK() {
         return ITEM_MOSS_BLOCK;
     }
-    private static final int ITEM_MUSIC_DISC_BOUNCE = (int)127L;
+    private static final int ITEM_MUSIC_DISC_BOUNCE = (int)128L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_MUSIC_DISC_BOUNCE = 127
+     * enum Item.ITEM_MUSIC_DISC_BOUNCE = 128
      * }
      */
     public static int ITEM_MUSIC_DISC_BOUNCE() {
         return ITEM_MUSIC_DISC_BOUNCE;
     }
-    private static final int ITEM_MUSIC_DISC_CREATOR = (int)128L;
+    private static final int ITEM_MUSIC_DISC_CREATOR = (int)129L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_MUSIC_DISC_CREATOR = 128
+     * enum Item.ITEM_MUSIC_DISC_CREATOR = 129
      * }
      */
     public static int ITEM_MUSIC_DISC_CREATOR() {
         return ITEM_MUSIC_DISC_CREATOR;
     }
-    private static final int ITEM_MUSIC_DISC_FLURRY = (int)129L;
+    private static final int ITEM_MUSIC_DISC_FLURRY = (int)130L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_MUSIC_DISC_FLURRY = 129
+     * enum Item.ITEM_MUSIC_DISC_FLURRY = 130
      * }
      */
     public static int ITEM_MUSIC_DISC_FLURRY() {
         return ITEM_MUSIC_DISC_FLURRY;
     }
-    private static final int ITEM_MUSIC_DISC_OTHERSIDE = (int)130L;
+    private static final int ITEM_MUSIC_DISC_OTHERSIDE = (int)131L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_MUSIC_DISC_OTHERSIDE = 130
+     * enum Item.ITEM_MUSIC_DISC_OTHERSIDE = 131
      * }
      */
     public static int ITEM_MUSIC_DISC_OTHERSIDE() {
         return ITEM_MUSIC_DISC_OTHERSIDE;
     }
-    private static final int ITEM_MUSIC_DISC_PIGSTEP = (int)131L;
+    private static final int ITEM_MUSIC_DISC_PIGSTEP = (int)132L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_MUSIC_DISC_PIGSTEP = 131
+     * enum Item.ITEM_MUSIC_DISC_PIGSTEP = 132
      * }
      */
     public static int ITEM_MUSIC_DISC_PIGSTEP() {
         return ITEM_MUSIC_DISC_PIGSTEP;
     }
-    private static final int ITEM_MUSIC_DISC_PRECIPICE = (int)132L;
+    private static final int ITEM_MUSIC_DISC_PRECIPICE = (int)133L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_MUSIC_DISC_PRECIPICE = 132
+     * enum Item.ITEM_MUSIC_DISC_PRECIPICE = 133
      * }
      */
     public static int ITEM_MUSIC_DISC_PRECIPICE() {
         return ITEM_MUSIC_DISC_PRECIPICE;
     }
-    private static final int ITEM_NAME_TAG = (int)133L;
+    private static final int ITEM_NAME_TAG = (int)134L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_NAME_TAG = 133
+     * enum Item.ITEM_NAME_TAG = 134
      * }
      */
     public static int ITEM_NAME_TAG() {
         return ITEM_NAME_TAG;
     }
-    private static final int ITEM_NETHERITE_SCRAP = (int)134L;
+    private static final int ITEM_NETHERITE_SCRAP = (int)135L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_NETHERITE_SCRAP = 134
+     * enum Item.ITEM_NETHERITE_SCRAP = 135
      * }
      */
     public static int ITEM_NETHERITE_SCRAP() {
         return ITEM_NETHERITE_SCRAP;
     }
-    private static final int ITEM_NETHERITE_UPGRADE_SMITHING_TEMPLATE = (int)135L;
+    private static final int ITEM_NETHERITE_UPGRADE_SMITHING_TEMPLATE = (int)136L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_NETHERITE_UPGRADE_SMITHING_TEMPLATE = 135
+     * enum Item.ITEM_NETHERITE_UPGRADE_SMITHING_TEMPLATE = 136
      * }
      */
     public static int ITEM_NETHERITE_UPGRADE_SMITHING_TEMPLATE() {
         return ITEM_NETHERITE_UPGRADE_SMITHING_TEMPLATE;
     }
-    private static final int ITEM_NETHER_WART = (int)136L;
+    private static final int ITEM_NETHER_WART = (int)137L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_NETHER_WART = 136
+     * enum Item.ITEM_NETHER_WART = 137
      * }
      */
     public static int ITEM_NETHER_WART() {
         return ITEM_NETHER_WART;
     }
-    private static final int ITEM_OBSIDIAN = (int)137L;
+    private static final int ITEM_OAK_SAPLING = (int)138L;
     /**
      * {@snippet lang=c :
-     * enum Item.ITEM_OBSIDIAN = 137
+     * enum Item.ITEM_OAK_SAPLING = 138
+     * }
+     */
+    public static int ITEM_OAK_SAPLING() {
+        return ITEM_OAK_SAPLING;
+    }
+    private static final int ITEM_OBSIDIAN = (int)139L;
+    /**
+     * {@snippet lang=c :
+     * enum Item.ITEM_OBSIDIAN = 139
      * }
      */
     public static int ITEM_OBSIDIAN() {
         return ITEM_OBSIDIAN;
-    }
-    private static final int ITEM_OMINOUS_BOTTLE = (int)138L;
-    /**
-     * {@snippet lang=c :
-     * enum Item.ITEM_OMINOUS_BOTTLE = 138
-     * }
-     */
-    public static int ITEM_OMINOUS_BOTTLE() {
-        return ITEM_OMINOUS_BOTTLE;
-    }
-    private static final int ITEM_PAPER = (int)139L;
-    /**
-     * {@snippet lang=c :
-     * enum Item.ITEM_PAPER = 139
-     * }
-     */
-    public static int ITEM_PAPER() {
-        return ITEM_PAPER;
-    }
-    private static final int ITEM_PIGLIN_BANNER_PATTERN = (int)140L;
-    /**
-     * {@snippet lang=c :
-     * enum Item.ITEM_PIGLIN_BANNER_PATTERN = 140
-     * }
-     */
-    public static int ITEM_PIGLIN_BANNER_PATTERN() {
-        return ITEM_PIGLIN_BANNER_PATTERN;
-    }
-    private static final int ITEM_POISONOUS_POTATO = (int)141L;
-    /**
-     * {@snippet lang=c :
-     * enum Item.ITEM_POISONOUS_POTATO = 141
-     * }
-     */
-    public static int ITEM_POISONOUS_POTATO() {
-        return ITEM_POISONOUS_POTATO;
-    }
-    private static final int ITEM_POTATO = (int)142L;
-    /**
-     * {@snippet lang=c :
-     * enum Item.ITEM_POTATO = 142
-     * }
-     */
-    public static int ITEM_POTATO() {
-        return ITEM_POTATO;
-    }
-    private static final int ITEM_POTION = (int)143L;
-    /**
-     * {@snippet lang=c :
-     * enum Item.ITEM_POTION = 143
-     * }
-     */
-    public static int ITEM_POTION() {
-        return ITEM_POTION;
-    }
-    private static final int ITEM_POWERED_RAIL = (int)144L;
-    /**
-     * {@snippet lang=c :
-     * enum Item.ITEM_POWERED_RAIL = 144
-     * }
-     */
-    public static int ITEM_POWERED_RAIL() {
-        return ITEM_POWERED_RAIL;
-    }
-    private static final int ITEM_PRISMARINE_CRYSTALS = (int)145L;
-    /**
-     * {@snippet lang=c :
-     * enum Item.ITEM_PRISMARINE_CRYSTALS = 145
-     * }
-     */
-    public static int ITEM_PRISMARINE_CRYSTALS() {
-        return ITEM_PRISMARINE_CRYSTALS;
-    }
-    private static final int ITEM_PUMPKIN = (int)146L;
-    /**
-     * {@snippet lang=c :
-     * enum Item.ITEM_PUMPKIN = 146
-     * }
-     */
-    public static int ITEM_PUMPKIN() {
-        return ITEM_PUMPKIN;
-    }
-    private static final int ITEM_PUMPKIN_SEEDS = (int)147L;
-    /**
-     * {@snippet lang=c :
-     * enum Item.ITEM_PUMPKIN_SEEDS = 147
-     * }
-     */
-    public static int ITEM_PUMPKIN_SEEDS() {
-        return ITEM_PUMPKIN_SEEDS;
-    }
-    private static final int ITEM_RABBIT_HIDE = (int)148L;
-    /**
-     * {@snippet lang=c :
-     * enum Item.ITEM_RABBIT_HIDE = 148
-     * }
-     */
-    public static int ITEM_RABBIT_HIDE() {
-        return ITEM_RABBIT_HIDE;
-    }
-    private static final int ITEM_RAIL = (int)149L;
-    /**
-     * {@snippet lang=c :
-     * enum Item.ITEM_RAIL = 149
-     * }
-     */
-    public static int ITEM_RAIL() {
-        return ITEM_RAIL;
-    }
-    private static final int ITEM_REDSTONE = (int)150L;
-    /**
-     * {@snippet lang=c :
-     * enum Item.ITEM_REDSTONE = 150
-     * }
-     */
-    public static int ITEM_REDSTONE() {
-        return ITEM_REDSTONE;
-    }
-    private static final int ITEM_RIB_ARMOR_TRIM_SMITHING_TEMPLATE = (int)151L;
-    /**
-     * {@snippet lang=c :
-     * enum Item.ITEM_RIB_ARMOR_TRIM_SMITHING_TEMPLATE = 151
-     * }
-     */
-    public static int ITEM_RIB_ARMOR_TRIM_SMITHING_TEMPLATE() {
-        return ITEM_RIB_ARMOR_TRIM_SMITHING_TEMPLATE;
-    }
-    private static final int ITEM_ROTTEN_FLESH = (int)152L;
-    /**
-     * {@snippet lang=c :
-     * enum Item.ITEM_ROTTEN_FLESH = 152
-     * }
-     */
-    public static int ITEM_ROTTEN_FLESH() {
-        return ITEM_ROTTEN_FLESH;
-    }
-    private static final int ITEM_SADDLE = (int)153L;
-    /**
-     * {@snippet lang=c :
-     * enum Item.ITEM_SADDLE = 153
-     * }
-     */
-    public static int ITEM_SADDLE() {
-        return ITEM_SADDLE;
-    }
-    private static final int ITEM_SAND = (int)154L;
-    /**
-     * {@snippet lang=c :
-     * enum Item.ITEM_SAND = 154
-     * }
-     */
-    public static int ITEM_SAND() {
-        return ITEM_SAND;
-    }
-    private static final int ITEM_SENTRY_ARMOR_TRIM_SMITHING_TEMPLATE = (int)155L;
-    /**
-     * {@snippet lang=c :
-     * enum Item.ITEM_SENTRY_ARMOR_TRIM_SMITHING_TEMPLATE = 155
-     * }
-     */
-    public static int ITEM_SENTRY_ARMOR_TRIM_SMITHING_TEMPLATE() {
-        return ITEM_SENTRY_ARMOR_TRIM_SMITHING_TEMPLATE;
     }
 }
 
