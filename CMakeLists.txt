@@ -53,6 +53,7 @@ set(HEADERS
 	features/overworld_fossil.h
 	features/piece.h
 	features/stronghold.h
+	features/village.h
 	loot/items.h
 	loot/logging.h
 	loot/loot_functions.h
@@ -170,6 +171,7 @@ set(SOURCES
 	features/ore.c
 	features/overworld_fossil.c
 	features/stronghold.c
+	features/village.c
 	loot/items.c
 	loot/loot_functions.c
 	loot/loot_tables.c

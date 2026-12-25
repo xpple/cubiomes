@@ -8,6 +8,7 @@ int item_name2global_id(const char* name) {
     static const struct { const char *name; int id; } items[] = {
         {"minecraft:abandoned_camp_map", ITEM_ABANDONED_CAMP_MAP},
         {"minecraft:activator_rail", ITEM_ACTIVATOR_RAIL},
+        {"minecraft:air", ITEM_AIR},
         {"minecraft:ancient_debris", ITEM_ANCIENT_DEBRIS},
         {"minecraft:apple", ITEM_APPLE},
         {"minecraft:arrow", ITEM_ARROW},
@@ -144,6 +145,7 @@ int item_name2global_id(const char* name) {
         {"minecraft:nether_wart", ITEM_NETHER_WART},
         {"minecraft:netherite_scrap", ITEM_NETHERITE_SCRAP},
         {"minecraft:netherite_upgrade_smithing_template", ITEM_NETHERITE_UPGRADE_SMITHING_TEMPLATE},
+        {"minecraft:oak_sapling", ITEM_OAK_SAPLING},
         {"minecraft:obsidian", ITEM_OBSIDIAN},
         {"minecraft:ominous_bottle", ITEM_OMINOUS_BOTTLE},
         {"minecraft:paper", ITEM_PAPER},
@@ -162,6 +164,7 @@ int item_name2global_id(const char* name) {
         {"minecraft:rotten_flesh", ITEM_ROTTEN_FLESH},
         {"minecraft:saddle", ITEM_SADDLE},
         {"minecraft:sand", ITEM_SAND},
+        {"minecraft:sapling", ITEM_OAK_SAPLING},
         {"minecraft:sentry_armor_trim_smithing_template", ITEM_SENTRY_ARMOR_TRIM_SMITHING_TEMPLATE},
         {"minecraft:shears", ITEM_SHEARS},
         {"minecraft:shield", ITEM_SHIELD},
@@ -206,12 +209,14 @@ int item_name2global_id(const char* name) {
 }
 
 const char* global_id2item_name(int global_id, int mc) {
+    if (mc < MC_1_13 && global_id == ITEM_OAK_SAPLING) return "minecraft:sapling";
     if (mc >= MC_1_21_9) {
         if (global_id == ITEM_IRON_CHAIN) return "minecraft:iron_chain";
     }
     switch (global_id) {
     case ITEM_ABANDONED_CAMP_MAP: return "minecraft:abandoned_camp_map";
     case ITEM_ACTIVATOR_RAIL: return "minecraft:activator_rail";
+    case ITEM_AIR: return "minecraft:air";
     case ITEM_ANCIENT_DEBRIS: return "minecraft:ancient_debris";
     case ITEM_APPLE: return "minecraft:apple";
     case ITEM_ARROW: return "minecraft:arrow";
@@ -347,6 +352,7 @@ const char* global_id2item_name(int global_id, int mc) {
     case ITEM_NETHERITE_SCRAP: return "minecraft:netherite_scrap";
     case ITEM_NETHERITE_UPGRADE_SMITHING_TEMPLATE: return "minecraft:netherite_upgrade_smithing_template";
     case ITEM_NETHER_WART: return "minecraft:nether_wart";
+    case ITEM_OAK_SAPLING: return "minecraft:oak_sapling";
     case ITEM_OBSIDIAN: return "minecraft:obsidian";
     case ITEM_OMINOUS_BOTTLE: return "minecraft:ominous_bottle";
     case ITEM_PAPER: return "minecraft:paper";

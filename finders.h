@@ -660,15 +660,15 @@ enum
     HouseSmall, Church, Library, WoodHut, Butcher, FarmLarge, FarmSmall,
     Blacksmith, HouseLarge, HOUSE_NUM
 };
-/// Find the number of each type of house that generate in a village
-/// (mc < MC_1_14)
+/// Find the initial placement limits for each village house type. These are
+/// upper bounds, not the number of houses actually placed. Valid for <1.14.
 /// \param houses output number of houses for each entry in the house type
 ///               enum (i.e this should be an array of length HOUSE_NUM)
 /// \param seed world seed
 /// \param chunkX,chunkZ 16x16 chunk position of the village origin
 ///
 /// \return the random object seed after finding these numbers.
-uint64_t getHouseList(int *houses, uint64_t seed, int chunkX, int chunkZ);
+uint64_t getHouseList(int *houses, int mc, uint64_t seed, int chunkX, int chunkZ);
 
 
 
