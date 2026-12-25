@@ -3,7 +3,6 @@
 #include "../loot/items.h"
 
 #include <stdlib.h>
-#include <string.h>
 
 STRUCT(VillagePieceList) {
     int count;
@@ -16,13 +15,15 @@ STRUCT(VillagePieceWeight) {
 
 STRUCT(VillagePieceEnv) {
     Piece base;
-    Generator *generator;
+    const Generator *generator;
     uint64_t rng;
-    VillagePieceList pendingRoads, pendingHouses;
+    uint64_t pendingRoads;
     VillagePieceList *allPieces;
     VillagePieceWeight pieceWeights[HOUSE_NUM];
-    int pieceWeightCount, structVillagePieceWeightIndex;
+    int pieceWeightCount, structVillagePieceWeightIndex, totalWeight, validPiecesCount;
 };
+
+_Static_assert(VILLAGE_PIECES_MAX <= 64, "pendingRoads requires at most 64 pieces");
 
 STRUCT(VillageLootEntry) {
     int type, min, max, weight;
@@ -50,13 +51,6 @@ static const struct {
 static inline void addComponent(VillagePieceList *list, Piece piece) {
     if (list->count >= VILLAGE_PIECES_MAX) return;
     list->items[list->count++] = piece;
-}
-
-static inline Piece removeComponentAt(VillagePieceList *list, int index) {
-    Piece removed = list->items[index];
-    list->count--;
-    memmove(list->items + index, list->items + index + 1, (list->count - index) * sizeof(*list->items));
-    return removed;
 }
 
 static inline int intersectsAny(const VillagePieceList *list, Pos3 b0, Pos3 b1) {
@@ -130,16 +124,8 @@ static int createPiece(VillagePieceEnv *start, VillagePieceWeight *weight, int x
 }
 
 static int pickWeightedHouse(VillagePieceEnv *start, int x, int z, int dir, Piece *outPiece) {
-    int totalWeight = 0;
-    int validPiecesCount = 0;
-
-    for (int i = 0; i < start->pieceWeightCount; i++) {
-        VillagePieceWeight *weight = &start->pieceWeights[i];
-        if (weight->villagePiecesLimit > 0 && weight->villagePiecesSpawned < weight->villagePiecesLimit) {
-            totalWeight += weight->villagePieceWeight;
-            validPiecesCount++;
-        }
-    }
+    int totalWeight = start->totalWeight;
+    int validPiecesCount = start->validPiecesCount;
     if (validPiecesCount == 0 || totalWeight <= 0) {
         return 0;
     }
@@ -159,6 +145,10 @@ static int pickWeightedHouse(VillagePieceEnv *start, int x, int z, int dir, Piec
                     }
                     if (createPiece(start, weight, x, z, dir, outPiece)) {
                         weight->villagePiecesSpawned++;
+                        if (weight->villagePiecesSpawned == weight->villagePiecesLimit) {
+                            start->totalWeight -= weight->villagePieceWeight;
+                            start->validPiecesCount--;
+                        }
                         start->structVillagePieceWeightIndex = i;
                         return 1;
                     }
@@ -225,7 +215,6 @@ static int generateAndAddHousePiece(VillagePieceEnv *start, int x, int z, int di
     if (pickWeightedHouse(start, x, z, dir, &piece)) {
         if (checkBiomeViability(start, piece.bb0, piece.bb1)) {
             addComponent(start->allPieces, piece);
-            addComponent(&start->pendingHouses, piece);
 
             if (outPiece) *outPiece = piece;
             return 1;
@@ -263,8 +252,9 @@ static int generateAndAddRoadPiece(VillagePieceEnv *start, int x, int z, int dir
     path.bb1 = b1;
     path.rot = dir;
 
+    int index = start->allPieces->count;
     addComponent(start->allPieces, path);
-    addComponent(&start->pendingRoads, path);
+    if (index < VILLAGE_PIECES_MAX) start->pendingRoads |= 1ULL << index;
     return 1;
 }
 
@@ -344,16 +334,15 @@ static void buildComponent(const Piece *comp, VillagePieceEnv *startPiece) {
 }
 
 static void buildComponents(VillagePieceEnv *startPiece) {
-    while (startPiece->pendingRoads.count > 0 || startPiece->pendingHouses.count > 0) {
-        if (startPiece->pendingRoads.count == 0) {
-            int i = nextInt(&startPiece->rng, startPiece->pendingHouses.count);
-            Piece currentPiece = removeComponentAt(&startPiece->pendingHouses, i);
-            buildComponent(&currentPiece, startPiece);
-        } else {
-            int i = nextInt(&startPiece->rng, startPiece->pendingRoads.count);
-            Piece currentPiece = removeComponentAt(&startPiece->pendingRoads, i);
-            buildComponent(&currentPiece, startPiece);
-        }
+    // houses add no further pieces
+    // roads retain the original queue order
+    while (startPiece->pendingRoads) {
+        int i = nextInt(&startPiece->rng, __builtin_popcountll(startPiece->pendingRoads));
+        uint64_t roads = startPiece->pendingRoads;
+        while (i--) roads &= roads - 1;
+        int index = __builtin_ctzll(roads);
+        startPiece->pendingRoads &= ~(1ULL << index);
+        buildPath(startPiece->allPieces->items + index, startPiece);
     }
 }
 
@@ -366,13 +355,6 @@ int getVillagePieces(Piece *list, const Generator *g, int chunkX, int chunkZ) {
 
     VillagePieceEnv env = {0};
     VillagePieceList pieces = {0, list};
-    env.pendingRoads.items = malloc(VILLAGE_PIECES_MAX * sizeof(Piece));
-    env.pendingHouses.items = malloc(VILLAGE_PIECES_MAX * sizeof(Piece));
-    if (!env.pendingRoads.items || !env.pendingHouses.items) {
-        free(env.pendingRoads.items);
-        free(env.pendingHouses.items);
-        return 0;
-    }
     env.allPieces = &pieces;
     env.generator = g;
     env.base.type = VILLAGE_WELL;
@@ -381,6 +363,10 @@ int getVillagePieces(Piece *list, const Generator *g, int chunkX, int chunkZ) {
     orientBox(env.base.pos, (Pos3){0, 0, 0}, village_info[VILLAGE_WELL].size, 2, &env.base.bb0, &env.base.bb1);
 
     getVillageWeights(&env.rng, env.pieceWeights, &env.pieceWeightCount, mc, seed, chunkX, chunkZ);
+    env.validPiecesCount = env.pieceWeightCount;
+    for (int i = 0; i < env.pieceWeightCount; i++) {
+        env.totalWeight += env.pieceWeights[i].villagePieceWeight;
+    }
     env.structVillagePieceWeightIndex = -1;
     int rotation = nextInt(&env.rng, 4);
     if (mc < MC_1_8) rotation = OLD_ROTATIONS[rotation];
@@ -391,8 +377,6 @@ int getVillagePieces(Piece *list, const Generator *g, int chunkX, int chunkZ) {
     buildComponent(&env.base, &env);
     buildComponents(&env);
 
-    free(env.pendingRoads.items);
-    free(env.pendingHouses.items);
     return pieces.count;
 }
 
@@ -418,22 +402,28 @@ static const VillageLootEntry blacksmith_loot[] = {
 };
 
 static void generateBlacksmithChest(uint64_t *rng, int mc, VillageItemStack inventory[27]) {
-    const int entryCount = mc < MC_1_6 ? 13 : 17;
+    // precomputed loot array
+    // the first 88 entries are for pre-1.6 loot, the last six add saddle and horse armor
+    static const uint8_t entries[94] = {
+        0, 0, 0,
+        1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+        2, 2, 2, 2, 2,
+        3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
+        4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
+        5, 5, 5, 5, 5,
+        6, 6, 6, 6, 6,
+        7, 7, 7, 7, 7,
+        8, 8, 8, 8, 8,
+        9, 9, 9, 9, 9,
+        10, 10, 10, 10, 10,
+        11, 11, 11, 11, 11,
+        12, 12, 12, 12, 12,
+        13, 13, 13, 14, 15, 16,
+    };
     const int totalWeight = mc < MC_1_6 ? 88 : 94;
     int rolls = 3 + nextInt(rng, 6);
     for (int i = 0; i < rolls; i++) {
-        int weightRoll = nextInt(rng, totalWeight);
-        const VillageLootEntry *selected = NULL;
-
-        for (int j = 0; j < entryCount; j++) {
-            weightRoll -= blacksmith_loot[j].weight;
-            if (weightRoll < 0) {
-                selected = &blacksmith_loot[j];
-                break;
-            }
-        }
-
-        if (selected == NULL) continue;
+        const VillageLootEntry *selected = &blacksmith_loot[entries[nextInt(rng, totalWeight)]];
 
         int amount = selected->min;
         if (mc < MC_1_9 || selected->min != selected->max) {
@@ -490,7 +480,13 @@ void getVillageBlacksmithInventory(const Piece *list, int count, int mc, uint64_
                 continue;
             }
 
-            skipNextN(&popRng, c->type == VILLAGE_FIELD_1 ? 56 : 28);
+            if (c->type == VILLAGE_FIELD_1) {
+                // skipNextN(&popRng, 56);
+                popRng = (popRng * 105294891642337ULL + 120424722284792ULL) & MASK48;
+            } else {
+                // skipNextN(&popRng, 28);
+                popRng = (popRng * 38540591316593ULL + 160613567801436ULL) & MASK48;
+            }
         }
     }
 
