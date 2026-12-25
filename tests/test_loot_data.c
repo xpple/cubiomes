@@ -24,7 +24,7 @@ static int test_village_loot_1_8_9() {
     ASSERT_POSITIVE(ret, count);
 
     VillageItemStack items[27];
-    getVillageBlacksmithInventory(pieces, count, seed, items);
+    getVillageBlacksmithInventory(pieces, count, mc, seed, items);
     free(pieces);
 
     static const uint32_t indexMask = (1u << 2) | (1u << 5) | (1u << 14);

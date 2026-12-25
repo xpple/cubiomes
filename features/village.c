@@ -3,6 +3,7 @@
 #include "../loot/items.h"
 
 #include <stdlib.h>
+#include <string.h>
 
 STRUCT(VillagePieceList) {
     int count;
@@ -53,10 +54,8 @@ static inline void addComponent(VillagePieceList *list, Piece piece) {
 
 static inline Piece removeComponentAt(VillagePieceList *list, int index) {
     Piece removed = list->items[index];
-    for (int i = index; i < list->count - 1; i++) {
-        list->items[i] = list->items[i + 1];
-    }
     list->count--;
+    memmove(list->items + index, list->items + index + 1, (list->count - index) * sizeof(*list->items));
     return removed;
 }
 
@@ -418,12 +417,15 @@ static const VillageLootEntry blacksmith_loot[] = {
     {ITEM_DIAMOND_HORSE_ARMOR, 1, 1, 1}
 };
 
-static void generateBlacksmithChest(uint64_t *rng, int rolls, VillageItemStack *inventory) {
+static void generateBlacksmithChest(uint64_t *rng, int mc, VillageItemStack *inventory) {
+    const int entryCount = mc < MC_1_6 ? 13 : 17;
+    const int totalWeight = mc < MC_1_6 ? 88 : 94;
+    int rolls = 3 + nextInt(rng, 6);
     for (int i = 0; i < rolls; i++) {
-        int weightRoll = nextInt(rng, 94);
+        int weightRoll = nextInt(rng, totalWeight);
         const VillageLootEntry *selected = NULL;
 
-        for (int j = 0; j < 17; j++) {
+        for (int j = 0; j < entryCount; j++) {
             weightRoll -= blacksmith_loot[j].weight;
             if (weightRoll < 0) {
                 selected = &blacksmith_loot[j];
@@ -433,14 +435,18 @@ static void generateBlacksmithChest(uint64_t *rng, int rolls, VillageItemStack *
 
         if (selected == NULL) continue;
 
-        const int amount = nextIntBetween(rng, selected->min, selected->max);
-        const int slot = nextInt(rng, 27);
-        inventory[slot].type = selected->type;
-        inventory[slot].count = amount;
+        int amount = selected->min;
+        if (mc < MC_1_9 || selected->min != selected->max) {
+            amount = nextIntBetween(rng, selected->min, selected->max);
+        }
+        int slot = mc < MC_1_9 ? nextInt(rng, 27) : i;
+        inventory[slot] = (VillageItemStack){selected->type, amount};
     }
 }
 
-void getVillageBlacksmithInventory(const Piece *list, int count, uint64_t seed, VillageItemStack *inventory) {
+void getVillageBlacksmithInventory(const Piece *list, int count, int mc, uint64_t seed, VillageItemStack inventory[27]) {
+    for (int i = 0; i < 27; i++) inventory[i] = (VillageItemStack){ITEM_AIR, 0};
+    if (mc < MC_1_1 || mc >= MC_1_14) return;
     int chestX = 0, chestZ = 0;
     int foundBlacksmith = 0;
 
@@ -459,19 +465,17 @@ void getVillageBlacksmithInventory(const Piece *list, int count, uint64_t seed, 
         }
     }
 
-    if (!foundBlacksmith) {
-        for (int i = 0; i < 27; i++) {
-            inventory[i].type = ITEM_AIR;
-            inventory[i].count = 0;
-        }
-        return;
-    }
+    if (!foundBlacksmith) return;
 
-    int chestChunkX = (chestX - 8) >> 4;
-    int chestChunkZ = (chestZ - 8) >> 4;
-    uint64_t populationSeed = getPopulationSeed(MC_1_8_9, seed, chestChunkX, chestChunkZ);
+    int offset = mc < MC_1_13 ? 8 : 0;
+    int chestChunkX = (chestX - offset) >> 4;
+    int chestChunkZ = (chestZ - offset) >> 4;
     uint64_t popRng;
-    setSeed(&popRng, populationSeed);
+    if (mc < MC_1_13) {
+        setSeed(&popRng, getPopulationSeed(mc, seed, chestChunkX, chestChunkZ));
+    } else {
+        setSeed(&popRng, getPopulationSeed(mc, seed, chestChunkX << 4, chestChunkZ << 4) + 30000);
+    }
 
     for (int j = 0; j < count; j++) {
         const Piece *c = &list[j];
@@ -481,8 +485,8 @@ void getVillageBlacksmithInventory(const Piece *list, int count, uint64_t seed, 
             int maxX = c->bb1.x;
             int minZ = c->bb0.z;
             int maxZ = c->bb1.z;
-            if (maxX < (chestChunkX << 4) + 8 || minX > (chestChunkX << 4) + 23 ||
-                maxZ < (chestChunkZ << 4) + 8 || minZ > (chestChunkZ << 4) + 23) {
+            if (maxX < (chestChunkX << 4) + offset || minX > (chestChunkX << 4) + offset + 15 ||
+                maxZ < (chestChunkZ << 4) + offset || minZ > (chestChunkZ << 4) + offset + 15) {
                 continue;
             }
 
@@ -490,11 +494,9 @@ void getVillageBlacksmithInventory(const Piece *list, int count, uint64_t seed, 
         }
     }
 
-    for (int i = 0; i < 27; i++) {
-        inventory[i].type = ITEM_AIR;
-        inventory[i].count = 0;
+    if (mc >= MC_1_9) {
+        uint64_t lootSeed = nextLong(&popRng);
+        setSeed(&popRng, lootSeed);
     }
-
-    int rolls = 3 + nextInt(&popRng, 6);
-    generateBlacksmithChest(&popRng, rolls, inventory);
+    generateBlacksmithChest(&popRng, mc, inventory);
 }
