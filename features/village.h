@@ -32,12 +32,17 @@ enum {
 /// For versions before 1.10, the generator must be initialized. For versions
 /// after, it suffices to only populate the fields mc and seed. For all
 /// pieces, the Y coordinate is set to 64.
-int getVillagePieces(Piece *list, Generator *g, int chunkX, int chunkZ);
+///
+/// \param[out] list output pieces list
+/// \param[in] g the generator
+/// \param chunkX,chunkZ the chunk coordinates
+/// \return the number of pieces generated, zero upon failure, or -1 for
+///         unsupported versions
+int getVillagePieces(Piece *list, const Generator *g, int chunkX, int chunkZ);
 
 STRUCT(VillageItemStack) {
     int type, count;
 };
-
 
 /// Generate the blacksmith inventory for 1.1 through 1.13. The output must hold
 /// 27 entries. Before 1.1, in unsupported versions, or without a blacksmith,
@@ -48,6 +53,12 @@ STRUCT(VillageItemStack) {
 /// array, the remaining entries are empty. No inventory shuffling is performed.
 ///
 /// Assumes no earlier structures consumed the population RNG before 1.13.
+///
+/// \param[in] list the pieces from getVillagePieces
+/// \param count the piece count
+/// \param mc the Minecraft version
+/// \param seed the world seed (lower 48 bits suffices)
+/// \param[out] inventory the chest inventory
 void getVillageBlacksmithInventory(const Piece *list, int count, int mc, uint64_t seed, VillageItemStack inventory[27]);
 
 #ifdef __cplusplus

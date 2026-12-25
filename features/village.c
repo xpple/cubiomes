@@ -357,7 +357,7 @@ static void buildComponents(VillagePieceEnv *startPiece) {
     }
 }
 
-int getVillagePieces(Piece *list, Generator *g, int chunkX, int chunkZ) {
+int getVillagePieces(Piece *list, const Generator *g, int chunkX, int chunkZ) {
     static const int OLD_ROTATIONS[] = {2, 3, 0, 1};
 
     int mc = g->mc;
@@ -417,7 +417,7 @@ static const VillageLootEntry blacksmith_loot[] = {
     {ITEM_DIAMOND_HORSE_ARMOR, 1, 1, 1}
 };
 
-static void generateBlacksmithChest(uint64_t *rng, int mc, VillageItemStack *inventory) {
+static void generateBlacksmithChest(uint64_t *rng, int mc, VillageItemStack inventory[27]) {
     const int entryCount = mc < MC_1_6 ? 13 : 17;
     const int totalWeight = mc < MC_1_6 ? 88 : 94;
     int rolls = 3 + nextInt(rng, 6);
