@@ -180,6 +180,8 @@ void initTerrainNoise(TerrainNoise *params, uint64_t ws, int dim) {
     }
 
     if (params->g.mc >= MC_1_18 && dim == DIM_OVERWORLD) {
+        params->owCache.chunkKey = INT64_MIN;
+
         Xoroshiro wsx;
         xSetSeed(&wsx, ws);
         const uint64_t lo = xNextLong(&wsx);
@@ -785,4 +787,121 @@ void sampleNetherNoiseColumn(const BlendedNoise* base3dNoise, int cellX, int cel
         double finalDensity = sampleNetherFinalDensity(base3dNoise, x, y, z);
         column[idx] = finalDensity;
     }
+}
+
+static double sampleCellDensity18(const TerrainNoise *params, int x, int y, int z,
+        double depth, double factor, double jagged) {
+    double spaghettiRoughness = sampleSpaghettiRoughness(params, x, y, z);
+    double entrances = sampleEntrances(params, x, y, z, spaghettiRoughness);
+    double slopedCheese = sampleSlopedCheese(params, x, y, z, depth, factor, jagged);
+    double a = fmin(slopedCheese, 5.0 * entrances);
+    double b = slopedCheese >= -1000000.0 && slopedCheese < 1.5625
+        ? a
+        : sampleUnderground(params, x, y, z, spaghettiRoughness, entrances, slopedCheese);
+    return clamp(slideOverworld(b, y), -64.0, 64.0);
+}
+
+static void sampleCornerColumn18(const TerrainNoise *params, int cellX, int cellZ, double out[49]) {
+    int x = cellX << 2;
+    int z = cellZ << 2;
+    const BiomeNoise *bn = &params->g.bn;
+
+    double px = cellX + sampleDoublePerlin(&bn->climate[NP_SHIFT], cellX, 0.0, cellZ) * 4.0;
+    double pz = cellZ + sampleDoublePerlin(&bn->climate[NP_SHIFT], cellZ, cellX, 0.0) * 4.0;
+    double c = sampleDoublePerlin(&bn->climate[NP_CONTINENTALNESS], px, 0.0, pz);
+    double e = sampleDoublePerlin(&bn->climate[NP_EROSION], px, 0.0, pz);
+    double w = sampleDoublePerlin(&bn->climate[NP_WEIRDNESS], px, 0.0, pz);
+    // Double-precision ridges_folded matches vanilla DensityFunctions.Spline
+    float ridges = (float) (-3.0 * (-0.3333333333333333 + fabs(-0.6666666666666666 + fabs(w))));
+    float np[4] = {(float) c, (float) e, ridges, (float) w};
+
+    double depth = getSpline(bn->sp, np) - 0.50375f;
+    double factor = getSpline(params->factorSpline, np);
+    double peaks = getSpline(params->jaggednessSpline, np);
+    double jagged = 0.0;
+    if (peaks != 0.0) {
+        jagged = sampleDoublePerlin(&params->noises[OTP_JAGGED], x * 1500.0, 0.0, z * 1500.0);
+        jagged = (jagged >= 0.0 ? jagged : jagged * 0.5) * peaks;
+    }
+
+    for (int i = 0; i <= 48; ++i) {
+        out[i] = sampleCellDensity18(params, x, -64 + i * 8, z, depth, factor, jagged);
+    }
+}
+
+static void sampleNoodleCornerColumn18(const TerrainNoise *params, int cellX, int cellZ,
+        double thick[49], double ridgeA[49], double ridgeB[49]) {
+    int x = cellX << 2;
+    int z = cellZ << 2;
+    const double scale = 8.0 / 3.0;
+    for (int i = 0; i <= 48; ++i) {
+        int y = -64 + i * 8;
+        if (y < -60 || y > 320) {
+            thick[i] = 0.0;
+            ridgeA[i] = 0.0;
+            ridgeB[i] = 0.0;
+        } else {
+            thick[i] = map(sampleDoublePerlin(&params->noises[OTP_NOODLE_THICKNESS], x, y, z), -1.0, 1.0, -0.05, -0.1);
+            ridgeA[i] = sampleDoublePerlin(&params->noises[OTP_NOODLE_RIDGE_A], x * scale, y * scale, z * scale);
+            ridgeB[i] = sampleDoublePerlin(&params->noises[OTP_NOODLE_RIDGE_B], x * scale, y * scale, z * scale);
+        }
+    }
+}
+
+static OverworldChunkCache *getOverworldChunkCache(TerrainNoise *params, int chunkX, int chunkZ) {
+    OverworldChunkCache *cache = &params->owCache;
+    int64_t key = ((int64_t) chunkX << 32) | (uint32_t) chunkZ;
+    if (cache->chunkKey == key) {
+        return cache;
+    }
+    cache->chunkKey = key;
+    int baseCellX = chunkX << 2;
+    int baseCellZ = chunkZ << 2;
+    for (int gx = 0; gx < 5; ++gx) {
+        for (int gz = 0; gz < 5; ++gz) {
+            int idx = gx * 5 + gz;
+            sampleCornerColumn18(params, baseCellX + gx, baseCellZ + gz, cache->corners[idx]);
+            sampleNoodleCornerColumn18(params, baseCellX + gx, baseCellZ + gz,
+                    cache->noodleCorners[0][idx], cache->noodleCorners[1][idx], cache->noodleCorners[2][idx]);
+        }
+    }
+    return cache;
+}
+
+ATTR(always_inline)
+static inline double lerpCellCorner(const double grid[25][49], int gx, int gz, int cellY,
+        double dx, double dy, double dz) {
+    const double *c00 = grid[gx * 5 + gz];
+    const double *c10 = grid[(gx + 1) * 5 + gz];
+    const double *c01 = grid[gx * 5 + gz + 1];
+    const double *c11 = grid[(gx + 1) * 5 + gz + 1];
+    // Vanilla NoiseInterpolator / Mth.lerp3 order: Y first, then X, then Z
+    return lerp3(dy, dx, dz,
+            c00[cellY], c00[cellY + 1], c10[cellY], c10[cellY + 1],
+            c01[cellY], c01[cellY + 1], c11[cellY], c11[cellY + 1]);
+}
+
+double sampleInterpolatedDensity18(TerrainNoise *params, int x, int y, int z) {
+    if (params->g.mc < MC_1_18 || params->g.dim != DIM_OVERWORLD || y < -64 || y >= 320) {
+        return -1.0;
+    }
+    OverworldChunkCache *cache = getOverworldChunkCache(params, x >> 4, z >> 4);
+    int gx = (x >> 2) & 3;
+    int gz = (z >> 2) & 3;
+    int cellY = (y + 64) >> 3;
+    double dx = (x & 3) * 0.25;
+    double dy = ((y + 64) & 7) * 0.125;
+    double dz = (z & 3) * 0.25;
+
+    double density = postProcess(lerpCellCorner(cache->corners, gx, gz, cellY, dx, dy, dz));
+    if (y >= -60) {
+        double noodle = sampleDoublePerlin(&params->noises[OTP_NOODLE], x, y, z);
+        if (noodle >= 0.0) {
+            double thick = lerpCellCorner(cache->noodleCorners[0], gx, gz, cellY, dx, dy, dz);
+            double ridgeA = lerpCellCorner(cache->noodleCorners[1], gx, gz, cellY, dx, dy, dz);
+            double ridgeB = lerpCellCorner(cache->noodleCorners[2], gx, gz, cellY, dx, dy, dz);
+            density = fmin(density, thick + 1.5 * fmax(fabs(ridgeA), fabs(ridgeB)));
+        }
+    }
+    return density;
 }
