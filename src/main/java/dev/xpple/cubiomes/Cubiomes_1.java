@@ -20599,7 +20599,8 @@ class Cubiomes_1 extends Cubiomes$shared {
     }
 
     private static class getVillageBlacksmithInventory {
-        public static final FunctionDescriptor DESC = FunctionDescriptor.ofVoid(
+        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
+            Cubiomes.C_INT,
             Cubiomes.C_POINTER,
             Cubiomes.C_INT,
             Cubiomes.C_INT,
@@ -20615,7 +20616,7 @@ class Cubiomes_1 extends Cubiomes$shared {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * void getVillageBlacksmithInventory(const Piece *list, int count, int mc, uint64_t seed, VillageItemStack inventory[27])
+     * int getVillageBlacksmithInventory(const Piece *list, int count, int mc, uint64_t seed, VillageItemStack inventory[27])
      * }
      */
     public static FunctionDescriptor getVillageBlacksmithInventory$descriptor() {
@@ -20625,7 +20626,7 @@ class Cubiomes_1 extends Cubiomes$shared {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * void getVillageBlacksmithInventory(const Piece *list, int count, int mc, uint64_t seed, VillageItemStack inventory[27])
+     * int getVillageBlacksmithInventory(const Piece *list, int count, int mc, uint64_t seed, VillageItemStack inventory[27])
      * }
      */
     public static MethodHandle getVillageBlacksmithInventory$handle() {
@@ -20635,7 +20636,7 @@ class Cubiomes_1 extends Cubiomes$shared {
     /**
      * Address for:
      * {@snippet lang=c :
-     * void getVillageBlacksmithInventory(const Piece *list, int count, int mc, uint64_t seed, VillageItemStack inventory[27])
+     * int getVillageBlacksmithInventory(const Piece *list, int count, int mc, uint64_t seed, VillageItemStack inventory[27])
      * }
      */
     public static MemorySegment getVillageBlacksmithInventory$address() {
@@ -20644,16 +20645,16 @@ class Cubiomes_1 extends Cubiomes$shared {
 
     /**
      * {@snippet lang=c :
-     * void getVillageBlacksmithInventory(const Piece *list, int count, int mc, uint64_t seed, VillageItemStack inventory[27])
+     * int getVillageBlacksmithInventory(const Piece *list, int count, int mc, uint64_t seed, VillageItemStack inventory[27])
      * }
      */
-    public static void getVillageBlacksmithInventory(MemorySegment list, int count, int mc, long seed, MemorySegment inventory) {
+    public static int getVillageBlacksmithInventory(MemorySegment list, int count, int mc, long seed, MemorySegment inventory) {
         var mh$ = getVillageBlacksmithInventory.HANDLE;
         try {
             if (TRACE_DOWNCALLS) {
                 traceDowncall("getVillageBlacksmithInventory", list, count, mc, seed, inventory);
             }
-            mh$.invokeExact(list, count, mc, seed, inventory);
+            return (int)mh$.invokeExact(list, count, mc, seed, inventory);
         } catch (Error | RuntimeException ex) {
            throw ex;
         } catch (Throwable ex$) {
