@@ -1,6 +1,34 @@
 #include "testing.h"
 #include "../generator.h"
 
+static int test_biomes_beta_1_7() {
+    int ret = 0;
+
+    Generator g;
+    setupGenerator(&g, MC_B1_7, 0);
+
+    // Fingerprint the biome grid with terrain-based ocean classification enabled.
+    const uint64_t seeds[] = {0, 1, 2, 10, 100, 262, 1000};
+    uint32_t hash = 2166136261u;
+    for (size_t i = 0; i < sizeof(seeds) / sizeof(seeds[0]); i++) {
+        applySeed(&g, DIM_OVERWORLD, seeds[i]);
+        for (int x = -16; x <= 16; x += 4) {
+            for (int z = -16; z <= 16; z += 4) {
+                int biome = getBiomeAt(&g, 4, x, 0, z);
+                hash = (hash ^ (uint32_t)biome) * 16777619u;
+            }
+        }
+    }
+    ASSERT_EQ(ret, hash, 3282786081u);
+
+    applySeed(&g, DIM_OVERWORLD, 262);
+    ASSERT_EQ(ret, getBiomeAt(&g, 1, 0, 0, 0), shrubland);
+    ASSERT_EQ(ret, getBiomeAt(&g, 4, 0, 0, 0), forest);
+    ASSERT_EQ(ret, getBiomeAt(&g, 16, 0, 0, 0), forest);
+
+    return ret;
+}
+
 static int test_biomes_1_16_5() {
     int ret = 0;
 
@@ -110,6 +138,7 @@ static int test_dimension_switching() {
 int main() {
     int ret = 0;
 
+    ret += test_biomes_beta_1_7();
     ret += test_biomes_1_16_5();
     ret += test_biomes_1_18_2();
     ret += test_biomes_26_3();
