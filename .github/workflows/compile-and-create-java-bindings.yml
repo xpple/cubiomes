@@ -131,7 +131,7 @@ jobs:
           ./gradlew clean --stacktrace
           ./jextract/build/jextract/bin/jextract --include-dir src/main/c/cubiomes --header-class-name Cubiomes --dump-includes dump_includes.txt @src/main/c/cubiomes/build/headers.txt
           grep "/cubiomes/src/main/c/cubiomes/" dump_includes.txt | grep -v "/cubiomes/src/main/c/cubiomes/loot/cjson/" > dump_includes_filtered.txt
-          ./jextract/build/jextract/bin/jextract --include-dir src/main/c/cubiomes --include-dir src/main/c/cubiomes --output src/main/java --use-system-load-library --target-package dev.xpple.cubiomes --header-class-name Cubiomes @dump_includes_filtered.txt @src/main/c/cubiomes/build/headers.txt
+          ./jextract/build/jextract/bin/jextract --include-dir src/main/c/cubiomes --output src/main/java --use-system-load-library --target-package dev.xpple.cubiomes --header-class-name Cubiomes @dump_includes_filtered.txt @src/main/c/cubiomes/build/headers.txt
       - name: Build
         env:
           ORG_GRADLE_PROJECT_signingKeyId: ${{ vars.ORG_GRADLE_PROJECT_SIGNINGKEYID }}

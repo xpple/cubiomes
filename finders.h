@@ -273,13 +273,11 @@ int getStructureConfig(int structureType, int mc, StructureConfig *sconf);
 /// Get the structure salt config (step and index) for a given feature. Currently
 /// only supports those features for which loot is supported.
 ///
-/// \return zero upon failure (version is below 1.13, or structure does not exist in that version).
-///
 /// \param structureType the structure type to get the config for
 /// \param mc the Minecraft version
 /// \param biome the biome variant as returned by getVariant, or in <1.18 the biome itself
 /// \param ssconf the output config
-/// \return zero upon failure
+/// \return zero upon failure (version is below 1.13, or structure does not exist in that version).
 int getStructureSaltConfig(int structureType, int mc, int biome, StructureSaltConfig *ssconf);
 
 /// Finds the block position of the structure generation attempt in a given
