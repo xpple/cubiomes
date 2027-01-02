@@ -28,6 +28,15 @@ enum
     OTP_JAGGED,
     OTP_MAX,
 };
+
+/// Cache for 1.18+ Overworld 4x8x4 cell-corner densities and noodle sub-functions.
+STRUCT(OverworldChunkCache)
+{
+    int64_t chunkKey;
+    double corners[25][49];
+    double noodleCorners[3][25][49];
+};
+
 STRUCT(TerrainNoise)
 {
     Generator g;
@@ -43,6 +52,7 @@ STRUCT(TerrainNoise)
             Spline* jaggednessSpline;
             PerlinNoise oct[2*45];
             DoublePerlinNoise noises[OTP_MAX];
+            OverworldChunkCache owCache;
         };
         /// end, <1.18 overworld
         struct {
@@ -202,6 +212,17 @@ double sampleUnderground(const TerrainNoise *params, int x, int y, int z, double
 /// `overworld/caves/entrances` and `overworld/sloped_cheese` at the same location
 /// \return the sampled value
 double sampleFinalDensity(const TerrainNoise *params, int x, int y, int z, double spaghettiRoughness, double entrances, double slopedCheese);
+
+/// Sample the 1.18+ Overworld interpolated `final_density` at (x, y, z),
+/// using 4x8x4 cell interpolation for the density before `postProcess` and the
+/// noodle sub-functions. Returns -1.0 for <1.18, non-Overworld, or out-of-range y.
+///
+/// \param[in,out] params the terrain noise parameters
+/// \param x the world X-coordinate
+/// \param y the world Y-coordinate
+/// \param z the world Z-coordinate
+/// \return the interpolated final density
+double sampleInterpolatedDensity18(TerrainNoise *params, int x, int y, int z);
 
 /// Sample `final_density`.
 ///
