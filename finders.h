@@ -706,7 +706,7 @@ static inline int idSetTest(uint64_t mL, uint64_t mM, int id)
 /// \param data data argument for eval()
 ///
 /// \return non-zero if a sufficient proportion of the sampled positions
-/// evaluted as successes.
+/// evaluated as successes. Returns zero if all samples were skipped.
 int monteCarloBiomes(
         Generator         * g,
         Range               r,

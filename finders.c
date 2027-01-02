@@ -3952,7 +3952,7 @@ int monteCarloBiomes(
     size_t i = 0;
     double m = 0; // number of samples
     double x = 0; // number of successes
-    int ret = 1;
+    int ret = -1;
 
     // iterate over the area in a random order
     for (i = 0; i < n; i++)
@@ -4007,13 +4007,14 @@ int monteCarloBiomes(
         }
 
         if (hi - lo < whi - wlo)
-        {   // should occur around i ~ wn
-            ret = x * per_m > coverage;
             break;
-        }
     }
     if (buf)
         free(buf);
+    // Skipped positions can exhaust the loop before the interval narrows.
+    // In either case use the observed fraction of eligible samples.
+    if (ret < 0)
+        ret = m > 0 && x / m >= coverage;
     return ret;
 }
 
